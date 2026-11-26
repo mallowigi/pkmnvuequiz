@@ -95,6 +95,7 @@ const paused = computed(() => !wanderingState.isMoving);
   background-position-y: calc(-1 * var(--sprite-row));
   background-repeat: no-repeat;
   animation: walk var(--duration) steps(var(--frames)) infinite;
+  scale: 1.3;
 
   &.paused {
     animation: none;
