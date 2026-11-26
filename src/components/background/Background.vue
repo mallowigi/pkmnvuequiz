@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 
 import BackgroundPreload from '@/components/background/BackgroundPreload.vue';
-import Wanderers from '@/components/background/Wanderers.vue';
 import { useCurrentType } from '@/stores/useCurrentType';
 import { useState } from '@/stores/useState';
 
@@ -29,9 +28,6 @@ const secondaryType = computed(() => {
   >
     <!-- Preload background images and type icons -->
     <BackgroundPreload />
-
-    <!-- Wandering Pokemon in the BG-->
-    <Wanderers />
 
     <Transition
       name="fade"

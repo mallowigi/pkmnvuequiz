@@ -153,6 +153,7 @@ const getBoxEntries = (boxId: SpecialType | RegionBox): DexEntry[] => {
 
 <style scoped>
 .gameover {
+  position: relative;
   font-weight: bold;
   margin: 0;
   line-height: 2;
@@ -161,6 +162,7 @@ const getBoxEntries = (boxId: SpecialType | RegionBox): DexEntry[] => {
 }
 
 .root {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

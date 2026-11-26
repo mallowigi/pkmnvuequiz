@@ -10,6 +10,9 @@ const online = useOnline();
   <div
     class="banner"
     v-if="!online"
+
+    class="banner"
+    v-if="!online"
   >
     {{ t('offlineModeBanner') }}
   </div>
@@ -17,6 +20,7 @@ const online = useOnline();
 
 <style scoped>
 .banner {
+  position: relative;
   width: 100vw;
   height: 32px;
   padding: 8px;

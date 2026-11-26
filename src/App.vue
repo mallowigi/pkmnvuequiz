@@ -15,6 +15,7 @@ import RoomMessageOverlay from '@/components/background/RoomMessageOverlay.vue';
 import SavingIndicator from '@/components/background/SavingIndicator.vue';
 import SnackBar from '@/components/background/SnackBar.vue';
 import Tooltip from '@/components/background/Tooltip.vue';
+import Wanderers from '@/components/background/Wanderers.vue';
 import FadeTransition from '@/components/common/transitions/FadeTransition.vue';
 import Dialogs from '@/components/dialogs/Dialogs.vue';
 import GameFooter from '@/components/footer/GameFooter.vue';
@@ -108,6 +109,12 @@ watch(
     }"
     :style="typeStyles"
   >
+    <!-- Background images -->
+    <Background />
+
+    <!-- Wandering Pokemon in the BG -->
+    <Wanderers />
+
     <!-- Offline Banner-->
     <OfflineBanner />
 
@@ -119,9 +126,6 @@ watch(
 
     <!-- New Release Reload Prompt-->
     <ReloadPrompt />
-
-    <!-- Background images -->
-    <Background />
 
     <!-- Header -->
     <GameHeader />

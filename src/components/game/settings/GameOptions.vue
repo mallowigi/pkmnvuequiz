@@ -169,6 +169,7 @@ const toggleSpeak = () => {
 
 <style scoped>
 .game-options {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;

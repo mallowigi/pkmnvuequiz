@@ -9,7 +9,7 @@ interface WanderersState {
   wanderers: Set<string>;
 }
 
-const NEW_WANDERER_RATE = 15;
+const NEW_WANDERER_RATE = 1;
 
 export const useWanderers = defineStore('wanderers', () => {
   const wanderersState = reactive<WanderersState>({

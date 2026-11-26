@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue';
+import { computed, onMounted, watch, ref } from 'vue';
 
+import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { useWanderingSprite } from '@/composables/useWanderingSprite.ts';
 import { getAnimation } from '@/data/wanderingSprites.ts';
+import { usePkmnData } from '@/stores/usePkmnStore.ts';
 import { type WanderingAnimation } from '@/types.ts';
 
 const props = defineProps<{
@@ -11,6 +13,9 @@ const props = defineProps<{
 }>();
 
 const SLOWDOWN = 1.5;
+
+const { playPokemonCry } = usePlaySounds();
+const { findPokemon } = usePkmnData();
 
 const getWalkCycleMs = (animation: WanderingAnimation) => {
   const sumTicks = animation.durations.reduce((acc, duration) => acc + duration, 0);
@@ -37,6 +42,8 @@ const { wanderingState, startWandering, resumeWandering, stopWandering } = useWa
 
 let started = false;
 
+const hasReaction = ref(false);
+
 const start = () => {
   if (started) {
     resumeWandering();
@@ -61,12 +68,25 @@ const spriteRow = computed(() => {
 });
 
 const paused = computed(() => !wanderingState.isMoving);
+
+const respond = () => {
+  const foundPokemon = findPokemon(props.spriteId);
+  if (foundPokemon) {
+    playPokemonCry(foundPokemon.dexNum);
+    hasReaction.value = true;
+
+    setTimeout(() => {
+      hasReaction.value = false;
+    }, 3000);
+  }
+};
 </script>
 
 <template>
   <div
     class="sprite"
     :class="{ paused: paused }"
+    @click="respond"
     :style="{
       transform: `translate(${wanderingState.position.x}px, ${wanderingState.position.y}px)`,
       transition: `transform ${wanderingState.legDuration}ms linear`,
@@ -78,7 +98,14 @@ const paused = computed(() => !wanderingState.isMoving);
       '--sheet-width': `${sheetWidth}px`,
       '--sprite-row': `${spriteRow}px`,
     }"
-  />
+  >
+    <div
+      v-if="hasReaction"
+      class="reaction"
+    >
+      Yo!
+    </div>
+  </div>
 </template>
 
 <style scoped>
@@ -96,9 +123,22 @@ const paused = computed(() => !wanderingState.isMoving);
   background-repeat: no-repeat;
   animation: walk var(--duration) steps(var(--frames)) infinite;
   scale: 1.3;
+  pointer-events: auto;
+  cursor: pointer;
 
   &.paused {
     animation: none;
   }
+}
+
+.reaction {
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
 }
 </style>

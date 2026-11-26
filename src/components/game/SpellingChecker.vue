@@ -60,6 +60,7 @@ watch(
 
 <style scoped>
 .cell {
+  position: relative;
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
