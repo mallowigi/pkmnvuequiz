@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, watch, ref } from 'vue';
+import { computed, onMounted, onUnmounted, watch, ref } from 'vue';
 
 import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { useWanderingSprite } from '@/composables/useWanderingSprite.ts';
@@ -34,6 +34,13 @@ const sprite = getWanderingSprite(props.spriteId);
 const frames = animation.durations.length;
 const sheetWidth = frames * animation.frameWidth;
 const duration = getWalkCycleMs(animation);
+
+const REACTION_SIZE = 16;
+const REACTION_COUNT = 11;
+const REACTION_FRAMES = 2;
+
+const reactionRow = ref(0);
+let reactionTimer: ReturnType<typeof setTimeout> | undefined;
 
 // Each sprite wanders on its own. The margin keeps the whole sprite inside the viewport.
 const { wanderingState, startWandering, resumeWandering, stopWandering } = useWanderingSprite({
@@ -70,16 +77,24 @@ const spriteRow = computed(() => {
 const paused = computed(() => !wanderingState.isMoving);
 
 const respond = () => {
-  const foundPokemon = findPokemon(props.spriteId);
+  const pokemonId = props.spriteId.replace(/-shiny$/, '');
+  const foundPokemon = findPokemon(pokemonId);
+
   if (foundPokemon) {
     playPokemonCry(foundPokemon.dexNum);
+    reactionRow.value = Math.floor(Math.random() * REACTION_COUNT);
     hasReaction.value = true;
 
-    setTimeout(() => {
+    clearTimeout(reactionTimer);
+    reactionTimer = setTimeout(() => {
       hasReaction.value = false;
     }, 3000);
   }
 };
+
+onUnmounted(() => {
+  clearTimeout(reactionTimer);
+});
 </script>
 
 <template>
@@ -102,9 +117,12 @@ const respond = () => {
     <div
       v-if="hasReaction"
       class="reaction"
-    >
-      Yo!
-    </div>
+      :style="{
+        '--reaction-row': `${reactionRow * REACTION_SIZE}px`,
+        '--reaction-sheet-width': `${REACTION_FRAMES * REACTION_SIZE}px`,
+        '--reaction-frames': REACTION_FRAMES,
+      }"
+    />
   </div>
 </template>
 
@@ -131,14 +149,25 @@ const respond = () => {
   }
 }
 
+@keyframes react {
+  to {
+    background-position-x: calc(-1 * var(--reaction-sheet-width));
+  }
+}
+
 .reaction {
+  background-image: url('/assets/sprites/emotions.png');
+  background-position-y: calc(-1 * var(--reaction-row));
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  width: 16px;
+  height: 16px;
   position: absolute;
-  top: -1.5rem;
+  scale: 1.2;
+  top: -18px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 0.2rem 0.5rem;
-  border-radius: 0.3rem;
+  pointer-events: none;
+  animation: react 600ms steps(var(--reaction-frames)) infinite;
 }
 </style>

@@ -10,9 +10,6 @@ const online = useOnline();
   <div
     class="banner"
     v-if="!online"
-
-    class="banner"
-    v-if="!online"
   >
     {{ t('offlineModeBanner') }}
   </div>
