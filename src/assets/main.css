@@ -1,22 +1,22 @@
 :root {
-  --text: #333;
-  --border: #333;
-  --text-inverted: #eee;
+  --text: #333333;
+  --border: #333333;
+  --text-inverted: #eeeeee;
   --full-overlay: rgba(16, 17, 14, 1);
-  --black: #111;
+  --black: #111111;
   --button: white;
   --button-hover: #666666;
   --primary: #31adbb;
   --darkPrimary: #21929e;
-  --danger: #d00;
+  --danger: #dd0000;
   --secondary: rgba(255, 255, 255, 0.85);
-  --input: #eee;
+  --input: #eeeeee;
   --input-bg: rgba(255, 255, 255, 0.85);
-  --input-text: #333;
+  --input-text: #333333;
 
   --type-btn-color: var(--primary);
   --type-dark-color: var(--darkPrimary);
-  --type-inline-color: inherit;
+  --type-inline-color: var(--primary);
   --type-fg-color: var(--text);
 
   --max-width: 66%;
@@ -24,26 +24,26 @@
   --sprite-width: 64px;
   --text-padding: 10px;
 
-  --glow: #333;
+  --glow: #333333;
   --animate-duration: 0.5s;
   --animate-delay: 0;
   --animate-repeat: 1;
-  --gauge: #eee;
+  --gauge: #eeeeee;
 }
 
 .dark {
-  --text: #fff;
-  --text-inverted: #333;
-  --button: #111;
+  --text: #ffffff;
+  --text-inverted: #333333;
+  --button: #111111;
   --button-hover: #444444;
 
   --type-btn-color: var(--primary);
   --type-dark-color: var(--darkPrimary);
-  --type-inline-color: inherit;
+  --type-inline-color: var(--primary);
   --type-fg-color: var(--text);
 
   --glow: black;
-  --gauge: #222;
+  --gauge: #222222;
 }
 
 html {
@@ -111,8 +111,7 @@ ol {
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmZiAr0klQmz24O0g.woff2)
-    format('woff2');
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmZiAr0klQmz24O0g.woff2) format('woff2');
 }
 
 ::selection {
@@ -120,6 +119,7 @@ ol {
   color: white;
   text-shadow: none;
 }
+
 ::-webkit-scrollbar {
   width: 8px;
 }
