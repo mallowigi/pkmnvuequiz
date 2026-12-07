@@ -264,19 +264,31 @@ export const useProfile = defineStore('profile', () => {
 
     // More stats if the game was finished without shadows or cries
     if (!withShadows) {
+      if (!profileState.finishedGames.noShadows) {
+        profileState.finishedGames.noShadows = 0;
+      }
       profileState.finishedGames.noShadows += 1;
     }
 
     // Track shuffle and challenge mode wins
     if (withTypeShuffle) {
+      if (!profileState.finishedGames.typeShuffle) {
+        profileState.finishedGames.typeShuffle = 0;
+      }
       profileState.finishedGames.typeShuffle += 1;
     }
 
     if (withBoxShuffle) {
+      if (!profileState.finishedGames.boxShuffle) {
+        profileState.finishedGames.boxShuffle = 0;
+      }
       profileState.finishedGames.boxShuffle += 1;
     }
 
     if (flowState.challengeMode === 'challenge') {
+      if (!profileState.finishedGames.challenge) {
+        profileState.finishedGames.challenge = 0;
+      }
       profileState.finishedGames.challenge += 1;
     }
 
