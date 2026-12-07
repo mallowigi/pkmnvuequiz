@@ -1,10 +1,12 @@
 import { useI18n } from 'vue-i18n';
 
+import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useProfile } from '@/stores/useProfile.ts';
+import { useTimer } from '@/stores/useTimer.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
 export const useBestTimeFull = () => {
-  const { getBestTimeFull } = useProfile();
+  const { timerState } = useTimer();
   const { t } = useI18n({
     messages: {
       cn: {
@@ -113,7 +115,10 @@ export const useBestTimeFull = () => {
   return createAchievement({
     category: 'timer',
     getValue: () => {
-      const best = getBestTimeFull();
+      const { flowState } = useGameFlow();
+      if (!flowState.isEnded) return 0;
+
+      const best = timerState.elapsed;
       if (best === 0) return 0;
       if (best <= 1800) return 4; // 30 minutes
       if (best <= 3600) return 3; // 1 hour
