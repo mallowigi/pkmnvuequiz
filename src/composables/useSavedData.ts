@@ -22,6 +22,7 @@ import { useSettings } from '@/stores/useSettings.ts';
 import { useSkips } from '@/stores/useSkips.ts';
 import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useTouches } from '@/stores/useTouches.ts';
 import { useWanderers } from '@/stores/useWanderers.ts';
 import type {
@@ -106,6 +107,7 @@ export const useSavedData = () => {
     const { bonusState } = useBonus();
     const { skipsState } = useSkips();
     const { attackDexState } = useAttackDexState();
+    const { typingState } = useTypingSurvival();
     const { attacksState } = useAttacks();
 
     const pokemonFound: PokemonProgress['pokemonFound'] = [];
@@ -161,6 +163,7 @@ export const useSavedData = () => {
         ...timerState,
         savedAt: Date.now(),
       },
+      typingSurvivalState: { isTypingMode: typingState.isTypingMode },
       version: VERSION as typeof VERSION,
     };
 
@@ -358,6 +361,7 @@ export const useSavedData = () => {
     const { setScore } = useBonus();
     const { setSkips } = useSkips();
     const { setAttackDexState } = useAttackDexState();
+    const { setTypingState } = useTypingSurvival();
     const { attacksState, resetAttacksState, findAttack } = useAttacks();
     const { addWanderers } = useWanderers();
 
@@ -377,6 +381,7 @@ export const useSavedData = () => {
       skipScore,
       skips,
       attackDexState,
+      typingSurvivalState,
       version: _version,
       ...statePayload
     } = loadedState as Partial<SaveData>;
@@ -591,6 +596,10 @@ export const useSavedData = () => {
     // Attack Dex
     setAttackDexState({
       isAttackDex: attackDexState?.isAttackDex ?? false,
+    });
+
+    setTypingState({
+      isTypingMode: typingSurvivalState?.isTypingMode ?? false,
     });
 
     addWanderers();

@@ -32,10 +32,15 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     typingState.visiblePokemon = [];
   };
 
+  const setTypingState = (newTypingState: Pick<TypingState, 'isTypingMode'>) => {
+    typingState.isTypingMode = newTypingState.isTypingMode;
+  };
+
   return {
     enterTypingMode,
     exitTypingMode,
     level,
+    setTypingState,
     typingState,
   };
 });

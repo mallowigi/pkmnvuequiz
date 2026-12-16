@@ -15,6 +15,7 @@ import {
 } from '@/schemas/enums.schema.ts';
 import { pokemonProgressSchema } from '@/schemas/pokemonProgress.schema.ts';
 import { timerStateSchema } from '@/schemas/timer.schema.ts';
+import { typingSurvivalSchema } from '@/schemas/typingSurvival.schema.ts';
 
 export const stateSchema = z.object({
   gameMode: gameModeSchema.nullable(),
@@ -98,6 +99,7 @@ export const saveDataBaseSchema = z.object({
   skips: z.number().int().nonnegative(),
   timer: timerStateSchema,
   types: z.array(typeSchema).nullish(),
+  typingSurvivalState: typingSurvivalSchema.nullish(),
   version: z.literal(VERSION),
   withCriesHelper: z.boolean(),
   withCycleRegions: z.boolean(),
