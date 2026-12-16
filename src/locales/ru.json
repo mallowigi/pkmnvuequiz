@@ -589,6 +589,8 @@
   "topGuessers": "Топ {n} Угадывателей",
   "topPlays": "Топ-{n} игр",
   "typeOfChallenge": "Тип испытания",
+  "typingSurvival": "Печать на выживание",
+  "typingSurvivalDescription": "Введи имя каждого покемона, пока он не ушёл за край экрана.",
   "typeQuiz": "Квиз {type}",
   "typeShuffle": "Случайный тип",
   "typeShuffleOnlyInRegularModeTooltip": "Случайный тип можно включить только в обычном режиме",

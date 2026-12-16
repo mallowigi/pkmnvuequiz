@@ -589,6 +589,8 @@
   "topGuessers": "Top {n} Guessers",
   "topPlays": "Top {n} Plays",
   "typeOfChallenge": "Type of Challenge",
+  "typingSurvival": "Typing Survival",
+  "typingSurvivalDescription": "Type each Pokémon’s name before it leaves the screen.",
   "typeQuiz": "{type} Quiz",
   "typeShuffle": "Type Shuffle",
   "typeShuffleOnlyInRegularModeTooltip": "Type Shuffle can only be toggled in Regular mode",

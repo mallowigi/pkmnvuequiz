@@ -589,6 +589,8 @@
   "topGuessers": "Top {n}-Rater",
   "topPlays": "Top {n} Spiele",
   "typeOfChallenge": "Art der Herausforderung",
+  "typingSurvival": "Tipp-Survival",
+  "typingSurvivalDescription": "Tippe den Namen jedes Pokémon ein, bevor es den Bildschirm verlässt.",
   "typeQuiz": "{type}-Quiz",
   "typeShuffle": "Zufallstyp",
   "typeShuffleOnlyInRegularModeTooltip": "Zufallstyp kann nur im normalen Modus aktiviert werden",

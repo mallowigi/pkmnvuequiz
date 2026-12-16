@@ -10,6 +10,7 @@ import { useQuiz } from '@/composables/useQuiz.js';
 import { gens } from '@/data/gens';
 import { useAttackDexState } from '@/stores/useAttackDexState.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import type { Gen } from '@/types.js';
 
 const activeGens = ref<Set<Gen>>(new Set());
@@ -17,10 +18,17 @@ const activeGens = ref<Set<Gen>>(new Set());
 const { t } = useI18n();
 const { setGameSelectionState } = useGameFlow();
 const { attackDexState, exitAttackDex } = useAttackDexState();
+const { exitTypingMode, typingState } = useTypingSurvival();
 
 const { setFullQuiz, setGenQuiz, setTypeQuiz } = useQuiz();
 
 const goBack = () => {
+  if (typingState.isTypingMode) {
+    exitTypingMode();
+    setGameSelectionState('challenge');
+    return;
+  }
+
   if (attackDexState.isAttackDex) {
     exitAttackDex();
     setGameSelectionState('challenge');

@@ -589,6 +589,8 @@
   "topGuessers": "Top {n} Adivinadores",
   "topPlays": "Top {n} Partidas",
   "typeOfChallenge": "Tipo de Desafío",
+  "typingSurvival": "Supervivencia al teclado",
+  "typingSurvivalDescription": "Escribe el nombre de cada Pokémon antes de que salga de la pantalla.",
   "typeQuiz": "Quiz de {type}",
   "typeShuffle": "Tipo aleatorio",
   "typeShuffleOnlyInRegularModeTooltip": "Tipo aleatorio solo se puede activar en modo normal",

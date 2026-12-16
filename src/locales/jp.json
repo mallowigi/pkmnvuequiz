@@ -589,6 +589,8 @@
   "topGuessers": "トップ {n} 正解者",
   "topPlays": "トップ {n} プレイ",
   "typeOfChallenge": "チャレンジの種類",
+  "typingSurvival": "タイピングサバイバル",
+  "typingSurvivalDescription": "ポケモンが画面から出る前に名前を入力しよう。",
   "typeQuiz": "{type}クイズ",
   "typeShuffle": "ランダムタイプ",
   "typeShuffleOnlyInRegularModeTooltip": "ランダムタイプは通常モードでのみ切り替えることができます",

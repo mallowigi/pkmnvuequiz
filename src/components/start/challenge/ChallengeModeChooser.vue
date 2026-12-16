@@ -8,11 +8,13 @@ import { useFirebase } from '@/composables/useFirebase.ts';
 import { useAttackDexState } from '@/stores/useAttackDexState.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useMessages } from '@/stores/useMessages.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 
 const { t } = useI18n();
 const { setGameSelectionState, setChallengeMode } = useGameFlow();
 const { enterAttackDex } = useAttackDexState();
+const { enterTypingMode } = useTypingSurvival();
 const strategy = useCurrentStrategy();
 
 const { isMobile } = useAppBreakpoints();
@@ -48,6 +50,11 @@ const selectAttackDex = () => {
   enterAttackDex();
   setChallengeMode('free');
   setGameSelectionState('gen');
+};
+
+const selectTypingMode = () => {
+  enterTypingMode();
+  selectFreeMode();
 };
 </script>
 
@@ -113,9 +120,9 @@ const selectAttackDex = () => {
       </div>
     </div>
 
-    <div class="attackdex-section">
+    <div class="twocols">
       <div class="side">
-        <h3 class="attackdex-heading">
+        <h3 class="mode-heading">
           {{ t('attackDexQuiz.title') }}
         </h3>
 
@@ -130,6 +137,26 @@ const selectAttackDex = () => {
           {{ t('attackDexQuiz.description') }}
         </p>
       </div>
+
+      <template v-if="!isMobile">
+        <div class="separator" />
+        <div class="side">
+          <h3 class="mode-heading">
+            {{ t('typingSurvival') }}
+          </h3>
+
+          <RoundedButton
+            @click="selectTypingMode"
+            primary
+          >
+            {{ t('typingSurvival') }}
+          </RoundedButton>
+
+          <p class="description">
+            {{ t('typingSurvivalDescription') }}
+          </p>
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -158,14 +185,7 @@ const selectAttackDex = () => {
   }
 }
 
-.attackdex-section {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: 8px 0 16px;
-}
-
-.attackdex-heading {
+.mode-heading {
   margin: 0;
 }
 

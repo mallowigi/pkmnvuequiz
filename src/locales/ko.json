@@ -589,6 +589,8 @@
   "topGuessers": "상위 {n} 맞추기",
   "topPlays": "상위 {n} 플레이",
   "typeOfChallenge": "챌린지 유형",
+  "typingSurvival": "타자 서바이벌",
+  "typingSurvivalDescription": "포켓몬이 화면 밖으로 나가기 전에 이름을 입력하세요.",
   "typeQuiz": "{type} 퀴즈",
   "typeShuffle": "랜덤 타입",
   "typeShuffleOnlyInRegularModeTooltip": "랜덤 타입은 일반 모드에서만 켤 수 있습니다",

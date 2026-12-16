@@ -589,6 +589,8 @@
   "topGuessers": "Top {n} Indovini",
   "topPlays": "Top {n} Partite",
   "typeOfChallenge": "Tipo di Sfida",
+  "typingSurvival": "Sopravvivenza alla tastiera",
+  "typingSurvivalDescription": "Digita il nome di ogni Pokémon prima che esca dallo schermo.",
   "typeQuiz": "Quiz {type}",
   "typeShuffle": "Tipo casuale",
   "typeShuffleOnlyInRegularModeTooltip": "Il Tipo casuale può essere attivato solo in modalità normale",

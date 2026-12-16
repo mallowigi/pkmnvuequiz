@@ -589,6 +589,8 @@
   "topGuessers": "前 {n} 名猜想者",
   "topPlays": "前 {n} 次游玩",
   "typeOfChallenge": "挑战类型",
+  "typingSurvival": "打字生存挑战",
+  "typingSurvivalDescription": "在宝可梦离开屏幕前输入它的名字。",
   "typeQuiz": "{type} 测验",
   "typeShuffle": "随机类型",
   "typeShuffleOnlyInRegularModeTooltip": "随机类型只能在常规模式下启用",

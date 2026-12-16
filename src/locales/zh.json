@@ -589,6 +589,8 @@
   "topGuessers": "前 {n} 名猜想者",
   "topPlays": "前 {n} 次遊玩",
   "typeOfChallenge": "挑戰類型",
+  "typingSurvival": "打字生存挑戰",
+  "typingSurvivalDescription": "在寶可夢離開畫面前輸入牠的名字。",
   "typeQuiz": "{type} 測驗",
   "typeShuffle": "隨機類型",
   "typeShuffleOnlyInRegularModeTooltip": "隨機類型只能在常規模式下啟用",
