@@ -8,10 +8,12 @@ import SpellingChecker from '@/components/game/SpellingChecker.vue';
 import { useGameFlow } from '@/stores/useGameFlow';
 import { useSettings } from '@/stores/useSettings.ts';
 import { useState } from '@/stores/useState';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 
 const { state } = useState();
 const { settingsState } = useSettings();
 const { flowState } = useGameFlow();
+const { typingState } = useTypingSurvival();
 </script>
 
 <template>
@@ -24,8 +26,10 @@ const { flowState } = useGameFlow();
       <SpellingChecker v-if="settingsState.withSpelling" />
     </FadeTransition>
 
-    <RegionBoxes />
+    <RegionBoxes v-if="!typingState.isTypingMode" />
+
     <Spacer />
+
     <GameOptions v-if="state.gameMode !== null && !flowState.isEnded" />
   </div>
 </template>

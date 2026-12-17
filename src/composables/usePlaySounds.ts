@@ -15,7 +15,7 @@ if (typeof document !== 'undefined') {
     if (document.visibilityState !== 'visible') return;
 
     const ctx = Howler.ctx;
-    if (ctx && ctx.state !== 'running') {
+    if (ctx && ctx.wanderingState !== 'running') {
       void ctx.resume();
     }
   });
@@ -47,7 +47,25 @@ export const usePlaySounds = () => {
   const playFailSound = () => {
     if (!settingsState.withSound) return;
 
-    soundFile.value = 'assets/sounds/wrong.mp3';
+    soundFile.value = 'assets/sounds/statsdown.mp3';
+    setTimeout(() => {
+      play();
+    }, 50);
+  };
+
+  const playLifeDown = () => {
+    if (!settingsState.withSound) return;
+
+    soundFile.value = 'assets/sounds/fail.mp3';
+    setTimeout(() => {
+      play();
+    }, 50);
+  };
+
+  const playLevelUp = () => {
+    if (!settingsState.withSound) return;
+
+    soundFile.value = 'assets/sounds/levelup.mp3';
     setTimeout(() => {
       play();
     }, 50);
@@ -120,6 +138,8 @@ export const usePlaySounds = () => {
     playClick,
     playFailSound,
     playFanfare,
+    playLevelUp,
+    playLifeDown,
     playMissingno,
     playPokemonCry,
     playShiny,

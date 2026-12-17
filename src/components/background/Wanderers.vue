@@ -17,17 +17,21 @@ const active = computed(() => {
 });
 
 const hidden = computed(() => {
-  if (flowState.gameSelectionState || flowState.isPaused) return true;
+  if (flowState.gameSelectionState) return true;
 
   return !settingsState.withWanderers;
 });
 </script>
 
 <template>
-  <div class="wanderers hide-mobile" v-if="!hidden">
+  <div
+    class="wanderers hide-mobile"
+    v-if="!hidden"
+    v-show="!flowState.isPaused"
+  >
     <WalkingSprite
-      v-for="(spriteId, index) in wanderersState.wanderers"
-      :key="index"
+      v-for="spriteId in wanderersState.wanderers"
+      :key="spriteId"
       :active="active"
       :sprite-id="spriteId"
     />
@@ -43,7 +47,7 @@ const hidden = computed(() => {
   right: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: 3;
   pointer-events: none;
 }
 </style>

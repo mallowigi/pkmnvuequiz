@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import RoundedBox from '@/components/common/RoundedBox.vue';
 import Spacer from '@/components/common/Spacer.vue';
 import MissedNamesTransition from '@/components/common/transitions/MissedNamesTransition.vue';
+import TypingSummary from '@/components/game/TypingSummary.vue';
 import { useBoxes } from '@/composables/useBoxes.ts';
 import type { DexEntry } from '@/composables/useCurrentDex.ts';
 import { isAttackEntry, useCurrentDex } from '@/composables/useCurrentDex.ts';
@@ -16,9 +17,11 @@ import { specialTypes } from '@/data/specialTypes.ts';
 import { useLanguages } from '@/stores/useLanguages.ts';
 import { usePkmnData } from '@/stores/usePkmnStore.ts';
 import { useState } from '@/stores/useState.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import type { Language, RegionBox, SpecialType } from '@/types.ts';
 
 const { state } = useState();
+const { typingState } = useTypingSurvival();
 const { getCurrentGameModeBoxes, getSpecialBoxes, getMegaBoxes } = useBoxes();
 const { t } = useI18n();
 const { getLanguageTranslation } = useTranslations();
@@ -83,6 +86,8 @@ const getBoxEntries = (boxId: SpecialType | RegionBox): DexEntry[] => {
   <h1 class="gameover">{{ t('gameOver') }}</h1>
 
   <h2 class="gameover">{{ t('thanksForPlaying') }}</h2>
+
+  <TypingSummary v-if="typingState.isTypingMode" />
 
   <RoundedBox
     class="root"

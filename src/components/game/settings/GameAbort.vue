@@ -56,7 +56,7 @@ const resetGame = () => {
         {{ t('reset') }}
       </RoundedButton>
 
-      <ShadowsToggle />
+      <ShadowsToggle v-hide-typing />
     </div>
   </div>
 </template>

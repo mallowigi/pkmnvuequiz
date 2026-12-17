@@ -26,7 +26,7 @@ const visibleAchievements = computed(() =>
     .sort((a, b) => a.priority - b.priority),
 );
 
-const TAB_ORDER: AchievementCategory[] = ['total', 'game', 'timer', 'pokemon', 'counters', 'misc'];
+const TAB_ORDER: AchievementCategory[] = ['total', 'game', 'timer', 'pokemon', 'counters', 'typing', 'misc'];
 const direction = ref<number>(1);
 
 const nextTab = () => {

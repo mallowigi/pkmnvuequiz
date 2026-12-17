@@ -7,6 +7,21 @@ import { auth, db } from '@/firebase.ts';
 import { useMessages } from '@/stores/useMessages.ts';
 import type { Type, SpecialType, MegaType, PokemonInfo } from '@/types.ts';
 
+export type TypingRun = {
+  eliminations: number;
+  score: number;
+  time: number;
+};
+
+export type TypingStats = {
+  bests: Record<string, TypingRun>;
+  eliminations: number;
+  fullLevel6Time: number;
+  fullUntouchable: number;
+  playTime: number;
+  runs: number;
+};
+
 export type GlobalStats = {
   attackDexWins: number;
   chineseNames: number;
@@ -21,6 +36,7 @@ export type GlobalStats = {
   plays: number;
   totalPlayTime: number;
   totalScore: number;
+  typing: TypingStats;
   totalInvokedShadows: number;
   totalInvokedCries: number;
   totalInvokedSpelling: number;
@@ -37,17 +53,16 @@ const initializeStats = (): GlobalStats => ({
   chineseNames: 0,
   frenchNames: 0,
   germanNames: 0,
+  highScore: 0,
   japaneseNames: 0,
   koreanNames: 0,
-  mobilePlays: 0,
-  multiplayerPlays: 0,
-  timeAttackPlays: 0,
-  highScore: 0,
   maxComboBonus: 0,
   megaFound: {
     gmax: 0,
     mega: 0,
   },
+  mobilePlays: 0,
+  multiplayerPlays: 0,
   plays: 0,
   specialFound: {
     legendary: 0,
@@ -57,6 +72,7 @@ const initializeStats = (): GlobalStats => ({
     sublegendary: 0,
     ultrabeast: 0,
   },
+  timeAttackPlays: 0,
   totalGameOvers: 0,
   totalInvokedCries: 0,
   totalInvokedShadows: 0,
@@ -83,6 +99,14 @@ const initializeStats = (): GlobalStats => ({
     rock: 0,
     steel: 0,
     water: 0,
+  },
+  typing: {
+    bests: {},
+    eliminations: 0,
+    fullLevel6Time: 0,
+    fullUntouchable: 0,
+    playTime: 0,
+    runs: 0,
   },
 });
 
@@ -123,6 +147,10 @@ export const useGlobalStats = defineStore('globalStats', () => {
     stats.megaFound = {
       ...initialStats.megaFound,
       ...stats.megaFound,
+    };
+    stats.typing = {
+      ...initialStats.typing,
+      ...stats.typing,
     };
     Object.assign(statsState, stats);
   };
@@ -330,21 +358,22 @@ export const useGlobalStats = defineStore('globalStats', () => {
     incrementAttackDexWins,
     incrementChineseNames,
     incrementFrenchNames,
-    incrementGermanNames,
-    incrementJapaneseNames,
-    incrementKoreanNames,
-    incrementMobilePlays,
-    incrementMultiplayerPlays,
-    incrementTimeAttackPlays,
     incrementGameOvers,
+    incrementGermanNames,
     incrementInvokedCries,
     incrementInvokedShadows,
     incrementInvokedSpelling,
+    incrementJapaneseNames,
+    incrementKoreanNames,
     incrementMisses,
+    incrementMobilePlays,
+    incrementMultiplayerPlays,
     incrementPlays,
+    incrementTimeAttackPlays,
     onPokemonFound,
     resetComboTimer,
     resetSessionStats,
+    saveStats,
     setStatsState,
     startComboTimer,
     statsState,

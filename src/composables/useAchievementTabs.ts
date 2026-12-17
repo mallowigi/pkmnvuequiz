@@ -20,6 +20,7 @@ export const useAchievementTabs = () => {
     { id: 'timer', label: t('time') },
     { id: 'pokemon', label: t('pokemon') },
     { id: 'counters', label: t('counters') },
+    { id: 'typing', label: t('typingSurvival') },
     { id: 'misc', label: t('misc') },
   ]);
 

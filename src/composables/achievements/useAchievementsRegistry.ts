@@ -7,6 +7,7 @@ import { useCheater } from '@/composables/achievements/useCheater.ts';
 import { useChineseNames } from '@/composables/achievements/useChineseNames.ts';
 import { useComboBreaker } from '@/composables/achievements/useComboBreaker.ts';
 import { useDexOrderWins } from '@/composables/achievements/useDexOrderWins.ts';
+import { useExterminator } from '@/composables/achievements/useExterminator.ts';
 import { useFirstShiny } from '@/composables/achievements/useFirstShiny.ts';
 import { useFirstWin } from '@/composables/achievements/useFirstWin.ts';
 import { useFrenchNames } from '@/composables/achievements/useFrenchNames.ts';
@@ -17,6 +18,7 @@ import { useGermanNames } from '@/composables/achievements/useGermanNames.ts';
 import { useGlobalCries } from '@/composables/achievements/useGlobalCries.ts';
 import { useGlobalShadows } from '@/composables/achievements/useGlobalShadows.ts';
 import { useGlobalSpelling } from '@/composables/achievements/useGlobalSpelling.ts';
+import { useHighRoller } from '@/composables/achievements/useHighRoller.ts';
 import { useHighScorer } from '@/composables/achievements/useHighScorer.ts';
 import { useJapaneseNames } from '@/composables/achievements/useJapaneseNames.ts';
 import { useKoreanNames } from '@/composables/achievements/useKoreanNames.ts';
@@ -36,12 +38,16 @@ import { usePokemonCatcher } from '@/composables/achievements/usePokemonCatcher.
 import { useShinyCollector } from '@/composables/achievements/useShinyCollector.ts';
 import { useSpecialCatcher } from '@/composables/achievements/useSpecialCatcher.ts';
 import { useSpecialWins } from '@/composables/achievements/useSpecialWins.ts';
+import { useSpeedTypist } from '@/composables/achievements/useSpeedTypist.ts';
+import { useSurvivor } from '@/composables/achievements/useSurvivor.ts';
 import { useTimeAttack } from '@/composables/achievements/useTimeAttack.ts';
 import { useTimerElapsed } from '@/composables/achievements/useTimerElapsed.ts';
 import { useTotalPlayTime } from '@/composables/achievements/useTotalPlayTime.ts';
 import { useTotalScore } from '@/composables/achievements/useTotalScore.ts';
 import { useTypeExpert } from '@/composables/achievements/useTypeExpert.ts';
 import { useTypeShuffleWins } from '@/composables/achievements/useTypeShuffleWins.ts';
+import { useUnstoppable } from '@/composables/achievements/useUnstoppable.ts';
+import { useUntouchable } from '@/composables/achievements/useUntouchable.ts';
 import { gens } from '@/data/gens.ts';
 import { megaTypes } from '@/data/megaTypes.ts';
 import { pokemonTypes } from '@/data/pokemonTypes.ts';
@@ -64,6 +70,7 @@ export const useAchievementsRegistry = (): Record<string, Achievement> => {
     cryExpert: useManyCries(),
     dyslexic: useManySpellchecks(),
     encyclopedia: useChaosWins(),
+    exterminator: useExterminator(),
     firstShiny: useFirstShiny(),
     firstWin: useFirstWin(),
     frenchNames: useFrenchNames(),
@@ -73,6 +80,7 @@ export const useAchievementsRegistry = (): Record<string, Achievement> => {
     globalShadows: useGlobalShadows(),
     globalSpelling: useGlobalSpelling(),
     godOfPokemon: useFullWins(),
+    highRoller: useHighRoller(),
     highScorer: useHighScorer(),
     japaneseNames: useJapaneseNames(),
     koreanNames: useKoreanNames(),
@@ -89,10 +97,14 @@ export const useAchievementsRegistry = (): Record<string, Achievement> => {
     perfectGuesser: useNoCriesWins(),
     professor: useDexOrderWins(),
     shinyCollector: useShinyCollector(),
+    speedTypist: useSpeedTypist(),
+    survivor: useSurvivor(),
     timeAttack: useTimeAttack(),
     totalPlayTime: useTotalPlayTime(),
     totalScore: useTotalScore(),
     typeShuffler: useTypeShuffleWins(),
+    unstoppable: useUnstoppable(),
+    untouchable: useUntouchable(),
     youreSoSlow: useTimerElapsed(),
   };
 

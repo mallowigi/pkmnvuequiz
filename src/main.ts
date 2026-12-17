@@ -8,6 +8,7 @@ import { useSavedLocale } from '@/composables/useSavedLocale.ts';
 import hideMobile from '@/directives/breakpoint.ts';
 import ellipsis from '@/directives/ellipsis.ts';
 import gameEnded from '@/directives/gameEnded.ts';
+import hideTyping from '@/directives/hideTyping.ts';
 import tooltip from '@/directives/tooltip.ts';
 import cn from '@/locales/cn.json';
 import de from '@/locales/de.json';
@@ -45,6 +46,7 @@ app.use(MotionPlugin, {});
 app.use(i18n);
 app.directive('tooltip', tooltip);
 app.directive('game-ended', gameEnded);
+app.directive('hide-typing', hideTyping);
 app.directive('ellipsis', ellipsis);
 app.directive('breakpoint', hideMobile);
 

@@ -38,6 +38,7 @@ export function piniaStorePlugin({ store }: PiniaPluginContext) {
     'attackDetails',
     'achievementToasts',
     'wanderers',
+    'typingSurvival',
   ];
   if (excludedStores.includes(store.$id)) {
     return;

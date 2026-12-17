@@ -271,7 +271,7 @@ export type PkmnData = {
 //region Achievements
 export type AchievementRank = 'bronze' | 'silver' | 'gold' | 'platinum';
 
-export type AchievementCategory = 'total' | 'game' | 'timer' | 'misc' | 'pokemon' | 'counters';
+export type AchievementCategory = 'total' | 'game' | 'timer' | 'misc' | 'pokemon' | 'counters' | 'typing';
 
 export type AchievementCondition = {
   tier: number;

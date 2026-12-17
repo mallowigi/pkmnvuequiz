@@ -8,6 +8,7 @@ import AchievementNotifications from '@/components/background/AchievementNotific
 import Background from '@/components/background/Background.vue';
 import Credits from '@/components/background/Credits.vue';
 import EndOverlay from '@/components/background/EndOverlay.vue';
+import Escapers from '@/components/background/Escapers.vue';
 import Help from '@/components/background/Help.vue';
 import PauseOverlay from '@/components/background/PauseOverlay.vue';
 import PullToRefresh from '@/components/background/PullToRefresh.vue';
@@ -36,14 +37,16 @@ import { useGameFlow } from '@/stores/useGameFlow';
 import { useHelp } from '@/stores/useHelp.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useState } from '@/stores/useState';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 
 const { state, setDarkMode } = useState();
 const { flowState } = useGameFlow();
-const { isInGame } = storeToRefs(useGameFlow());
+const { isInGame, resumeCountdown } = storeToRefs(useGameFlow());
 const { credits } = useCredits();
 const { roomState } = useRooms();
 const typeStyles = useTypeStyles();
 const { helpState } = useHelp();
+const { typingState } = useTypingSurvival();
 
 const { isMobile, isLaptop, isDesktop } = useAppBreakpoints();
 const isTouchLayout = useMediaQuery('(hover: none) and (pointer: coarse)');
@@ -113,7 +116,10 @@ watch(
     <Background />
 
     <!-- Wandering Pokemon in the BG -->
-    <Wanderers />
+    <Wanderers v-if="!typingState.isTypingMode" />
+
+    <!-- Escaping pokemon in the typing survival-->
+    <Escapers v-if="typingState.isTypingMode" />
 
     <!-- Offline Banner-->
     <OfflineBanner />
@@ -128,6 +134,12 @@ watch(
     <ReloadPrompt />
 
     <!-- Header -->
+    <GameHeader />
+
+    <div
+      ref="gameContent"
+      class="game-content"
+
     <GameHeader />
 
     <div
@@ -153,7 +165,7 @@ watch(
 
     <!-- Pause -->
     <FadeTransition>
-      <PauseOverlay v-if="flowState.isPaused" />
+      <PauseOverlay v-if="flowState.isPaused && !resumeCountdown" />
     </FadeTransition>
 
     <!-- Game Selection -->

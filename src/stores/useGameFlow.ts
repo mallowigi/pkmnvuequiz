@@ -1,5 +1,5 @@
 import { defineStore, acceptHMRUpdate, storeToRefs } from 'pinia';
-import { reactive, computed, watch } from 'vue';
+import { reactive, computed, ref, watch } from 'vue';
 
 import { useAchievements } from '@/composables/useAchievements.ts';
 import { useAppBreakpoints } from '@/composables/useAppBreakpoints.ts';
@@ -8,6 +8,7 @@ import { useFirebase } from '@/composables/useFirebase.ts';
 import { useLastInput } from '@/composables/useLastInput.ts';
 import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { useSavedData } from '@/composables/useSavedData.ts';
+import { useSpawnSchedule } from '@/composables/useSpawnSchedule.ts';
 import { useVoice } from '@/composables/useVoice.ts';
 import { i18n } from '@/main.ts';
 import { useBonus } from '@/stores/useBonus.ts';
@@ -19,6 +20,8 @@ import { useMessages } from '@/stores/useMessages.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTouches } from '@/stores/useTouches.ts';
+import { useTypingRecords } from '@/stores/useTypingRecords.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 import type { GameFlowState, GameSelectionState, ChallengeMode } from '@/types.ts';
 
@@ -34,17 +37,20 @@ export const useGameFlow = defineStore('gameFlow', () => {
     incrementTimeAttackPlays,
     incrementMultiplayerPlays,
   } = useGlobalStats();
-  const { timerState } = useTimer();
+  const { timerState, startTimer } = useTimer();
   const { isMobile } = useAppBreakpoints();
   const { toggledMissingno, toggledCheat } = useTouches();
   const { resetInput } = useLastInput();
-  const { resetBonus } = useBonus();
+  const { resetBonus, pauseBonus, resumeBonus } = useBonus();
+  const { typingState } = useTypingSurvival();
   const { startTypeCycle, stopTypeCycle } = useCurrentType();
   const { startGenCycle, stopGenCycle } = useCurrentGen();
   const { stopVoice } = useVoice();
+  const { addRun } = useTypingRecords();
   const { roomState, joinOrCreateRoom, destroyRoom } = useRooms();
   const { setDialog } = useDialogs();
   const { showUserMessage } = useMessages();
+  const { startSpawn, stopSpawn, pauseSpawn, resumeSpawn } = useSpawnSchedule();
 
   const flowState = reactive<GameFlowState>({
     challengeMode: 'free',
@@ -59,6 +65,8 @@ export const useGameFlow = defineStore('gameFlow', () => {
   });
 
   let roomWatcher: (() => void) | null = null;
+  let countdownTimer: ReturnType<typeof setInterval>;
+  const resumeCountdown = ref(0);
 
   const initRoom = async () => {
     if (!roomState.room) return;
@@ -146,27 +154,64 @@ export const useGameFlow = defineStore('gameFlow', () => {
     resetBonus();
     startTypeCycle();
     startGenCycle();
+    startSpawn();
+
+    // Start directly on typing mode
+    if (typingState.isTypingMode) {
+      startTimer();
+      addRun();
+    }
 
     await initRoom();
 
     if (roomState.isActive) incrementMultiplayerPlays();
   };
 
+  const cancelResumeCountdown = () => {
+    clearInterval(countdownTimer);
+    resumeCountdown.value = 0;
+  };
+
   const pauseGame = () => {
+    cancelResumeCountdown();
     flowState.isPaused = true;
     stopTypeCycle();
     stopGenCycle();
     stopVoice();
+    pauseSpawn();
+    pauseBonus();
   };
 
-  const resumeGame = () => {
+  const doResume = () => {
     flowState.isPaused = false;
     startTypeCycle();
     startGenCycle();
+    resumeSpawn();
+    resumeBonus();
+  };
+
+  const resumeGame = () => {
+    if (resumeCountdown.value) return;
+
+    // Wait 3 seconds before resuming in typing mode
+    if (!typingState.isTypingMode) {
+      doResume();
+      return;
+    }
+
+    resumeCountdown.value = 3;
+    countdownTimer = setInterval(() => {
+      resumeCountdown.value--;
+
+      if (resumeCountdown.value > 0) return;
+
+      cancelResumeCountdown();
+      doResume();
+    }, 1000);
   };
 
   const toggleGame = () => {
-    if (flowState.isPaused) {
+    if (flowState.isPaused && !resumeCountdown.value) {
       resumeGame();
     } else {
       pauseGame();
@@ -186,6 +231,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopGenCycle();
       stopVoice();
       removeAutoSave();
+      stopSpawn();
 
       strategy.value.recordGameEnd();
       checkAchievements();
@@ -211,8 +257,13 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopTypeCycle();
       stopGenCycle();
       stopVoice();
+      stopSpawn();
 
-      strategy.value.recordGiveUp();
+      // Typing runs have their own records and must not land on the quiz leaderboards
+      if (!typingState.isTypingMode) {
+        strategy.value.recordGiveUp();
+      }
+
       incrementGameOvers();
       checkAchievements();
 
@@ -220,6 +271,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       showRemaining();
       resetInput();
       destroyRoom();
+      playFanfare();
     };
 
     if (roomState.isActive) {
@@ -280,6 +332,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
     isInGame,
     pauseGame,
     resetFlowState,
+    resumeCountdown,
     resumeGame,
     setChallengeMode,
     setFlowState,

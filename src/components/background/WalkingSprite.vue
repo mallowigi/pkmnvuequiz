@@ -2,14 +2,22 @@
 import { computed, onMounted, onUnmounted, watch, ref } from 'vue';
 
 import { usePlaySounds } from '@/composables/usePlaySounds.ts';
-import { useWanderingSprite } from '@/composables/useWanderingSprite.ts';
+import { type MovementMode, useSpriteMovement } from '@/composables/useSpriteMovement.ts';
 import { getAnimation } from '@/data/wanderingSprites.ts';
 import { usePkmnData } from '@/stores/usePkmnStore.ts';
 import { type WanderingAnimation } from '@/types.ts';
 
-const props = defineProps<{
-  spriteId: string;
-  active: boolean;
+const props = withDefaults(
+  defineProps<{
+    spriteId: string;
+    active: boolean;
+    movement?: MovementMode;
+  }>(),
+  { movement: 'wander' },
+);
+
+const emit = defineEmits<{
+  escape: [];
 }>();
 
 const SLOWDOWN = 1.5;
@@ -42,9 +50,10 @@ const REACTION_FRAMES = 2;
 const reactionRow = ref(0);
 let reactionTimer: ReturnType<typeof setTimeout> | undefined;
 
-// Each sprite wanders on its own. The margin keeps the whole sprite inside the viewport.
-const { wanderingState, startWandering, resumeWandering, stopWandering } = useWanderingSprite({
+// The margin keeps the whole sprite inside the viewport.
+const movement = useSpriteMovement(props.movement, {
   margin: Math.max(animation.frameWidth, animation.frameHeight),
+  onEscape: () => emit('escape'),
 });
 
 let started = false;
@@ -53,9 +62,9 @@ const hasReaction = ref(false);
 
 const start = () => {
   if (started) {
-    resumeWandering();
+    movement.resume();
   } else {
-    startWandering();
+    movement.start();
     started = true;
   }
 };
@@ -66,15 +75,12 @@ onMounted(() => {
 
 watch(
   () => props.active,
-  (isActive) => (isActive ? start() : stopWandering()),
+  (isActive) => (isActive ? start() : movement.pause()),
 );
 
-const spriteRow = computed(() => {
-  const directionIndex = wanderingState.direction;
-  return directionIndex * animation.frameHeight;
-});
+const spriteRow = computed(() => movement.state.direction * animation.frameHeight);
 
-const paused = computed(() => !wanderingState.isMoving);
+const paused = computed(() => !movement.state.isMoving);
 
 const respond = () => {
   const pokemonId = props.spriteId.replace(/-shiny$/, '');
@@ -100,11 +106,14 @@ onUnmounted(() => {
 <template>
   <div
     class="sprite"
-    :class="{ paused: paused }"
+    :class="{
+      paused: paused,
+      escaping: movement.state.isEscaping,
+    }"
     @click="respond"
     :style="{
-      transform: `translate(${wanderingState.position.x}px, ${wanderingState.position.y}px)`,
-      transition: `transform ${wanderingState.legDuration}ms linear`,
+      translate: `${movement.state.position.x}px ${movement.state.position.y}px`,
+      transition: `translate ${movement.state.legDuration}ms linear`,
       backgroundImage: `url(${sprite})`,
       width: `${animation.frameWidth}px`,
       height: `${animation.frameHeight}px`,
@@ -140,12 +149,24 @@ onUnmounted(() => {
   background-position-y: calc(-1 * var(--sprite-row));
   background-repeat: no-repeat;
   animation: walk var(--duration) steps(var(--frames)) infinite;
-  scale: 1.3;
+  scale: 1.5;
   pointer-events: auto;
   cursor: pointer;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
 
-  &.paused {
-    animation: none;
+.sprite.escaping {
+  animation:
+    walk var(--duration) steps(var(--frames)) infinite,
+    danger 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes danger {
+  from {
+    filter: drop-shadow(0 0 1px red);
+  }
+  to {
+    filter: drop-shadow(0 0 3px red) drop-shadow(0 0 6px red);
   }
 }
 

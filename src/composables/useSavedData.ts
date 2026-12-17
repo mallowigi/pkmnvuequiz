@@ -4,6 +4,7 @@ import { ref } from 'vue';
 
 import { useFirebase } from '@/composables/useFirebase.ts';
 import { useSaveSlots } from '@/composables/useSaveSlots.ts';
+import { useSpawnSchedule } from '@/composables/useSpawnSchedule.ts';
 import { usePageTitle } from '@/composables/useTitle.ts';
 import { LOCAL_STORAGE_NAME_KEY, LOCAL_STORAGE_KEY, VERSION } from '@/data/global';
 import { i18n } from '@/main.ts';
@@ -23,6 +24,7 @@ import { useSkips } from '@/stores/useSkips.ts';
 import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTouches } from '@/stores/useTouches.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useWanderers } from '@/stores/useWanderers.ts';
 import type {
   SaveData,
@@ -106,6 +108,7 @@ export const useSavedData = () => {
     const { bonusState } = useBonus();
     const { skipsState } = useSkips();
     const { attackDexState } = useAttackDexState();
+    const { typingState } = useTypingSurvival();
     const { attacksState } = useAttacks();
 
     const pokemonFound: PokemonProgress['pokemonFound'] = [];
@@ -161,6 +164,7 @@ export const useSavedData = () => {
         ...timerState,
         savedAt: Date.now(),
       },
+      typingSurvivalState: { isTypingMode: typingState.isTypingMode },
       version: VERSION as typeof VERSION,
     };
 
@@ -174,10 +178,7 @@ export const useSavedData = () => {
           currentType: null,
           currentTypes: [],
           gameMode: 'gen',
-          gens: Array.from(currentGenState.gens) as [
-            Gen,
-            ...Gen[],
-          ],
+          gens: Array.from(currentGenState.gens) as [Gen, ...Gen[]],
           types: [],
         };
 
@@ -191,10 +192,7 @@ export const useSavedData = () => {
           currentTypes: Array.from(currentTypeState.currentTypes),
           gameMode: 'types',
           gens: [],
-          types: Array.from(currentTypeState.currentTypes) as [
-            Type,
-            ...Type[],
-          ],
+          types: Array.from(currentTypeState.currentTypes) as [Type, ...Type[]],
         };
 
       case 'special':
@@ -263,10 +261,7 @@ export const useSavedData = () => {
     const link = document.createElement('a');
     link.href = url;
 
-    const [
-      date,
-      time,
-    ] = new Date().toISOString().split('T');
+    const [date, time] = new Date().toISOString().split('T');
     const formatDate = date.replace(/-/g, '_');
     const formatTime = time.replace(/:/g, '_').split('.')[0];
     link.download = `pkmn_quiz_state_${formatDate}_${formatTime}.json`;
@@ -358,8 +353,10 @@ export const useSavedData = () => {
     const { setScore } = useBonus();
     const { setSkips } = useSkips();
     const { setAttackDexState } = useAttackDexState();
+    const { setTypingState } = useTypingSurvival();
     const { attacksState, resetAttacksState, findAttack } = useAttacks();
     const { addWanderers } = useWanderers();
+    const { startSpawn } = useSpawnSchedule();
 
     const {
       currentTypes,
@@ -377,6 +374,7 @@ export const useSavedData = () => {
       skipScore,
       skips,
       attackDexState,
+      typingSurvivalState,
       version: _version,
       ...statePayload
     } = loadedState as Partial<SaveData>;
@@ -592,6 +590,12 @@ export const useSavedData = () => {
     setAttackDexState({
       isAttackDex: attackDexState?.isAttackDex ?? false,
     });
+
+    setTypingState({
+      isTypingMode: typingSurvivalState?.isTypingMode ?? false,
+    });
+
+    startSpawn();
 
     addWanderers();
 

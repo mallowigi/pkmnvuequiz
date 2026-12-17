@@ -2,15 +2,26 @@
 defineProps<{
   stats: {
     label: string;
-    value: number;
+    value: number | string;
     color?: string;
     text?: string;
   }[];
+  columns?: number;
 }>();
 </script>
 
 <template>
-  <div class="stat-grid">
+  <div
+    class="stat-grid"
+    :style="
+      columns
+        ? {
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+          }
+        : undefined
+
+    "
+  >
     <div
       v-for="stat in stats"
       :key="stat.label"

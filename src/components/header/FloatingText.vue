@@ -1,17 +1,35 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 
 import { useBonus } from '@/stores/useBonus.ts';
+
+const props = defineProps<{ target?: Element | null }>();
 
 const { bonusState } = useBonus();
 const bonusShown = ref(false);
 const scoreDelta = ref(0);
 
+const position = ref<{
+  left: string;
+  top: string;
+}>();
+
 watch(
   () => bonusState.score,
-  (newScore, oldScore) => {
+  async (newScore, oldScore) => {
     bonusShown.value = true;
     scoreDelta.value = newScore - oldScore;
+
+    // The target may only be set later in the same update
+    await nextTick();
+
+    if (props.target) {
+      const { left, top } = props.target.getBoundingClientRect();
+      position.value = {
+        left: `${left}px`,
+        top: `${top}px`,
+      };
+    }
 
     setTimeout(() => {
       bonusShown.value = false;
@@ -24,6 +42,7 @@ watch(
 <template>
   <div
     class="bonus"
+    :style="position"
     v-if="bonusShown"
   >
     {{ `+${scoreDelta}` }}
@@ -34,13 +53,13 @@ watch(
 @keyframes score-fade {
   0% {
     opacity: 1;
-    transform: scale(1);
-    top: anchor(--score bottom);
+    translate: 0 0;
+    scale: 1;
   }
   100% {
     opacity: 0;
-    transform: scale(2);
-    top: calc(anchor(--score bottom) - 20px);
+    translate: 0 -20px;
+    scale: 2;
   }
 }
 
