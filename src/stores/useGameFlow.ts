@@ -194,7 +194,6 @@ export const useGameFlow = defineStore('gameFlow', () => {
     if (resumeCountdown.value) return;
 
     // Wait 3 seconds before resuming in typing mode
-    const { typingState } = useTypingSurvival();
     if (!typingState.isTypingMode) {
       doResume();
       return;

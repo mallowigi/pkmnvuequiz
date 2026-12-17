@@ -21,7 +21,7 @@ export const useTypingRecords = defineStore('typingRecords', () => {
   const { statsState, saveStats } = useGlobalStats();
 
   const save = () => {
-    return void saveStats({ typing: statsState.typing });
+    void saveStats({ typing: statsState.typing });
   };
 
   // Selection order does not matter: Gen I+II and Gen II+I share a record
