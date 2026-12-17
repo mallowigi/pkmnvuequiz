@@ -24,6 +24,18 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     typingState.level++;
   };
 
+  const addPokemon = (pokemon: PokemonInfo) => {
+    typingState.visiblePokemon.add(pokemon);
+  };
+
+  const clearPokemon = () => {
+    typingState.visiblePokemon.clear();
+  };
+
+  const removePokemon = (pokemon: PokemonInfo) => {
+    typingState.visiblePokemon.delete(pokemon);
+  };
+
   const enterTypingMode = () => {
     typingState.isTypingMode = true;
     typingState.level = 1;
@@ -46,19 +58,22 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     let retries = 0;
     while (retries < MAX_SPAWN_RETRIES) {
       const newPokemon = getRandomPokemon();
+
       if (newPokemon && getAnimation(newPokemon.id) && !typingState.visiblePokemon.has(newPokemon)) {
         typingState.visiblePokemon.add(newPokemon);
         return;
       }
       retries++;
     }
-    console.warn('Failed to spawn a unique pokemon');
   };
 
   return {
+    addPokemon,
+    clearPokemon,
     enterTypingMode,
     exitTypingMode,
     levelUp,
+    removePokemon,
     setTypingState,
     spawn,
     typingState,
