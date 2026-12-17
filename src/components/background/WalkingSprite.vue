@@ -1,24 +1,29 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, watch, ref } from 'vue';
 
-import { useCrossingSprite } from '@/composables/useCrossingSprite.ts';
 import { usePlaySounds } from '@/composables/usePlaySounds.ts';
-import { useWanderingSprite } from '@/composables/useWanderingSprite.ts';
+import { type MovementMode, useSpriteMovement } from '@/composables/useSpriteMovement.ts';
 import { getAnimation } from '@/data/wanderingSprites.ts';
 import { usePkmnData } from '@/stores/usePkmnStore.ts';
-import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { type WanderingAnimation } from '@/types.ts';
 
-const props = defineProps<{
-  spriteId: string;
-  active: boolean;
+const props = withDefaults(
+  defineProps<{
+    spriteId: string;
+    active: boolean;
+    movement?: MovementMode;
+  }>(),
+  { movement: 'wander' },
+);
+
+const emit = defineEmits<{
+  escape: [];
 }>();
 
 const SLOWDOWN = 1.5;
 
 const { playPokemonCry } = usePlaySounds();
 const { findPokemon } = usePkmnData();
-const { typingState, removePokemon } = useTypingSurvival();
 
 const getWalkCycleMs = (animation: WanderingAnimation) => {
   const sumTicks = animation.durations.reduce((acc, duration) => acc + duration, 0);
@@ -45,44 +50,11 @@ const REACTION_FRAMES = 2;
 const reactionRow = ref(0);
 let reactionTimer: ReturnType<typeof setTimeout> | undefined;
 
-// Each sprite wanders on its own. The margin keeps the whole sprite inside the viewport.
-const { wanderingState, startWandering, resumeWandering, stopWandering } = useWanderingSprite({
+// The margin keeps the whole sprite inside the viewport.
+const movement = useSpriteMovement(props.movement, {
   margin: Math.max(animation.frameWidth, animation.frameHeight),
+  onEscape: () => emit('escape'),
 });
-
-const { crossingState, startCrossing, stopCrossing, resumeCrossing } = useCrossingSprite({
-  margin: Math.max(animation.frameWidth, animation.frameHeight),
-  onEscape: () => {
-    const foundPokemon = findPokemon(props.spriteId);
-    if (foundPokemon) {
-      removePokemon(foundPokemon);
-    }
-  },
-});
-
-const startMoving = () => {
-  if (typingState.isTypingMode) {
-    startCrossing();
-  } else {
-    startWandering();
-  }
-};
-
-const stopMoving = () => {
-  if (typingState.isTypingMode) {
-    stopCrossing();
-  } else {
-    stopWandering();
-  }
-};
-
-const resumeMoving = () => {
-  if (typingState.isTypingMode) {
-    resumeCrossing();
-  } else {
-    resumeWandering();
-  }
-};
 
 let started = false;
 
@@ -90,9 +62,9 @@ const hasReaction = ref(false);
 
 const start = () => {
   if (started) {
-    resumeMoving();
+    movement.resume();
   } else {
-    startMoving();
+    movement.start();
     started = true;
   }
 };
@@ -103,25 +75,12 @@ onMounted(() => {
 
 watch(
   () => props.active,
-  (isActive) => (isActive ? start() : stopMoving()),
+  (isActive) => (isActive ? start() : movement.pause()),
 );
 
-const spriteRow = computed(() => {
-  if (typingState.isTypingMode) {
-    const directionIndex = crossingState.direction;
-    return directionIndex * animation.frameHeight;
-  } else {
-    const directionIndex = wanderingState.direction;
-    return directionIndex * animation.frameHeight;
-  }
-});
+const spriteRow = computed(() => movement.state.direction * animation.frameHeight);
 
-const paused = computed(() => {
-  if (typingState.isTypingMode) {
-    return !crossingState.isMoving;
-  }
-  return !wanderingState.isMoving;
-});
+const paused = computed(() => !movement.state.isMoving);
 
 const respond = () => {
   const pokemonId = props.spriteId.replace(/-shiny$/, '');
@@ -142,14 +101,6 @@ const respond = () => {
 onUnmounted(() => {
   clearTimeout(reactionTimer);
 });
-
-const state = computed(() => {
-  if (typingState.isTypingMode) {
-    return crossingState;
-  } else {
-    return wanderingState;
-  }
-});
 </script>
 
 <template>
@@ -158,8 +109,8 @@ const state = computed(() => {
     :class="{ paused: paused }"
     @click="respond"
     :style="{
-      transform: `translate(${state.position.x}px, ${state.position.y}px)`,
-      transition: `transform ${state.legDuration}ms linear`,
+      transform: `translate(${movement.state.position.x}px, ${movement.state.position.y}px)`,
+      transition: `transform ${movement.state.legDuration}ms linear`,
       backgroundImage: `url(${sprite})`,
       width: `${animation.frameWidth}px`,
       height: `${animation.frameHeight}px`,

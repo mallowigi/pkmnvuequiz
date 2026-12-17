@@ -8,7 +8,7 @@ import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 const { flowState } = useGameFlow();
-const { typingState } = useTypingSurvival();
+const { typingState, removePokemon } = useTypingSurvival();
 const visibility = useDocumentVisibility();
 const { getStatus } = usePokemons();
 
@@ -33,7 +33,9 @@ const hidden = computed(() => {
       v-for="poke in typingState.visiblePokemon"
       :key="poke.id"
       :active="active"
+      movement="cross"
       :sprite-id="toSpriteKey(poke.id, getStatus(poke).isShiny)"
+      @escape="removePokemon(poke)"
     />
   </div>
 </template>
