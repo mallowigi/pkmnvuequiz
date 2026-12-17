@@ -17,7 +17,7 @@ const active = computed(() => {
 });
 
 const hidden = computed(() => {
-  if (flowState.gameSelectionState || flowState.isPaused) return true;
+  if (flowState.gameSelectionState) return true;
 
   return !typingState.isTypingMode;
 });
@@ -27,6 +27,7 @@ const hidden = computed(() => {
   <div
     class="wanderers hide-mobile"
     v-if="!hidden"
+    v-show="!flowState.isPaused"
   >
     <WalkingSprite
       v-for="poke in typingState.visiblePokemon"

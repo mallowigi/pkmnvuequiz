@@ -1,7 +1,7 @@
 import { useWindowSize } from '@vueuse/core';
-import { reactive, onUnmounted, computed } from 'vue';
+import { reactive, onUnmounted } from 'vue';
 
-import { WalkingDirection, type Point, type Rectangle } from '@/types.ts';
+import { WalkingDirection, type Point } from '@/types.ts';
 import { randomBetween } from '@/utils/utils.ts';
 
 type CrossingSpriteState = {
@@ -11,11 +11,16 @@ type CrossingSpriteState = {
   legDuration: number;
 };
 
-const getLegDurationMs = () => {
+type CrossingOptions = {
+  margin?: number;
+  onEscape?: () => void;
+};
+
+const getCrossingDurationMs = () => {
   return randomBetween(10_000, 20_000);
 };
 
-export const useCrossingSprite = ({ margin = 0 }: { speed?: number; margin?: number } = {}) => {
+export const useCrossingSprite = ({ margin = 0, onEscape }: CrossingOptions = {}) => {
   const crossingState = reactive<CrossingSpriteState>({
     direction: WalkingDirection.Right,
     isMoving: false,
@@ -26,71 +31,81 @@ export const useCrossingSprite = ({ margin = 0 }: { speed?: number; margin?: num
   let timer: ReturnType<typeof setTimeout>;
 
   const { height, width } = useWindowSize();
-  // The walkable area is the whole window; being computed, it follows window resizes.
-  const rect = computed<Rectangle>(() => ({
-    height: height.value,
-    width: width.value,
-    x: 0,
-    y: 0,
-  }));
 
-  const walkTo = (target: Point) => {
-    const direction = WalkingDirection.Right;
-    const legDurationMs = getLegDurationMs();
+  let legDurationMs = 0;
+  let legStartedAt = 0;
+  let legFromX = 0;
 
-    crossingState.direction = direction;
+  const exitX = () => {
+    return width.value + margin;
+  };
+
+  const walk = () => {
+    legFromX = crossingState.position.x;
+    legStartedAt = performance.now();
+
     crossingState.isMoving = true;
-    crossingState.position = target;
+    crossingState.position = {
+      x: exitX(),
+      y: crossingState.position.y,
+    };
     crossingState.legDuration = legDurationMs;
 
-    // Pause in legDurationMs
     timer = setTimeout(() => {
       crossingState.isMoving = false;
+      legDurationMs = 0;
+      onEscape?.();
     }, legDurationMs);
   };
 
-  const pickEntrance = (): { from: Point; to: Point } => {
-    const { width, height } = rect.value;
-    const inset = width + margin;
-    const randomY = randomBetween(margin, height - margin);
-
-    switch (Math.floor(Math.random() * 4)) {
-      default:
-        return {
-          from: { x: -margin, y: randomY },
-          to: { x: inset, y: randomY },
-        };
-    }
-  };
-
-  const startWandering = () => {
-    stopWandering();
-
-    const { from, to } = pickEntrance();
-    crossingState.position = from;
-
-    requestAnimationFrame(() => {
-      walkTo(to);
-    });
-  };
-
-  const resumeWandering = () => {
-    stopWandering();
-  };
-
-  const stopWandering = () => {
+  const stopCrossing = () => {
     clearTimeout(timer);
     crossingState.isMoving = false;
   };
 
-  onUnmounted(() => {
-    stopWandering();
-  });
+  const startCrossing = () => {
+    stopCrossing();
+
+    legDurationMs = getCrossingDurationMs();
+    crossingState.legDuration = 0;
+    crossingState.position = {
+      x: -margin,
+      y: randomBetween(margin, Math.max(margin, height.value - margin)),
+    };
+
+    requestAnimationFrame(walk);
+  };
+
+  // Freezes the sprite where it currently is, assuming a constant speed along the leg.
+  const pauseCrossing = () => {
+    if (!crossingState.isMoving) return;
+
+    const elapsedMs = Math.min(performance.now() - legStartedAt, legDurationMs);
+    const progress = elapsedMs / legDurationMs;
+
+    stopCrossing();
+    legDurationMs -= elapsedMs;
+
+    crossingState.legDuration = 0;
+    crossingState.position = {
+      x: legFromX + (exitX() - legFromX) * progress,
+      y: crossingState.position.y,
+    };
+  };
+
+  const resumeCrossing = () => {
+    if (crossingState.isMoving || legDurationMs <= 0) return;
+
+    requestAnimationFrame(walk);
+  };
+
+  onUnmounted(stopCrossing);
 
   return {
     crossingState,
-    resumeWandering,
-    startWandering,
-    stopWandering,
+    pauseCrossing,
+    resumeCrossing,
+    startCrossing,
+    stopCrossing,
   };
 };
