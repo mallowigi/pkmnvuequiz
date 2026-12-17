@@ -1,6 +1,7 @@
 import { acceptHMRUpdate, defineStore } from 'pinia';
 import { reactive } from 'vue';
 
+import { getAnimation, loadAnimatedSprites } from '@/data/wanderingSprites.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
 import type { PokemonInfo } from '@/types.ts';
 
@@ -38,13 +39,14 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     typingState.isTypingMode = newTypingState.isTypingMode;
   };
 
-  const spawn = () => {
+  const spawn = async () => {
     const { getRandomPokemon } = usePokemons();
+    await loadAnimatedSprites();
 
     let retries = 0;
     while (retries < MAX_SPAWN_RETRIES) {
       const newPokemon = getRandomPokemon();
-      if (newPokemon && !typingState.visiblePokemon.has(newPokemon)) {
+      if (newPokemon && getAnimation(newPokemon.id) && !typingState.visiblePokemon.has(newPokemon)) {
         typingState.visiblePokemon.add(newPokemon);
         return;
       }

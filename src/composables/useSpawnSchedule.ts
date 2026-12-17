@@ -23,7 +23,7 @@ const trySpawn = () => {
   delayMs.value = intervalMs.value;
 
   if (typingState.visiblePokemon.size < MAX_VISIBLE) {
-    spawn();
+    void spawn();
   }
 };
 

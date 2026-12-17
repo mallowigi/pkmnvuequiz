@@ -968,6 +968,21 @@
     "frameWidth": 56,
     "shiny": true
   },
+  "basculegionf": {
+    "durations": [
+      10,
+      8,
+      8,
+      8,
+      10,
+      8,
+      8,
+      8
+    ],
+    "frameHeight": 72,
+    "frameWidth": 56,
+    "shiny": true
+  },
   "basculin": {
     "durations": [
       6,
@@ -1671,6 +1686,17 @@
     "frameHeight": 32,
     "frameWidth": 24,
     "shiny": true
+  },
+  "carkol": {
+    "durations": [
+      8,
+      10,
+      8,
+      10
+    ],
+    "frameHeight": 40,
+    "frameWidth": 32,
+    "shiny": false
   },
   "carnivine": {
     "durations": [
@@ -5973,6 +5999,17 @@
     "frameWidth": 24,
     "shiny": true
   },
+  "indeedeef": {
+    "durations": [
+      8,
+      10,
+      8,
+      10
+    ],
+    "frameHeight": 48,
+    "frameWidth": 24,
+    "shiny": true
+  },
   "infernape": {
     "durations": [
       6,
@@ -7829,6 +7866,17 @@
     "shiny": true
   },
   "meowstic": {
+    "durations": [
+      6,
+      8,
+      6,
+      8
+    ],
+    "frameHeight": 48,
+    "frameWidth": 32,
+    "shiny": true
+  },
+  "meowsticf": {
     "durations": [
       6,
       8,
