@@ -14,6 +14,7 @@ import { usePokemons } from '@/stores/usePokemons.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useSettings } from '@/stores/useSettings.ts';
 import { useState } from '@/stores/useState.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useWanderers } from '@/stores/useWanderers.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 import { capitalize } from '@/utils/utils';
@@ -112,6 +113,15 @@ export const usePokemonInput = ({ clearInput }: Props) => {
     playFailSound();
     clearInput();
     return true;
+  };
+
+  const handleInScreen = (foundEntries: DexEntry[], isPartOfAnother: boolean) => {
+    const { typingState, hasPokemon } = useTypingSurvival();
+    if (!typingState.isTypingMode) return false;
+    if (foundEntries.some(hasPokemon)) return false;
+    if (isPartOfAnother) return true;
+
+    return notifyError(t('notOnScreen', { name: capitalize(getEntryName(foundEntries[0])) }));
   };
 
   const handleAlreadyFound = (foundEntries: DexEntry[], isPartOfAnother: boolean) => {
@@ -213,6 +223,7 @@ export const usePokemonInput = ({ clearInput }: Props) => {
       },
     ],
     constraints: [
+      handleInScreen,
       handleAlreadyFound,
       handleNotInCurrentGameMode,
       handleWrongOrder,

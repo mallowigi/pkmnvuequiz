@@ -146,14 +146,10 @@ onUnmounted(() => {
   background-position-y: calc(-1 * var(--sprite-row));
   background-repeat: no-repeat;
   animation: walk var(--duration) steps(var(--frames)) infinite;
-  scale: 1.3;
+  scale: 1.5;
   pointer-events: auto;
   cursor: pointer;
-  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.9)) drop-shadow(0 0 1px rgb(255 255 255 / 0.5));
-
-  &.paused {
-    animation: none;
-  }
+  -webkit-font-smoothing: subpixel-antialiased;
 }
 
 @keyframes react {

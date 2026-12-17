@@ -7,6 +7,7 @@ import { toSpriteKey } from '@/data/wanderingSprites.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
+import type { PokemonInfo } from '@/types.ts';
 const { flowState } = useGameFlow();
 const { typingState, removePokemon } = useTypingSurvival();
 const visibility = useDocumentVisibility();
@@ -47,7 +48,7 @@ const freezeCrossing = (el: Element) => {
         :key="poke.id"
         :active="active"
         movement="cross"
-        :sprite-id="toSpriteKey(poke.id, getStatus(poke).isShiny)"
+        :sprite-id="toSpriteKey(poke.id, getStatus(poke as PokemonInfo).isShiny)"
         @escape="removePokemon(poke)"
       />
     </TransitionGroup>

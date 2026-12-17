@@ -1,30 +1,34 @@
 import { acceptHMRUpdate, defineStore } from 'pinia';
 import { reactive } from 'vue';
 
+import type { DexEntry } from '@/composables/useCurrentDex.ts';
 import { getAnimation, loadAnimatedSprites } from '@/data/wanderingSprites.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
-import type { PokemonInfo } from '@/types.ts';
 
 const MAX_SPAWN_RETRIES = 40;
 
 type TypingState = {
   isTypingMode: boolean;
   level: number;
-  visiblePokemon: Set<PokemonInfo>;
+  visiblePokemon: Set<DexEntry>;
 };
 
 export const useTypingSurvival = defineStore('typingSurvival', () => {
   const typingState = reactive<TypingState>({
     isTypingMode: false,
     level: 1,
-    visiblePokemon: new Set<PokemonInfo>(),
+    visiblePokemon: new Set<DexEntry>(),
   });
 
   const levelUp = () => {
     typingState.level++;
   };
 
-  const addPokemon = (pokemon: PokemonInfo) => {
+  const hasPokemon = (pokemon: DexEntry) => {
+    return typingState.visiblePokemon.has(pokemon);
+  };
+
+  const addPokemon = (pokemon: DexEntry) => {
     typingState.visiblePokemon.add(pokemon);
   };
 
@@ -33,11 +37,11 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     typingState.visiblePokemon.clear();
   };
 
-  const removePokemon = (pokemon: PokemonInfo) => {
+  const removePokemon = (pokemon: DexEntry) => {
     typingState.visiblePokemon.delete(pokemon);
   };
 
-  const removeFoundPokemon = (found: PokemonInfo[]) => {
+  const removeFoundPokemon = (found: DexEntry[]) => {
     found.forEach((pokemon) => typingState.visiblePokemon.delete(pokemon));
   };
 
@@ -56,12 +60,12 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
   };
 
   const spawn = async () => {
-    const { getRandomPokemon } = usePokemons();
+    const { getRandomRemainingPokemon } = usePokemons();
     await loadAnimatedSprites();
 
     let retries = 0;
     while (retries < MAX_SPAWN_RETRIES) {
-      const newPokemon = getRandomPokemon();
+      const newPokemon = getRandomRemainingPokemon();
 
       if (newPokemon && getAnimation(newPokemon.id) && !typingState.visiblePokemon.has(newPokemon)) {
         typingState.visiblePokemon.add(newPokemon);
@@ -75,6 +79,7 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     addPokemon,
     enterTypingMode,
     exitTypingMode,
+    hasPokemon,
     levelUp,
     removeFoundPokemon,
     removePokemon,
