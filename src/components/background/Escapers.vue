@@ -15,13 +15,13 @@ const { flowState } = useGameFlow();
 const { typingState, escapePokemon } = useTypingSurvival();
 const visibility = useDocumentVisibility();
 const { getStatus } = usePokemons();
-const { playFailSound } = usePlaySounds();
+const { playLifeDown } = usePlaySounds();
 
 const found = shallowRef<Element | null>(null);
 
 const onEscape = (poke: DexEntry) => {
   if (escapePokemon(poke)) {
-    playFailSound();
+    playLifeDown();
   }
 };
 

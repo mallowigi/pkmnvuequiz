@@ -1,5 +1,5 @@
 import { defineStore, acceptHMRUpdate, storeToRefs } from 'pinia';
-import { reactive, computed, watch } from 'vue';
+import { reactive, computed, ref, watch } from 'vue';
 
 import { useAchievements } from '@/composables/useAchievements.ts';
 import { useAppBreakpoints } from '@/composables/useAppBreakpoints.ts';
@@ -20,6 +20,7 @@ import { useMessages } from '@/stores/useMessages.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTouches } from '@/stores/useTouches.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 import type { GameFlowState, GameSelectionState, ChallengeMode } from '@/types.ts';
 
@@ -61,6 +62,8 @@ export const useGameFlow = defineStore('gameFlow', () => {
   });
 
   let roomWatcher: (() => void) | null = null;
+  let countdownTimer: ReturnType<typeof setInterval>;
+  const resumeCountdown = ref(0);
 
   const initRoom = async () => {
     if (!roomState.room) return;
@@ -155,7 +158,13 @@ export const useGameFlow = defineStore('gameFlow', () => {
     if (roomState.isActive) incrementMultiplayerPlays();
   };
 
+  const cancelResumeCountdown = () => {
+    clearInterval(countdownTimer);
+    resumeCountdown.value = 0;
+  };
+
   const pauseGame = () => {
+    cancelResumeCountdown();
     flowState.isPaused = true;
     stopTypeCycle();
     stopGenCycle();
@@ -163,15 +172,36 @@ export const useGameFlow = defineStore('gameFlow', () => {
     pauseSpawn();
   };
 
-  const resumeGame = () => {
+  const doResume = () => {
     flowState.isPaused = false;
     startTypeCycle();
     startGenCycle();
     resumeSpawn();
   };
 
+  const resumeGame = () => {
+    if (resumeCountdown.value) return;
+
+    // Wait 3 seconds before resuming in typing mode
+    const { typingState } = useTypingSurvival();
+    if (!typingState.isTypingMode) {
+      doResume();
+      return;
+    }
+
+    resumeCountdown.value = 3;
+    countdownTimer = setInterval(() => {
+      resumeCountdown.value--;
+
+      if (resumeCountdown.value > 0) return;
+
+      cancelResumeCountdown();
+      doResume();
+    }, 1000);
+  };
+
   const toggleGame = () => {
-    if (flowState.isPaused) {
+    if (flowState.isPaused && !resumeCountdown.value) {
       resumeGame();
     } else {
       pauseGame();
@@ -287,6 +317,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
     isInGame,
     pauseGame,
     resetFlowState,
+    resumeCountdown,
     resumeGame,
     setChallengeMode,
     setFlowState,

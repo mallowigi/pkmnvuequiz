@@ -41,7 +41,7 @@ import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 
 const { state, setDarkMode } = useState();
 const { flowState } = useGameFlow();
-const { isInGame } = storeToRefs(useGameFlow());
+const { isInGame, resumeCountdown } = storeToRefs(useGameFlow());
 const { credits } = useCredits();
 const { roomState } = useRooms();
 const typeStyles = useTypeStyles();
@@ -139,6 +139,12 @@ watch(
     <div
       ref="gameContent"
       class="game-content"
+
+    <GameHeader />
+
+    <div
+      ref="gameContent"
+      class="game-content"
     >
       <Game />
       <GameFooter />
@@ -159,7 +165,7 @@ watch(
 
     <!-- Pause -->
     <FadeTransition>
-      <PauseOverlay v-if="flowState.isPaused" />
+      <PauseOverlay v-if="flowState.isPaused && !resumeCountdown" />
     </FadeTransition>
 
     <!-- Game Selection -->

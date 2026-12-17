@@ -43,7 +43,6 @@ const resetGame = () => {
         class="rad-br-tl danger-btn"
         @click="giveUp"
         v-game-ended
-        v-hide-typing
         v-if="isOwner"
       >
         {{ t('giveUp') }}
@@ -52,7 +51,6 @@ const resetGame = () => {
       <RoundedButton
         class="rad-br-tl danger-btn"
         @click="resetGame"
-        v-hide-typing
         v-if="isOwner"
       >
         {{ t('reset') }}

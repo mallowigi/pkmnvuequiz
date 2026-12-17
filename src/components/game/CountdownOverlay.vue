@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
 
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 
 const { timerState } = useTimer();
 const gameFlowStore = useGameFlow();
-const { isInGame } = storeToRefs(gameFlowStore);
+const { isInGame, resumeCountdown } = storeToRefs(gameFlowStore);
 
 const remainingSeconds = computed(() => {
   if (!timerState.isLimited) return 0;
   return timerState.minutes! * 60 - (timerState.elapsed ?? 0);
+});
+
+const displayedSeconds = computed(() => {
+  if (resumeCountdown.value > 0) {
+    return resumeCountdown.value;
+  }
+
+  return showCountdown.value ? remainingSeconds.value : 0;
 });
 
 const showCountdown = computed(() => {
@@ -31,11 +39,11 @@ const showCountdown = computed(() => {
   <Teleport to="body">
     <Transition name="countdown">
       <div
-        v-if="showCountdown"
-        :key="remainingSeconds"
+        v-if="displayedSeconds"
+        :key="displayedSeconds"
         class="countdown-overlay"
       >
-        {{ remainingSeconds }}
+        {{ displayedSeconds }}
       </div>
     </Transition>
   </Teleport>
