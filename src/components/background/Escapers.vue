@@ -4,24 +4,33 @@ import { computed, shallowRef } from 'vue';
 
 import WalkingSprite from '@/components/background/WalkingSprite.vue';
 import FloatingText from '@/components/header/FloatingText.vue';
+import type { DexEntry } from '@/composables/useCurrentDex.ts';
+import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { toSpriteKey } from '@/data/wanderingSprites.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import type { PokemonInfo } from '@/types.ts';
 const { flowState } = useGameFlow();
-const { typingState, removePokemon } = useTypingSurvival();
+const { typingState, escapePokemon } = useTypingSurvival();
 const visibility = useDocumentVisibility();
 const { getStatus } = usePokemons();
+const { playFailSound } = usePlaySounds();
 
 const found = shallowRef<Element | null>(null);
+
+const onEscape = (poke: DexEntry) => {
+  if (escapePokemon(poke)) {
+    playFailSound();
+  }
+};
 
 const active = computed(() => {
   return typingState.isTypingMode && !flowState.isPaused && visibility.value === 'visible';
 });
 
 const hidden = computed(() => {
-  if (flowState.gameSelectionState) return true;
+  if (flowState.gameSelectionState || flowState.isEnded) return true;
 
   return !typingState.isTypingMode;
 });
@@ -53,7 +62,7 @@ const freezeCrossing = (el: Element) => {
         :active="active"
         movement="cross"
         :sprite-id="toSpriteKey(poke.id, getStatus(poke as PokemonInfo).isShiny)"
-        @escape="removePokemon(poke)"
+        @escape="onEscape(poke)"
       />
     </TransitionGroup>
 

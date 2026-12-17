@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DarkModeToggle from '@/components/header/DarkModeToggle.vue';
 import GameTimer from '@/components/header/GameTimer.vue';
+import LivesCounter from '@/components/header/LivesCounter.vue';
 import PokemonCounts from '@/components/header/PokemonCounts.vue';
 import PokemonInput from '@/components/header/PokemonInput.vue';
 import Watermark from '@/components/header/Watermark.vue';
@@ -21,6 +22,9 @@ import Watermark from '@/components/header/Watermark.vue';
 
         <!-- Timer -->
         <GameTimer />
+
+        <!-- Lives (typing mode) -->
+        <LivesCounter />
       </div>
     </section>
 

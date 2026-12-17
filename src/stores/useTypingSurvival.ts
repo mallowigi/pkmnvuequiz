@@ -3,20 +3,27 @@ import { reactive } from 'vue';
 
 import type { DexEntry } from '@/composables/useCurrentDex.ts';
 import { getAnimation, loadAnimatedSprites } from '@/data/wanderingSprites.ts';
+import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
 
+export const MAX_LIVES = 3;
 const MAX_SPAWN_RETRIES = 40;
+const FOUND_PER_LEVEL = 10;
 
 type TypingState = {
   isTypingMode: boolean;
   level: number;
+  lives: number;
+  eliminations: number;
   visiblePokemon: Set<DexEntry>;
 };
 
 export const useTypingSurvival = defineStore('typingSurvival', () => {
   const typingState = reactive<TypingState>({
+    eliminations: 0,
     isTypingMode: false,
     level: 1,
+    lives: MAX_LIVES,
     visiblePokemon: new Set<DexEntry>(),
   });
 
@@ -34,15 +41,32 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
 
   const resetRun = () => {
     typingState.level = 1;
+    typingState.lives = MAX_LIVES;
+    typingState.eliminations = 0;
     typingState.visiblePokemon.clear();
   };
 
-  const removePokemon = (pokemon: DexEntry) => {
-    typingState.visiblePokemon.delete(pokemon);
+  // A Pokémon that reached the end of the screen costs a life. Returns whether a life was lost.
+  const escapePokemon = (pokemon: DexEntry) => {
+    const { giveUp } = useGameFlow();
+    if (!typingState.visiblePokemon.delete(pokemon)) return false;
+
+    typingState.lives--;
+
+    if (typingState.lives <= 0) giveUp();
+
+    return true;
   };
 
   const removeFoundPokemon = (found: DexEntry[]) => {
-    found.forEach((pokemon) => typingState.visiblePokemon.delete(pokemon));
+    found.forEach((pokemon) => {
+      if (!typingState.visiblePokemon.delete(pokemon)) return;
+
+      typingState.eliminations++;
+      if (typingState.eliminations % FOUND_PER_LEVEL === 0) {
+        levelUp();
+      }
+    });
   };
 
   const enterTypingMode = () => {
@@ -78,11 +102,11 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
   return {
     addPokemon,
     enterTypingMode,
+    escapePokemon,
     exitTypingMode,
     hasPokemon,
     levelUp,
     removeFoundPokemon,
-    removePokemon,
     resetRun,
     setTypingState,
     spawn,

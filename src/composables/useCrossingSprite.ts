@@ -36,8 +36,9 @@ export const useCrossingSprite = ({ margin = 0, onEscape }: CrossingOptions = {}
   let legStartedAt = 0;
   let legFromX = 0;
 
+  // The sprite has fully left the screen once its left edge reaches the viewport edge
   const exitX = () => {
-    return width.value + margin;
+    return width.value;
   };
 
   const walk = () => {
