@@ -25,6 +25,8 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
 
   const enterTypingMode = () => {
     typingState.isTypingMode = true;
+    typingState.level = 1;
+    typingState.visiblePokemon.clear();
   };
 
   const exitTypingMode = () => {

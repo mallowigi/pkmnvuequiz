@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n';
 import RoundedButton from '@/components/common/RoundedButton.vue';
 import { useAppBreakpoints } from '@/composables/useAppBreakpoints.ts';
 import { useFirebase } from '@/composables/useFirebase.ts';
-import { useSpawnSchedule } from '@/composables/useSpawnSchedule.ts';
 import { useAttackDexState } from '@/stores/useAttackDexState.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useMessages } from '@/stores/useMessages.ts';
@@ -16,7 +15,6 @@ const { t } = useI18n();
 const { setGameSelectionState, setChallengeMode } = useGameFlow();
 const { enterAttackDex } = useAttackDexState();
 const { enterTypingMode } = useTypingSurvival();
-const { startSpawn } = useSpawnSchedule();
 const strategy = useCurrentStrategy();
 
 const { isMobile } = useAppBreakpoints();
@@ -57,7 +55,6 @@ const selectAttackDex = () => {
 const selectTypingMode = () => {
   enterTypingMode();
   selectFreeMode();
-  startSpawn();
 };
 </script>
 

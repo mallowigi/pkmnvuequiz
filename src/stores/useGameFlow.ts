@@ -8,6 +8,7 @@ import { useFirebase } from '@/composables/useFirebase.ts';
 import { useLastInput } from '@/composables/useLastInput.ts';
 import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { useSavedData } from '@/composables/useSavedData.ts';
+import { useSpawnSchedule } from '@/composables/useSpawnSchedule.ts';
 import { useVoice } from '@/composables/useVoice.ts';
 import { i18n } from '@/main.ts';
 import { useBonus } from '@/stores/useBonus.ts';
@@ -45,6 +46,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
   const { roomState, joinOrCreateRoom, destroyRoom } = useRooms();
   const { setDialog } = useDialogs();
   const { showUserMessage } = useMessages();
+  const { startSpawn, stopSpawn, pauseSpawn, resumeSpawn } = useSpawnSchedule();
 
   const flowState = reactive<GameFlowState>({
     challengeMode: 'free',
@@ -146,6 +148,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
     resetBonus();
     startTypeCycle();
     startGenCycle();
+    startSpawn();
 
     await initRoom();
 
@@ -157,12 +160,14 @@ export const useGameFlow = defineStore('gameFlow', () => {
     stopTypeCycle();
     stopGenCycle();
     stopVoice();
+    pauseSpawn();
   };
 
   const resumeGame = () => {
     flowState.isPaused = false;
     startTypeCycle();
     startGenCycle();
+    resumeSpawn();
   };
 
   const toggleGame = () => {
@@ -186,6 +191,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopGenCycle();
       stopVoice();
       removeAutoSave();
+      stopSpawn();
 
       strategy.value.recordGameEnd();
       checkAchievements();
@@ -211,6 +217,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopTypeCycle();
       stopGenCycle();
       stopVoice();
+      stopSpawn();
 
       strategy.value.recordGiveUp();
       incrementGameOvers();

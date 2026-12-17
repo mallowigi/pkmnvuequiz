@@ -15,7 +15,7 @@ if (typeof document !== 'undefined') {
     if (document.visibilityState !== 'visible') return;
 
     const ctx = Howler.ctx;
-    if (ctx && ctx.state !== 'running') {
+    if (ctx && ctx.wanderingState !== 'running') {
       void ctx.resume();
     }
   });
