@@ -15,40 +15,52 @@ export const useBonus = defineStore('bonus', () => {
   });
 
   let timeouts: ReturnType<typeof setTimeout>[] = [];
+  // Bonus decays on active time only: [elapsed ms, bonus] steps, paused with the game
+  const BONUS_STEPS: [number, number][] = [
+    [3000, 4],
+    [7000, 3],
+    [15000, 2],
+    [30000, 1],
+  ];
+  let activeMs = 0;
+  let resumedAt: number | null = null;
 
   const clearTimeouts = () => {
     timeouts.forEach((t) => clearTimeout(t));
     timeouts = [];
   };
 
+  const scheduleSteps = () => {
+    resumedAt = performance.now();
+
+    BONUS_STEPS.filter(([at]) => at > activeMs).forEach(([at, bonus]) => {
+      timeouts.push(
+        setTimeout(() => {
+          bonusState.bonus = bonus;
+        }, at - activeMs),
+      );
+    });
+  };
+
   const startBonusSequence = () => {
     clearTimeouts();
     startComboTimer();
     bonusState.bonus = 5;
+    activeMs = 0;
+    scheduleSteps();
+  };
 
-    timeouts.push(
-      setTimeout(() => {
-        bonusState.bonus = 4;
-      }, 3000),
-    );
+  const pauseBonus = () => {
+    if (resumedAt === null) return;
+    activeMs += performance.now() - resumedAt;
+    resumedAt = null;
+    clearTimeouts();
+  };
 
-    timeouts.push(
-      setTimeout(() => {
-        bonusState.bonus = 3;
-      }, 7000),
-    );
-
-    timeouts.push(
-      setTimeout(() => {
-        bonusState.bonus = 2;
-      }, 15000),
-    );
-
-    timeouts.push(
-      setTimeout(() => {
-        bonusState.bonus = 1;
-      }, 30000),
-    );
+  const resumeBonus = () => {
+    // Only a running sequence (started by a scoring answer) resumes
+    if (resumedAt !== null || bonusState.bonus === 1) return;
+    scheduleSteps();
   };
 
   const addScore = (isShadowed: boolean) => {
@@ -77,6 +89,9 @@ export const useBonus = defineStore('bonus', () => {
   };
 
   const resetBonus = () => {
+    clearTimeouts();
+    resumedAt = null;
+    activeMs = 0;
     bonusState.score = 0;
     bonusState.bonus = 1;
     bonusState.spellCheckerTriggered = false;
@@ -85,7 +100,9 @@ export const useBonus = defineStore('bonus', () => {
   return {
     addScore,
     bonusState,
+    pauseBonus,
     resetBonus,
+    resumeBonus,
     setScore,
     setSpellCheckerTriggered,
   };
