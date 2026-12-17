@@ -4,18 +4,27 @@ import { reactive } from 'vue';
 import type { DexEntry } from '@/composables/useCurrentDex.ts';
 import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { getAnimation, loadAnimatedSprites } from '@/data/wanderingSprites.ts';
+import { useBonus } from '@/stores/useBonus.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
+import { useTimer } from '@/stores/useTimer.ts';
+import { type RunRecord, useTypingRecords } from '@/stores/useTypingRecords.ts';
 
 export const MAX_LIVES = 3;
 const MAX_SPAWN_RETRIES = 40;
 const FOUND_PER_LEVEL = 10;
+const TOP_LEVEL = 6;
 
 type TypingState = {
   isTypingMode: boolean;
   level: number;
+  level6Seconds: number;
   lives: number;
   eliminations: number;
+  // Records beaten by the last finished run
+  newRecords: RunRecord[];
+  // Eliminations made before the first life was lost, null until it happens
+  untouchable: number | null;
   visiblePokemon: Set<DexEntry>;
 };
 
@@ -24,11 +33,15 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     eliminations: 0,
     isTypingMode: false,
     level: 1,
+    level6Seconds: 0,
     lives: MAX_LIVES,
+    newRecords: [],
+    untouchable: null,
     visiblePokemon: new Set<DexEntry>(),
   });
 
   const { playLevelUp } = usePlaySounds();
+  const { addPlayTime, recordRun, addElimination } = useTypingRecords();
 
   const levelUp = () => {
     typingState.level++;
@@ -45,9 +58,35 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
 
   const resetRun = () => {
     typingState.level = 1;
+    typingState.level6Seconds = 0;
     typingState.lives = MAX_LIVES;
     typingState.eliminations = 0;
+    typingState.newRecords = [];
+    typingState.untouchable = null;
     typingState.visiblePokemon.clear();
+  };
+
+  // Called every active second of a run
+  const tickRun = () => {
+    addPlayTime(1);
+
+    if (typingState.level >= TOP_LEVEL) {
+      typingState.level6Seconds++;
+    }
+  };
+
+  // The run ends by losing the last life: only then do records count
+  const finishRun = () => {
+    const { bonusState } = useBonus();
+    const { timerState } = useTimer();
+
+    typingState.newRecords = recordRun({
+      eliminations: typingState.eliminations,
+      level6Time: typingState.level6Seconds,
+      score: bonusState.score,
+      time: timerState.elapsed ?? 0,
+      untouchable: typingState.untouchable ?? typingState.eliminations,
+    });
   };
 
   // A Pokémon that reached the end of the screen costs a life. Returns whether a life was lost.
@@ -56,8 +95,10 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     if (typingState.lives <= 0 || !typingState.visiblePokemon.delete(pokemon)) return false;
 
     typingState.lives--;
+    typingState.untouchable ??= typingState.eliminations;
 
     if (typingState.lives <= 0) {
+      finishRun();
       giveUp();
     }
 
@@ -69,6 +110,8 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
       if (!typingState.visiblePokemon.delete(pokemon)) return;
 
       typingState.eliminations++;
+      addElimination();
+
       if (typingState.eliminations % FOUND_PER_LEVEL === 0) {
         levelUp();
       }
@@ -116,6 +159,7 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     resetRun,
     setTypingState,
     spawn,
+    tickRun,
     typingState,
   };
 });

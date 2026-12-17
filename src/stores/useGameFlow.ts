@@ -20,6 +20,7 @@ import { useMessages } from '@/stores/useMessages.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTouches } from '@/stores/useTouches.ts';
+import { useTypingRecords } from '@/stores/useTypingRecords.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 import type { GameFlowState, GameSelectionState, ChallengeMode } from '@/types.ts';
@@ -40,11 +41,12 @@ export const useGameFlow = defineStore('gameFlow', () => {
   const { isMobile } = useAppBreakpoints();
   const { toggledMissingno, toggledCheat } = useTouches();
   const { resetInput } = useLastInput();
-  const { resetBonus } = useBonus();
+  const { resetBonus, pauseBonus, resumeBonus } = useBonus();
   const { typingState } = useTypingSurvival();
   const { startTypeCycle, stopTypeCycle } = useCurrentType();
   const { startGenCycle, stopGenCycle } = useCurrentGen();
   const { stopVoice } = useVoice();
+  const { addRun } = useTypingRecords();
   const { roomState, joinOrCreateRoom, destroyRoom } = useRooms();
   const { setDialog } = useDialogs();
   const { showUserMessage } = useMessages();
@@ -157,6 +159,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
     // Start directly on typing mode
     if (typingState.isTypingMode) {
       startTimer();
+      addRun();
     }
 
     await initRoom();
@@ -176,6 +179,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
     stopGenCycle();
     stopVoice();
     pauseSpawn();
+    pauseBonus();
   };
 
   const doResume = () => {
@@ -183,6 +187,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
     startTypeCycle();
     startGenCycle();
     resumeSpawn();
+    resumeBonus();
   };
 
   const resumeGame = () => {
@@ -255,7 +260,11 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopVoice();
       stopSpawn();
 
-      strategy.value.recordGiveUp();
+      // Typing runs have their own records and must not land on the quiz leaderboards
+      if (!typingState.isTypingMode) {
+        strategy.value.recordGiveUp();
+      }
+
       incrementGameOvers();
       checkAchievements();
 

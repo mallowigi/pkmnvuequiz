@@ -168,6 +168,7 @@ declare module 'vue' {
     TrophyIcon: typeof import('./src/components/common/icons/TrophyIcon.vue')['default']
     TypeChooser: typeof import('./src/components/start/genSelection/TypeChooser.vue')['default']
     TypeShuffle: typeof import('./src/components/game/settings/TypeShuffle.vue')['default']
+    TypingProfileStats: typeof import('./src/components/dialogs/userProfile/TypingProfileStats.vue')['default']
     TypingSummary: typeof import('./src/components/game/TypingSummary.vue')['default']
     UserIcon: typeof import('./src/components/common/icons/UserIcon.vue')['default']
     UserProfileDialog: typeof import('./src/components/dialogs/UserProfileDialog.vue')['default']

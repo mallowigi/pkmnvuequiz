@@ -7,6 +7,21 @@ import { auth, db } from '@/firebase.ts';
 import { useMessages } from '@/stores/useMessages.ts';
 import type { Type, SpecialType, MegaType, PokemonInfo } from '@/types.ts';
 
+export type TypingRun = {
+  eliminations: number;
+  score: number;
+  time: number;
+};
+
+export type TypingStats = {
+  bests: Record<string, TypingRun>;
+  eliminations: number;
+  fullLevel6Time: number;
+  fullUntouchable: number;
+  playTime: number;
+  runs: number;
+};
+
 export type GlobalStats = {
   attackDexWins: number;
   chineseNames: number;
@@ -21,6 +36,7 @@ export type GlobalStats = {
   plays: number;
   totalPlayTime: number;
   totalScore: number;
+  typing: TypingStats;
   totalInvokedShadows: number;
   totalInvokedCries: number;
   totalInvokedSpelling: number;
@@ -84,6 +100,14 @@ const initializeStats = (): GlobalStats => ({
     steel: 0,
     water: 0,
   },
+  typing: {
+    bests: {},
+    eliminations: 0,
+    fullLevel6Time: 0,
+    fullUntouchable: 0,
+    playTime: 0,
+    runs: 0,
+  },
 });
 
 export const useGlobalStats = defineStore('globalStats', () => {
@@ -123,6 +147,10 @@ export const useGlobalStats = defineStore('globalStats', () => {
     stats.megaFound = {
       ...initialStats.megaFound,
       ...stats.megaFound,
+    };
+    stats.typing = {
+      ...initialStats.typing,
+      ...stats.typing,
     };
     Object.assign(statsState, stats);
   };
@@ -345,6 +373,7 @@ export const useGlobalStats = defineStore('globalStats', () => {
     onPokemonFound,
     resetComboTimer,
     resetSessionStats,
+    saveStats,
     setStatsState,
     startComboTimer,
     statsState,

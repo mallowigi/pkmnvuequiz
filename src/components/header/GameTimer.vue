@@ -5,6 +5,7 @@ import { computed, watch } from 'vue';
 
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useTimer } from '@/stores/useTimer.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useI18n } from 'vue-i18n';
 import { useSettings } from '@/stores/useSettings.ts';
 import CountdownOverlay from '@/components/game/CountdownOverlay.vue';
@@ -12,6 +13,7 @@ import { formatElapsedTime } from '@/utils/utils.ts';
 
 const { settingsState } = useSettings();
 const { timerState, incElapsed } = useTimer();
+const { typingState, tickRun } = useTypingSurvival();
 const gameFlowStore = useGameFlow();
 const { isInGame } = storeToRefs(gameFlowStore);
 const { pauseGame, giveUp } = gameFlowStore;
@@ -22,7 +24,7 @@ const { pause, resume } = useInterval(1000, {
     if (!timerState.startTime || !isInGame.value) return;
 
     incElapsed();
-
+    if (typingState.isTypingMode) tickRun();
     if (timerState.isLimited && timerState.elapsed! >= timerState.minutes! * 60) {
       giveUp();
     }
