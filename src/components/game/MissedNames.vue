@@ -17,9 +17,11 @@ import { specialTypes } from '@/data/specialTypes.ts';
 import { useLanguages } from '@/stores/useLanguages.ts';
 import { usePkmnData } from '@/stores/usePkmnStore.ts';
 import { useState } from '@/stores/useState.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import type { Language, RegionBox, SpecialType } from '@/types.ts';
 
 const { state } = useState();
+const { typingState } = useTypingSurvival();
 const { getCurrentGameModeBoxes, getSpecialBoxes, getMegaBoxes } = useBoxes();
 const { t } = useI18n();
 const { getLanguageTranslation } = useTranslations();
@@ -85,7 +87,7 @@ const getBoxEntries = (boxId: SpecialType | RegionBox): DexEntry[] => {
 
   <h2 class="gameover">{{ t('thanksForPlaying') }}</h2>
 
-  <TypingSummary />
+  <TypingSummary v-if="typingState.isTypingMode" />
 
   <RoundedBox
     class="root"

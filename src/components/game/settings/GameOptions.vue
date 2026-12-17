@@ -34,6 +34,7 @@ import { useVoice } from '@/composables/useVoice.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useSkips } from '@/stores/useSkips.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useState } from '@/stores/useState.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 
@@ -43,12 +44,14 @@ const { isChallengeMode } = storeToRefs(useGameFlow());
 const { updateShuffles } = useShuffles();
 const { state } = useState();
 const { skipsState, useSkip } = useSkips();
+const { typingState } = useTypingSurvival();
 const { isSupported, isListening, toggleVoice } = useVoice();
 const { isOwner } = storeToRefs(useRooms());
 const { roomState } = useRooms();
 const strategy = useCurrentStrategy();
 
 const canSkip = computed(() => {
+  if (typingState.isTypingMode) return false;
   if (!state.withBoxShuffle && !state.withTypeShuffle) return false;
 
   const numSkips = skipsState.skips;
