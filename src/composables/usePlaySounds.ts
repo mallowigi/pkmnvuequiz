@@ -53,6 +53,24 @@ export const usePlaySounds = () => {
     }, 50);
   };
 
+  const playLifeDown = () => {
+    if (!settingsState.withSound) return;
+
+    soundFile.value = 'assets/sounds/fail.mp3';
+    setTimeout(() => {
+      play();
+    }, 50);
+  };
+
+  const playLevelUp = () => {
+    if (!settingsState.withSound) return;
+
+    soundFile.value = 'assets/sounds/levelup.mp3';
+    setTimeout(() => {
+      play();
+    }, 50);
+  };
+
   const playPokemonCry = (pokemonId: number) => {
     if (!settingsState.withSound) return;
 
@@ -120,6 +138,8 @@ export const usePlaySounds = () => {
     playClick,
     playFailSound,
     playFanfare,
+    playLevelUp,
+    playLifeDown,
     playMissingno,
     playPokemonCry,
     playShiny,

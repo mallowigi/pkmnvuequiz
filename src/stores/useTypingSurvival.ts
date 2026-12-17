@@ -2,6 +2,7 @@ import { acceptHMRUpdate, defineStore } from 'pinia';
 import { reactive } from 'vue';
 
 import type { DexEntry } from '@/composables/useCurrentDex.ts';
+import { usePlaySounds } from '@/composables/usePlaySounds.ts';
 import { getAnimation, loadAnimatedSprites } from '@/data/wanderingSprites.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
@@ -27,8 +28,11 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     visiblePokemon: new Set<DexEntry>(),
   });
 
+  const { playLevelUp } = usePlaySounds();
+
   const levelUp = () => {
     typingState.level++;
+    playLevelUp();
   };
 
   const hasPokemon = (pokemon: DexEntry) => {
@@ -49,11 +53,13 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
   // A Pokémon that reached the end of the screen costs a life. Returns whether a life was lost.
   const escapePokemon = (pokemon: DexEntry) => {
     const { giveUp } = useGameFlow();
-    if (!typingState.visiblePokemon.delete(pokemon)) return false;
+    if (typingState.lives <= 0 || !typingState.visiblePokemon.delete(pokemon)) return false;
 
     typingState.lives--;
 
-    if (typingState.lives <= 0) giveUp();
+    if (typingState.lives <= 0) {
+      giveUp();
+    }
 
     return true;
   };
