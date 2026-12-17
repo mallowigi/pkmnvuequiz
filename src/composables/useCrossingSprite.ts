@@ -8,6 +8,7 @@ type CrossingSpriteState = {
   position: Point;
   direction: WalkingDirection;
   isMoving: boolean;
+  isEscaping: boolean;
   legDuration: number;
 };
 
@@ -16,6 +17,8 @@ type CrossingOptions = {
   onEscape?: () => void;
 };
 
+const ESCAPE_WARNING_MS = 3000;
+
 const getCrossingDurationMs = () => {
   return randomBetween(10_000, 20_000);
 };
@@ -23,12 +26,14 @@ const getCrossingDurationMs = () => {
 export const useCrossingSprite = ({ margin = 0, onEscape }: CrossingOptions = {}) => {
   const crossingState = reactive<CrossingSpriteState>({
     direction: WalkingDirection.Right,
+    isEscaping: false,
     isMoving: false,
     legDuration: 0,
     position: { x: 0, y: 0 },
   });
 
   let timer: ReturnType<typeof setTimeout>;
+  let warningTimer: ReturnType<typeof setTimeout>;
 
   const { height, width } = useWindowSize();
 
@@ -52,6 +57,13 @@ export const useCrossingSprite = ({ margin = 0, onEscape }: CrossingOptions = {}
     };
     crossingState.legDuration = legDurationMs;
 
+    warningTimer = setTimeout(
+      () => {
+        crossingState.isEscaping = true;
+      },
+      Math.max(0, legDurationMs - ESCAPE_WARNING_MS),
+    );
+
     timer = setTimeout(() => {
       crossingState.isMoving = false;
       legDurationMs = 0;
@@ -61,6 +73,8 @@ export const useCrossingSprite = ({ margin = 0, onEscape }: CrossingOptions = {}
 
   const stopCrossing = () => {
     clearTimeout(timer);
+    clearTimeout(warningTimer);
+    crossingState.isEscaping = false;
     crossingState.isMoving = false;
   };
 

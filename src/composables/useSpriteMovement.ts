@@ -14,6 +14,7 @@ export type SpriteMovement = {
     position: Point;
     direction: WalkingDirection;
     isMoving: boolean;
+    isEscaping?: boolean;
     legDuration: number;
   };
   start: () => void;

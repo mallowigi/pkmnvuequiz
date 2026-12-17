@@ -106,7 +106,10 @@ onUnmounted(() => {
 <template>
   <div
     class="sprite"
-    :class="{ paused: paused }"
+    :class="{
+      paused: paused,
+      escaping: movement.state.isEscaping,
+    }"
     @click="respond"
     :style="{
       translate: `${movement.state.position.x}px ${movement.state.position.y}px`,
@@ -150,6 +153,21 @@ onUnmounted(() => {
   pointer-events: auto;
   cursor: pointer;
   -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.sprite.escaping {
+  animation:
+    walk var(--duration) steps(var(--frames)) infinite,
+    danger 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes danger {
+  from {
+    filter: drop-shadow(0 0 1px red);
+  }
+  to {
+    filter: drop-shadow(0 0 3px red) drop-shadow(0 0 6px red);
+  }
 }
 
 @keyframes react {
