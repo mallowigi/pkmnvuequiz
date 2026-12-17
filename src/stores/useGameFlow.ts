@@ -257,6 +257,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       showRemaining();
       resetInput();
       destroyRoom();
+      playFanfare();
     };
 
     if (roomState.isActive) {

@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+
 import HeartIcon from '@/components/common/icons/HeartIcon.vue';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { MAX_LIVES, useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 
 const { flowState } = useGameFlow();
 const { typingState } = useTypingSurvival();
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -12,6 +16,8 @@ const { typingState } = useTypingSurvival();
     v-if="typingState.isTypingMode && flowState.isStarted"
     class="box rad-bl-tr"
   >
+    {{ t('level') }}: <span class="highlight">{{ typingState.level }}</span>
+
     <span
       v-for="life in MAX_LIVES"
       :key="life"
@@ -32,7 +38,7 @@ const { typingState } = useTypingSurvival();
 <style scoped>
 .box {
   background: var(--type-bg-color, var(--primary));
-  min-height: 30px;
+  min-height: 50px;
   padding: 10px 18px;
 
   display: flex;

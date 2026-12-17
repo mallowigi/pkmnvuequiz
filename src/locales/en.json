@@ -408,6 +408,7 @@
   },
   "leftRoom": "You left the room",
   "legendary": "Legendary",
+  "level": "Level",
   "lifetime": "Lifetime",
   "lightMode": "Light Mode",
   "loadFromCloudTooltip": "Load from Cloud",
