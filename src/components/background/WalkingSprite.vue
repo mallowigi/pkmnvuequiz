@@ -149,6 +149,7 @@ onUnmounted(() => {
   scale: 1.3;
   pointer-events: auto;
   cursor: pointer;
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.9)) drop-shadow(0 0 1px rgb(255 255 255 / 0.5));
 
   &.paused {
     animation: none;

@@ -128,11 +128,11 @@ const toggleSpeak = () => {
 
           <TimerSelection />
 
-          <ModeSelection v-if="strategy.capabilities.hasOrder" />
+          <ModeSelection v-if="strategy.capabilities.hasOrder" v-hide-typing />
 
-          <TypeShuffle />
+          <TypeShuffle v-hide-typing />
 
-          <BoxShuffle />
+          <BoxShuffle v-hide-typing />
         </div>
 
         <div class="selection-row" v-if="!isChallengeMode && isOwner">
