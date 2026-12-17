@@ -109,8 +109,8 @@ onUnmounted(() => {
     :class="{ paused: paused }"
     @click="respond"
     :style="{
-      transform: `translate(${movement.state.position.x}px, ${movement.state.position.y}px)`,
-      transition: `transform ${movement.state.legDuration}ms linear`,
+      translate: `${movement.state.position.x}px ${movement.state.position.y}px`,
+      transition: `translate ${movement.state.legDuration}ms linear`,
       backgroundImage: `url(${sprite})`,
       width: `${animation.frameWidth}px`,
       height: `${animation.frameHeight}px`,

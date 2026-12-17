@@ -30,17 +30,16 @@ const active = computed(() => {
 });
 
 const hidden = computed(() => {
-  if (flowState.gameSelectionState || flowState.isEnded) return true;
+  if (flowState.gameSelectionState || flowState.isGivenUp || flowState.isEnded) return true;
 
   return !typingState.isTypingMode;
 });
 
 const freezeCrossing = (el: Element) => {
   if (!(el instanceof HTMLElement)) return;
-  const position = getComputedStyle(el).transform;
-  el.style.setProperty('--catch-position', position);
+  const position = getComputedStyle(el).translate;
   el.style.transition = 'none';
-  el.style.transform = position;
+  el.style.translate = position;
   found.value = el;
 };
 </script>
@@ -85,15 +84,15 @@ const freezeCrossing = (el: Element) => {
 
 @keyframes pop {
   from {
-    transform: var(--catch-position) translateY(0) rotate(0);
+    transform: translateY(0) rotate(0);
   }
   55% {
     opacity: 1;
-    transform: var(--catch-position) translateY(-32px) rotate(200deg);
+    transform: translateY(-32px) rotate(200deg);
   }
   to {
     opacity: 0;
-    transform: var(--catch-position) translateY(-16px) rotate(360deg);
+    transform: translateY(-16px) rotate(360deg);
   }
 }
 

@@ -74,7 +74,8 @@ export const useCrossingSprite = ({ margin = 0, onEscape }: CrossingOptions = {}
       y: randomBetween(margin, Math.max(margin, height.value - margin)),
     };
 
-    requestAnimationFrame(walk);
+    // Wait for the start position to be painted, otherwise the transition begins from the initial (0, 0)
+    requestAnimationFrame(() => requestAnimationFrame(walk));
   };
 
   // Freezes the sprite where it currently is, assuming a constant speed along the leg.
