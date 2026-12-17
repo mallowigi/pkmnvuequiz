@@ -20,6 +20,16 @@ service cloud.firestore {
 	  return val is int && val >= min;
 	}
 
+	function isValidTypingStats(typing) {
+	  return typing is map &&
+	  isValidInt(typing.runs, 0) &&
+	  isValidInt(typing.eliminations, 0) &&
+	  isValidInt(typing.playTime, 0) &&
+	  isValidInt(typing.fullLevel6Time, 0) &&
+	  isValidInt(typing.fullUntouchable, 0) &&
+	  typing.bests is map;
+	}
+
 	function isValidGameMode(mode) {
 	  return mode in ['full', 'gen', 'special', 'types', 'special', 'mega', 'custom', 'random', 'random-type'];
 	}
@@ -108,7 +118,8 @@ service cloud.firestore {
 	  allow read: if isOwner(userId);
 	  allow write: if isOwner(userId) &&
 	  isValidInt(request.resource.data.plays, 0) &&
-	  (!('attackDexWins' in request.resource.data) || isValidInt(request.resource.data.attackDexWins, 0));
+	  (!('attackDexWins' in request.resource.data) || isValidInt(request.resource.data.attackDexWins, 0)) &&
+	  (!('typing' in request.resource.data) || isValidTypingStats(request.resource.data.typing));
 	}
 
 	// Rules for the 'leaderboards' collection
