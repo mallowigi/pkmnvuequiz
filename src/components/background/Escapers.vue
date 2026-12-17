@@ -21,6 +21,14 @@ const hidden = computed(() => {
 
   return !typingState.isTypingMode;
 });
+
+const freezeCrossing = (el: Element) => {
+  if (!(el instanceof HTMLElement)) return;
+  const position = getComputedStyle(el).transform;
+  el.style.setProperty('--catch-position', position);
+  el.style.transition = 'none';
+  el.style.transform = position;
+};
 </script>
 
 <template>
@@ -29,14 +37,20 @@ const hidden = computed(() => {
     v-if="!hidden"
     v-show="!flowState.isPaused"
   >
-    <WalkingSprite
-      v-for="poke in typingState.visiblePokemon"
-      :key="poke.id"
-      :active="active"
-      movement="cross"
-      :sprite-id="toSpriteKey(poke.id, getStatus(poke).isShiny)"
-      @escape="removePokemon(poke)"
-    />
+    <TransitionGroup
+      name="pop"
+      type="animation"
+      @before-leave="freezeCrossing"
+    >
+      <WalkingSprite
+        v-for="poke in typingState.visiblePokemon"
+        :key="poke.id"
+        :active="active"
+        movement="cross"
+        :sprite-id="toSpriteKey(poke.id, getStatus(poke).isShiny)"
+        @escape="removePokemon(poke)"
+      />
+    </TransitionGroup>
   </div>
 </template>
 
@@ -51,5 +65,30 @@ const hidden = computed(() => {
   height: 100%;
   z-index: 3;
   pointer-events: none;
+}
+
+@keyframes pop {
+  from {
+    transform: var(--catch-position) translateY(0) rotate(0);
+  }
+  55% {
+    opacity: 1;
+    transform: var(--catch-position) translateY(-32px) rotate(200deg);
+  }
+  to {
+    opacity: 0;
+    transform: var(--catch-position) translateY(-16px) rotate(360deg);
+  }
+}
+
+.wanderers .pop-leave-active {
+  animation: pop 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wanderers .pop-leave-active {
+    animation: none;
+  }
 }
 </style>
