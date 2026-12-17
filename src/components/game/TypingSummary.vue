@@ -34,11 +34,23 @@ const playAgain = () => {
 };
 </script>
 
-<template v-if="typingState.isTypingMode">
+<template>
   <ProfileStatGrid
     class="summary"
     :stats="stats"
   />
+
+  <h3
+    v-if="typingState.newRecords.length"
+    class="new-record"
+  >
+    {{ t('newRecord') }}
+    <span v-if="typingState.newRecords.includes('score')">{{ t('bestScore') }}</span>
+
+    <span v-if="typingState.newRecords.includes('time')">{{ t('bestTime') }}</span>
+
+    <span v-if="typingState.newRecords.includes('eliminations')">{{ t('bestEliminations') }}</span>
+  </h3>
 
   <RoundedButton
     class="play-again"
@@ -53,5 +65,15 @@ const playAgain = () => {
   max-width: 520px;
   align-self: center;
   margin: 8px 0;
+}
+
+.new-record {
+  align-self: center;
+  margin: 4px 0;
+  color: var(--primary);
+
+  span + span::before {
+    content: '· ';
+  }
 }
 </style>
