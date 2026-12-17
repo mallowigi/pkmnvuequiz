@@ -62,7 +62,7 @@ const onSelectTab = (tabId: AchievementCategory) => {
   }
 
   &:focus-visible {
-    outline: 3px solid var(--primary);
+    outline: 3px solid var(--type-btn-color, var(--primary));
     outline-offset: 3px;
   }
 }

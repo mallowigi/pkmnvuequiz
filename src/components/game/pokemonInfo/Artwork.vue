@@ -60,7 +60,7 @@ const styles = usePokemonTypesStyles(pkmnDetailsState.currentPokemon);
 }
 
 h3 {
-  border-bottom: 1px solid var(--primary);
+  border-bottom: 1px solid var(--type-btn-color, var(--primary));
   padding-bottom: 0.3rem;
   margin-bottom: 0.8rem;
   font-size: 1.1rem;

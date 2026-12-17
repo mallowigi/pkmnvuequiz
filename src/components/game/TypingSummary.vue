@@ -70,7 +70,7 @@ const playAgain = () => {
 .new-record {
   align-self: center;
   margin: 4px 0;
-  color: var(--primary);
+  color: var(--type-btn-color, var(--primary));
 
   span + span::before {
     content: '· ';
