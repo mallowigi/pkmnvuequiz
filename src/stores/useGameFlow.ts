@@ -36,11 +36,12 @@ export const useGameFlow = defineStore('gameFlow', () => {
     incrementTimeAttackPlays,
     incrementMultiplayerPlays,
   } = useGlobalStats();
-  const { timerState } = useTimer();
+  const { timerState, startTimer } = useTimer();
   const { isMobile } = useAppBreakpoints();
   const { toggledMissingno, toggledCheat } = useTouches();
   const { resetInput } = useLastInput();
   const { resetBonus } = useBonus();
+  const { typingState } = useTypingSurvival();
   const { startTypeCycle, stopTypeCycle } = useCurrentType();
   const { startGenCycle, stopGenCycle } = useCurrentGen();
   const { stopVoice } = useVoice();
@@ -152,6 +153,11 @@ export const useGameFlow = defineStore('gameFlow', () => {
     startTypeCycle();
     startGenCycle();
     startSpawn();
+
+    // Start directly on typing mode
+    if (typingState.isTypingMode) {
+      startTimer();
+    }
 
     await initRoom();
 

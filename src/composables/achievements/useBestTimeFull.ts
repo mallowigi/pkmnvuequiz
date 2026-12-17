@@ -1,7 +1,6 @@
 import { useI18n } from 'vue-i18n';
 
 import { useGameFlow } from '@/stores/useGameFlow.ts';
-import { useProfile } from '@/stores/useProfile.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
