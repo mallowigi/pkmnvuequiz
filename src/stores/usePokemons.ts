@@ -18,6 +18,8 @@ import { useSettings } from '@/stores/useSettings.ts';
 import { useState } from '@/stores/useState';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTouches } from '@/stores/useTouches.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
+import { useWanderers } from '@/stores/useWanderers.ts';
 import type {
   PokemonInfo,
   PokemonProgressState,
@@ -29,8 +31,6 @@ import type {
   MegaType,
 } from '@/types.ts';
 import { normalizeName, upsert } from '@/utils/utils.ts';
-import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
-import { useWanderers } from '@/stores/useWanderers.ts';
 
 type PokemonMaps = {
   all: Map<string, Array<PokemonInfo>>;
@@ -172,10 +172,7 @@ export const usePokemons = defineStore('pokemons', () => {
     const currentGameModePokemon = getCurrentGameModePokemon();
     const result = new Set<PokemonInfo>();
 
-    for (const [
-      name,
-      pokemonInfo,
-    ] of currentGameModePokemon) {
+    for (const [name, pokemonInfo] of currentGameModePokemon) {
       const status = pokemonState.pokemonStatuses.get(name);
       if (status && status.isMissed) {
         result.add(pokemonInfo[0]);
@@ -468,10 +465,7 @@ export const usePokemons = defineStore('pokemons', () => {
 
     const result = new Map<string, PokemonInfo[]>();
 
-    for (const [
-      key,
-      pokemons,
-    ] of boxPokemon) {
+    for (const [key, pokemons] of boxPokemon) {
       const filtered = pokemons.filter(
         (p) => types.includes(p.primaryType) || (p.secondaryType && types.includes(p.secondaryType)),
       );
@@ -491,10 +485,7 @@ export const usePokemons = defineStore('pokemons', () => {
     for (const boxId of currentGenBoxes) {
       const box = pokemonMaps.boxes[boxId];
       if (box) {
-        for (const [
-          key,
-          pokemons,
-        ] of box) {
+        for (const [key, pokemons] of box) {
           result.set(key, pokemons);
         }
       }
@@ -514,10 +505,7 @@ export const usePokemons = defineStore('pokemons', () => {
     return currentTypes
       .map((type) => getTypePokemon(type.id as Type))
       .reduce((acc, map) => {
-        for (const [
-          key,
-          pokemons,
-        ] of map) {
+        for (const [key, pokemons] of map) {
           if (!acc.has(key)) {
             acc.set(key, []);
           }
@@ -541,10 +529,7 @@ export const usePokemons = defineStore('pokemons', () => {
 
       const result = new Map<string, PokemonInfo[]>();
 
-      for (const [
-        key,
-        pokemons,
-      ] of boxPokemon) {
+      for (const [key, pokemons] of boxPokemon) {
         const filtered = pokemons.filter((p) => p.megaType !== undefined);
         if (filtered.length > 0) {
           result.set(key, filtered);
@@ -618,10 +603,7 @@ export const usePokemons = defineStore('pokemons', () => {
           const currentTypes = getCurrentTypes();
           if (!currentTypes || currentTypes.length === 0) return false;
 
-          const types = [
-            pokemon.primaryType,
-            pokemon.secondaryType,
-          ].filter(Boolean);
+          const types = [pokemon.primaryType, pokemon.secondaryType].filter(Boolean);
           return types.some((type) => currentTypes.some((currentType) => currentType.id === type));
         }
         case 'special':
@@ -643,10 +625,7 @@ export const usePokemons = defineStore('pokemons', () => {
       const languageMap = pokemonMaps.languages[lang];
       if (!languageMap) continue;
 
-      for (const [
-        translatedKey,
-        pokemons,
-      ] of languageMap) {
+      for (const [translatedKey, pokemons] of languageMap) {
         if (translatedKey.startsWith(pokemonKey) && translatedKey !== pokemonKey) {
           if (pokemons.some((p) => remaining.value.has(normalizeName(p.baseName)))) {
             return true;
@@ -681,10 +660,7 @@ export const usePokemons = defineStore('pokemons', () => {
   const getFoundPokemon = (): PokemonInfo[] => {
     const foundPokemon: PokemonInfo[] = [];
     const currentGameModePokemon = getCurrentGameModePokemon();
-    for (const [
-      key,
-      status,
-    ] of pokemonState.pokemonStatuses) {
+    for (const [key, status] of pokemonState.pokemonStatuses) {
       if (status.isFound) {
         // Forms (mega, gigantamax, regional...) follow the current game mode
         foundPokemon.push(...(currentGameModePokemon.get(key) ?? []));

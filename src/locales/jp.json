@@ -467,6 +467,7 @@
   "notInBox": "{name} は {box} にいません。",
   "notNextPokemon": "{name} は次のポケモンではありません。",
   "notOfType": "{name} は {type} タイプではありません。",
+  "notOnScreen": "{name}は画面にいません。",
   "notPartOfGame": "{name} はこのゲームの一部ではありません。",
   "notRoomOwner": "部屋のオーナーではありません",
   "nowSaving": "保存中...",

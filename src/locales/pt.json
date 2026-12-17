@@ -467,6 +467,7 @@
   "notInBox": "{name} não está em {box}.",
   "notNextPokemon": "{name} não é o próximo Pokémon.",
   "notOfType": "{name} não é do tipo {type}.",
+  "notOnScreen": "{name} não está visível agora.",
   "notPartOfGame": "{name} não faz parte deste jogo.",
   "notRoomOwner": "Você não é o dono da sala",
   "nowSaving": "Salvando...",
