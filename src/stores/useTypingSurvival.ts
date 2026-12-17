@@ -28,7 +28,8 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     typingState.visiblePokemon.add(pokemon);
   };
 
-  const clearPokemon = () => {
+  const resetRun = () => {
+    typingState.level = 1;
     typingState.visiblePokemon.clear();
   };
 
@@ -36,10 +37,13 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
     typingState.visiblePokemon.delete(pokemon);
   };
 
+  const removeFoundPokemon = (found: PokemonInfo[]) => {
+    found.forEach((pokemon) => typingState.visiblePokemon.delete(pokemon));
+  };
+
   const enterTypingMode = () => {
     typingState.isTypingMode = true;
-    typingState.level = 1;
-    typingState.visiblePokemon.clear();
+    resetRun();
   };
 
   const exitTypingMode = () => {
@@ -69,11 +73,12 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
 
   return {
     addPokemon,
-    clearPokemon,
     enterTypingMode,
     exitTypingMode,
     levelUp,
+    removeFoundPokemon,
     removePokemon,
+    resetRun,
     setTypingState,
     spawn,
     typingState,

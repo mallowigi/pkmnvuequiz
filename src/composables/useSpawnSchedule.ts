@@ -30,7 +30,7 @@ const trySpawn = () => {
 const timer = useIntervalFn(trySpawn, delayMs, { immediate: false });
 
 export const useSpawnSchedule = () => {
-  const { typingState } = useTypingSurvival();
+  const { typingState, resetRun } = useTypingSurvival();
 
   const pauseSpawn = () => {
     if (!timer.isActive.value) return;
@@ -57,10 +57,11 @@ export const useSpawnSchedule = () => {
   const startSpawn = () => {
     if (!typingState.isTypingMode) return;
 
-    if (!timer.isActive.value) {
-      trySpawn();
-      timer.resume();
-    }
+    // Restart from scratch, also when a run is already in progress (reset)
+    stopSpawn();
+    resetRun();
+    trySpawn();
+    timer.resume();
   };
 
   const stopSpawn = () => {

@@ -29,6 +29,7 @@ import type {
   MegaType,
 } from '@/types.ts';
 import { normalizeName, upsert } from '@/utils/utils.ts';
+import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useWanderers } from '@/stores/useWanderers.ts';
 
 type PokemonMaps = {
@@ -277,6 +278,9 @@ export const usePokemons = defineStore('pokemons', () => {
     const { addShiny } = useProfile();
     const { onPokemonFound } = useGlobalStats();
     const { addNewWanderer } = useWanderers();
+    const { removeFoundPokemon } = useTypingSurvival();
+
+    removeFoundPokemon(pokemons);
 
     pokemons.forEach((pokemon) => {
       const normalizedPokemon = normalizeName(pokemon.baseName);
