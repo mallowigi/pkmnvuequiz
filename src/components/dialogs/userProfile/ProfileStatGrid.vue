@@ -2,7 +2,7 @@
 defineProps<{
   stats: {
     label: string;
-    value: number;
+    value: number | string;
     color?: string;
     text?: string;
   }[];

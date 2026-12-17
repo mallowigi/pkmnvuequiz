@@ -47,7 +47,7 @@ export const usePlaySounds = () => {
   const playFailSound = () => {
     if (!settingsState.withSound) return;
 
-    soundFile.value = 'assets/sounds/wrong.mp3';
+    soundFile.value = 'assets/sounds/statsdown.mp3';
     setTimeout(() => {
       play();
     }, 50);
