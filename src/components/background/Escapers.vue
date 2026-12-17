@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useDocumentVisibility } from '@vueuse/core';
-import { computed } from 'vue';
+import { computed, shallowRef } from 'vue';
 
 import WalkingSprite from '@/components/background/WalkingSprite.vue';
+import FloatingText from '@/components/header/FloatingText.vue';
 import { toSpriteKey } from '@/data/wanderingSprites.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
@@ -12,6 +13,8 @@ const { flowState } = useGameFlow();
 const { typingState, removePokemon } = useTypingSurvival();
 const visibility = useDocumentVisibility();
 const { getStatus } = usePokemons();
+
+const found = shallowRef<Element | null>(null);
 
 const active = computed(() => {
   return typingState.isTypingMode && !flowState.isPaused && visibility.value === 'visible';
@@ -29,6 +32,7 @@ const freezeCrossing = (el: Element) => {
   el.style.setProperty('--catch-position', position);
   el.style.transition = 'none';
   el.style.transform = position;
+  found.value = el;
 };
 </script>
 
@@ -52,6 +56,8 @@ const freezeCrossing = (el: Element) => {
         @escape="removePokemon(poke)"
       />
     </TransitionGroup>
+
+    <FloatingText :target="found" />
   </div>
 </template>
 
