@@ -1,27 +1,27 @@
 import { acceptHMRUpdate, defineStore } from 'pinia';
-import { computed, reactive } from 'vue';
+import { reactive } from 'vue';
 
-import { useTimer } from '@/stores/useTimer.ts';
+import { usePokemons } from '@/stores/usePokemons.ts';
 import type { PokemonInfo } from '@/types.ts';
 
-const LEVEL_DURATION = 30;
-const MAX_LEVEL = 12;
+const MAX_SPAWN_RETRIES = 40;
 
 type TypingState = {
   isTypingMode: boolean;
-  visiblePokemon: PokemonInfo[];
+  level: number;
+  visiblePokemon: Set<PokemonInfo>;
 };
 
 export const useTypingSurvival = defineStore('typingSurvival', () => {
-  const { timerState } = useTimer();
   const typingState = reactive<TypingState>({
     isTypingMode: false,
-    visiblePokemon: [],
+    level: 1,
+    visiblePokemon: new Set<PokemonInfo>(),
   });
 
-  const level = computed(() => {
-    return Math.min(MAX_LEVEL, 1 + Math.floor(timerState.elapsed / LEVEL_DURATION));
-  });
+  const levelUp = () => {
+    typingState.level++;
+  };
 
   const enterTypingMode = () => {
     typingState.isTypingMode = true;
@@ -29,18 +29,34 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
 
   const exitTypingMode = () => {
     typingState.isTypingMode = false;
-    typingState.visiblePokemon = [];
+    typingState.visiblePokemon.clear();
   };
 
   const setTypingState = (newTypingState: Pick<TypingState, 'isTypingMode'>) => {
     typingState.isTypingMode = newTypingState.isTypingMode;
   };
 
+  const spawn = () => {
+    const { getRandomPokemon } = usePokemons();
+
+    let retries = 0;
+    while (retries < MAX_SPAWN_RETRIES) {
+      const newPokemon = getRandomPokemon();
+      if (newPokemon && !typingState.visiblePokemon.has(newPokemon)) {
+        typingState.visiblePokemon.add(newPokemon);
+        return;
+      }
+      retries++;
+    }
+    console.warn('Failed to spawn a unique pokemon');
+  };
+
   return {
     enterTypingMode,
     exitTypingMode,
-    level,
+    levelUp,
     setTypingState,
+    spawn,
     typingState,
   };
 });
