@@ -139,14 +139,9 @@ watch(
     <div
       ref="gameContent"
       class="game-content"
-
-    <GameHeader />
-
-    <div
-      ref="gameContent"
-      class="game-content"
     >
       <Game />
+
       <GameFooter />
     </div>
 
