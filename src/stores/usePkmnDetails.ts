@@ -170,7 +170,7 @@ export const usePkmnDetails = defineStore('pkmnDetails', () => {
     );
   };
 
-  const fetchPokemon = async (internalInfo: PokemonInfo, { shiny }: { shiny: boolean } = { shiny: false }) => {
+  const fetchPokemon = async (internalInfo: PokemonInfo, { shiny }: { shiny?: boolean } = {}) => {
     try {
       // 1. Fetch species data using dex number to get all varieties
       const speciesResponse = await api.getPokemonSpeciesByName(internalInfo.dexNum.toString());

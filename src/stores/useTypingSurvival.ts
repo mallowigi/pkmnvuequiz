@@ -96,6 +96,7 @@ export const useTypingSurvival = defineStore('typingSurvival', () => {
 
     typingState.lives--;
     typingState.untouchable ??= typingState.eliminations;
+    typingState.visiblePokemon.clear();
 
     if (typingState.lives <= 0) {
       finishRun();
