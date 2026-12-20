@@ -197,17 +197,17 @@
       },
       "title": "Conquistas"
     },
-    "attackDex": {
-      "description": "Você conhece os golpes tão bem quanto os Pokémon? No <b>AttackDex</b>, você nomeia golpes em vez de Pokémon! Escolha-o na tela de seleção de quiz e depois os golpes por geração ou por tipo.<br><b>Diferenças</b>: sem gritos, modos de ordem, shinies, rankings ou multijogador no AttackDex<br><b>Ajudas</b>: a ajuda de sombras e a de ortografia continuam funcionando<br><b>Vitórias</b>: as vitórias do AttackDex são contadas separadamente no seu perfil",
-      "title": "AttackDex"
-    },
     "dragAndDrop": {
       "description": "Quer as suas caixas em outra ordem? No computador, segure uma caixa de região pelo <b>título</b> e arraste-a sobre outra caixa para movê-la. As outras caixas se deslocam para abrir espaço.<br><b>Nota:</b> arrastar e soltar só funciona com o mouse, e a ordem é redefinida ao iniciar outro quiz.",
       "title": "Reorganizar regiões"
     },
     "gameModes": {
+      "attackDex": {
+        "description": "Você conhece os golpes tão bem quanto os Pokémon? No <b>AttackDex</b>, você nomeia golpes em vez de Pokémon! Escolha-o na tela de seleção de modo e depois os golpes por geração ou por tipo.<br><b>Diferenças</b>: sem gritos, modos de ordem, shinies, rankings ou multijogador no AttackDex<br><b>Ajudas</b>: a ajuda de sombras e a de ortografia continuam funcionando<br><b>Vitórias</b>: as vitórias do AttackDex são contadas separadamente no seu perfil",
+        "title": "AttackDex"
+      },
       "dailyChallenge": {
-        "description": "Um novo desafio a cada dia! O <b>Desafio diário</b> escolhe um quiz e as suas opções (modo, embaralhamentos, cronômetro) para o dia, iguais para todos os jogadores. As opções estão bloqueadas: termine o quiz o mais rápido possível!",
+        "description": "Um novo desafio todo dia, o mesmo para todos os jogadores! O <b>Desafio diário</b> escolhe o quiz e suas opções (modo, embaralhamentos, cronômetro) do dia, e elas ficam bloqueadas. Pular continua permitido.<br><b>Tentativas</b>: desista e tente de novo quantas vezes quiser; depois de concluído, o dia está feito<br><b>Prazo</b>: conclua antes da meia-noite (horário local), senão o dia conta como falhado<br><b>Desafios</b>: com login feito, abra <b>Desafios</b> no menu do seu avatar para ver os últimos 14 dias e sua sequência atual. Convidados também podem jogar, mas seus resultados não são salvos",
         "title": "Desafio diário"
       },
       "description": "Escolha como deseja jogar! Selecione entre quizzes regionais (como Kanto ou Johto), quizzes por tipo (todos os Pokémon de Água ou Fogo), quizzes especiais (como Lendários ou Mega Evolução) ou enfrente a Pokédex Nacional completa. Cada modo oferece um desafio único.",
@@ -239,7 +239,10 @@
         },
         "title": "Tipos de Quiz"
       },
-      "title": "Modos de Jogo"
+      "title": "Modos de Jogo",
+      "typingSurvival": {
+        "description": "Digite o nome de cada Pokémon antes que ele atravesse a tela! Escolha <b>Sobrevivência no teclado</b> na tela de seleção de modo e depois um quiz como de costume.<br><b>Vidas</b>: você tem 3 vidas. Um Pokémon que escapa custa uma vida e limpa a tela; a partida termina quando você perde a última<br><b>Níveis</b>: a cada 10 Pokémon eliminados, você sobe de nível e os Pokémon aparecem mais rápido<br><b>Diferenças</b>: sem modos de ordem, embaralhamentos ou sombras<br><b>Recordes</b>: sua melhor pontuação, tempo e eliminações de cada quiz, além das suas estatísticas gerais, aparecem no seu perfil"
+      }
     },
     "helpers": {
       "cries": {
@@ -330,6 +333,10 @@
           "themeColor": "Alterar a cor principal do tema"
         },
         "title": "Configurações Visuais"
+      },
+      "wanderers": {
+        "description": "Os Pokémon encontrados ganham vida! Com os <b>Errantes</b> ativados, os Pokémon que você encontrou passeiam pelo fundo: mais um a cada 15 Pokémon encontrados, e os brilhantes mantêm suas cores. São puramente decorativos e nunca atrapalham seus cliques. Ative ou desative-os nas configurações.",
+        "title": "Errantes"
       }
     },
     "shinyDex": {

@@ -197,17 +197,17 @@
       },
       "title": "Obiettivi"
     },
-    "attackDex": {
-      "description": "Conosci le mosse bene quanto i Pokémon? Nell’<b>AttackDex</b> nomini le mosse invece dei Pokémon! Sceglilo dalla schermata di selezione del quiz, poi le mosse per generazione o per tipo.<br><b>Differenze</b>: niente versi, modalità ordine, shiny, classifiche o multigiocatore nell’AttackDex<br><b>Aiuti</b>: l’aiuto Ombre e l’aiuto ortografia funzionano ancora<br><b>Vittorie</b>: le vittorie AttackDex sono conteggiate separatamente nel tuo profilo",
-      "title": "AttackDex"
-    },
     "dragAndDrop": {
       "description": "Vuoi le tue caselle in un altro ordine? Su desktop, afferra una casella regione dal suo <b>titolo</b> e trascinala su un’altra casella per spostarla. Le altre caselle si spostano per fare spazio.<br><b>Nota:</b> il trascinamento è disponibile solo con il mouse e l’ordine viene reimpostato quando avvii un altro quiz.",
       "title": "Riorganizzare le regioni"
     },
     "gameModes": {
+      "attackDex": {
+        "description": "Conosci le mosse bene quanto i Pokémon? Nell’<b>AttackDex</b> nomini le mosse invece dei Pokémon! Sceglilo dalla schermata di selezione della modalità, poi le mosse per generazione o per tipo.<br><b>Differenze</b>: niente versi, modalità ordine, shiny, classifiche o multigiocatore nell’AttackDex<br><b>Aiuti</b>: l’aiuto Ombre e l’aiuto ortografia funzionano ancora<br><b>Vittorie</b>: le vittorie AttackDex sono conteggiate separatamente nel tuo profilo",
+        "title": "AttackDex"
+      },
       "dailyChallenge": {
-        "description": "Una nuova sfida ogni giorno! La <b>Sfida giornaliera</b> sceglie un quiz e le sue opzioni (modalità, mescolamenti, timer) per la giornata, uguali per tutti i giocatori. Le opzioni sono bloccate: completa il quiz il più velocemente possibile!",
+        "description": "Una nuova sfida ogni giorno, uguale per tutti i giocatori! La <b>Sfida giornaliera</b> sceglie il quiz e le sue opzioni (modalità, mescolamenti, timer) del giorno, e sono bloccate. I salti restano consentiti.<br><b>Tentativi</b>: arrenditi e riprova tutte le volte che vuoi; una volta completata, il giorno è fatto<br><b>Scadenza</b>: completala prima di mezzanotte (ora locale), altrimenti il giorno conta come fallito<br><b>Sfide</b>: da connesso, apri <b>Sfide</b> dal menu del tuo avatar per vedere gli ultimi 14 giorni e la tua serie attuale. Anche gli ospiti possono giocare, ma i loro risultati non vengono salvati",
         "title": "Sfida giornaliera"
       },
       "description": "Scegli come vuoi giocare! Seleziona tra quiz regionali (come Kanto o Johto), quiz per tipo (tutti i Pokémon d'Acqua o di Fuoco), quiz speciali (come Legendari o Megaevoluzioni) o affronta il Pokédex Nazionale completo. Ogni modalità offre una sfida unica.",
@@ -239,7 +239,10 @@
         },
         "title": "Tipi di Quiz"
       },
-      "title": "Modalità di Gioco"
+      "title": "Modalità di Gioco",
+      "typingSurvival": {
+        "description": "Scrivi il nome di ogni Pokémon prima che attraversi lo schermo! Scegli <b>Sopravvivenza alla tastiera</b> dalla schermata di selezione della modalità, poi un quiz come al solito.<br><b>Vite</b>: hai 3 vite. Un Pokémon che scappa costa una vita e svuota lo schermo; la partita finisce quando perdi l’ultima<br><b>Livelli</b>: ogni 10 Pokémon eliminati sali di livello e i Pokémon appaiono più in fretta<br><b>Differenze</b>: niente modalità d’ordine, mescolamenti o ombre<br><b>Record</b>: il tuo miglior punteggio, tempo ed eliminazioni per ogni quiz, oltre alle statistiche complessive, sono mostrati nel tuo profilo"
+      }
     },
     "helpers": {
       "cries": {
@@ -330,6 +333,10 @@
           "themeColor": "Cambia il colore principale del tema"
         },
         "title": "Impostazioni Visive"
+      },
+      "wanderers": {
+        "description": "I Pokémon trovati prendono vita! Con i <b>Vaganti</b> attivi, i Pokémon che hai trovato passeggiano sullo sfondo: se ne aggiunge uno ogni 15 Pokémon trovati, e i cromatici mantengono i loro colori. Sono puramente decorativi e non intralciano mai i tuoi clic. Attivali o disattivali nelle impostazioni.",
+        "title": "Vaganti"
       }
     },
     "shinyDex": {

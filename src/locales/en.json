@@ -197,17 +197,17 @@
       },
       "title": "Achievements"
     },
-    "attackDex": {
-      "description": "Think you know Pokémon <em>moves</em> as well as Pokémon? In the <b>AttackDex</b>, you name moves instead of Pokémon! Pick it from the quiz selection screen, then choose moves by generation or by type.<br><b>Differences</b>: no cries, order modes, shinies, leaderboards or multiplayer in the AttackDex<br><b>Helpers</b>: the Shadow helper and Spelling help still work<br><b>Wins</b>: AttackDex wins are counted separately in your profile",
-      "title": "AttackDex"
-    },
     "dragAndDrop": {
       "description": "Want your boxes in a different order? On desktop, grab a region box by its <b>title</b> and drag it over another box to move it. The other boxes shift to make room. <br><b>Note:</b> Drag and drop is only available with a mouse, and the order resets when you start another quiz.",
       "title": "Rearranging Regions"
     },
     "gameModes": {
+      "attackDex": {
+        "description": "Think you know Pokémon <em>moves</em> as well as Pokémon? In the <b>AttackDex</b>, you name moves instead of Pokémon! Pick it on the mode selection screen, then choose moves by generation or by type.<br><b>Differences</b>: no cries, order modes, shinies, leaderboards or multiplayer in the AttackDex<br><b>Helpers</b>: the Shadow helper and Spelling help still work<br><b>Wins</b>: AttackDex wins are counted separately in your profile",
+        "title": "AttackDex"
+      },
       "dailyChallenge": {
-        "description": "A new challenge every day! The <b>Daily Challenge</b> picks a quiz and its options (mode, shuffles, timer) for the day, the same for every player. The options are locked: finish the quiz as fast as you can!",
+        "description": "A new challenge every day, the same for every player! The <b>Daily Challenge</b> picks the quiz and its options (mode, shuffles, timer) for the day, and they are locked. Skips are still allowed.<br><b>Retries</b>: give up and try again as many times as you want; once completed, the day is done<br><b>Deadline</b>: complete it before midnight (your local time), otherwise the day counts as failed<br><b>Challenges</b>: when logged in, open <b>Challenges</b> from your avatar menu to see the last 14 days and your current streak. Guests can play too, but their results are not recorded",
         "title": "Daily Challenge"
       },
       "description": "Choose how you want to play! Select from Regional quizzes (like Kanto or Johto), Type-based quizzes (all Water or Fire Pokémon), Special quizzes (like Legendary or Mega Pokémon) or tackle the Full National Dex. Each mode offers a unique challenge.",
@@ -239,7 +239,10 @@
         },
         "title": "Quiz Types"
       },
-      "title": "Game Modes"
+      "title": "Game Modes",
+      "typingSurvival": {
+        "description": "Type each Pokémon’s name before it crosses the screen! Choose <b>Typing Survival</b> on the mode selection screen, then pick a quiz as usual.<br><b>Lives</b>: you have 3 lives. A Pokémon that escapes costs a life and clears the screen; the run ends when you lose the last one<br><b>Levels</b>: every 10 Pokémon eliminated, you level up and Pokémon appear faster<br><b>Differences</b>: no order modes, shuffles or shadows<br><b>Records</b>: your best score, time and eliminations for each quiz, plus your overall stats, are shown in your profile"
+      }
     },
     "helpers": {
       "cries": {
@@ -330,6 +333,10 @@
           "themeColor": "<b>Theme Color</b>: Choose your favorite color theme"
         },
         "title": "Visual Settings"
+      },
+      "wanderers": {
+        "description": "Found Pokémon come to life! With <b>Wanderers</b> on, Pokémon you have found stroll around in the background: one more joins for every 15 Pokémon found, and shinies keep their shiny colors. They are purely decorative and never get in the way of your clicks. Toggle them on or off in the settings.",
+        "title": "Wanderers"
       }
     },
     "shinyDex": {

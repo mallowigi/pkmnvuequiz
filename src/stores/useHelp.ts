@@ -53,6 +53,16 @@ export const useHelp = defineStore('help', () => {
             title: t('helpPopup.gameModes.dailyChallenge.title'),
           },
           {
+            description: t('helpPopup.gameModes.typingSurvival.description'),
+            id: 'typingSurvival',
+            title: t('typingSurvival'),
+          },
+          {
+            description: t('helpPopup.gameModes.attackDex.description'),
+            id: 'attackDex',
+            title: t('helpPopup.gameModes.attackDex.title'),
+          },
+          {
             description: t('helpPopup.gameModes.quizTypes.description'),
             id: 'quizTypes',
             image: '/public/assets/help/gens.png',
@@ -171,6 +181,11 @@ export const useHelp = defineStore('help', () => {
             title: t('helpPopup.settings.gameplay.title'),
           },
           {
+            description: t('helpPopup.settings.wanderers.description'),
+            id: 'wanderers',
+            title: t('helpPopup.settings.wanderers.title'),
+          },
+          {
             description: t('helpPopup.settings.languages.description'),
             id: 'languages',
             image: '/public/assets/help/languages.png',
@@ -240,11 +255,6 @@ export const useHelp = defineStore('help', () => {
         id: 'leaderboards',
         image: '/public/assets/help/leaderboards.png',
         title: t('helpPopup.leaderboards.title'),
-      },
-      {
-        description: t('helpPopup.attackDex.description'),
-        id: 'attackDex',
-        title: t('helpPopup.attackDex.title'),
       },
       {
         description: t('helpPopup.dragAndDrop.description'),

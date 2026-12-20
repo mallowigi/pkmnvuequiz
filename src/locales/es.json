@@ -197,17 +197,17 @@
       },
       "title": "Logros"
     },
-    "attackDex": {
-      "description": "¿Conoces los movimientos tan bien como a los Pokémon? ¡En el <b>AttackDex</b> nombras movimientos en lugar de Pokémon! Elígelo en la pantalla de selección de quiz y luego los movimientos por generación o por tipo.<br><b>Diferencias</b>: sin gritos, modos de orden, shinies, clasificaciones ni multijugador en el AttackDex<br><b>Ayudas</b>: la ayuda de sombras y la de ortografía siguen funcionando<br><b>Victorias</b>: las victorias del AttackDex se cuentan por separado en tu perfil",
-      "title": "AttackDex"
-    },
     "dragAndDrop": {
       "description": "¿Quieres tus cajas en otro orden? En escritorio, agarra una caja de región por su <b>título</b> y arrástrala sobre otra caja para moverla. Las demás cajas se desplazan para hacer sitio.<br><b>Nota:</b> arrastrar y soltar solo funciona con ratón, y el orden se restablece al empezar otro quiz.",
       "title": "Reorganizar regiones"
     },
     "gameModes": {
+      "attackDex": {
+        "description": "¿Conoces los movimientos tan bien como a los Pokémon? ¡En el <b>AttackDex</b> nombras movimientos en lugar de Pokémon! Elígelo en la pantalla de selección de modo y luego los movimientos por generación o por tipo.<br><b>Diferencias</b>: sin gritos, modos de orden, shinies, clasificaciones ni multijugador en el AttackDex<br><b>Ayudas</b>: la ayuda de sombras y la de ortografía siguen funcionando<br><b>Victorias</b>: las victorias del AttackDex se cuentan por separado en tu perfil",
+        "title": "AttackDex"
+      },
       "dailyChallenge": {
-        "description": "¡Un nuevo desafío cada día! El <b>Desafío diario</b> elige un quiz y sus opciones (modo, mezclas, temporizador) para el día, iguales para todos los jugadores. Las opciones están bloqueadas: ¡termina el quiz lo más rápido posible!",
+        "description": "¡Un nuevo desafío cada día, el mismo para todos los jugadores! El <b>Desafío diario</b> elige el quiz y sus opciones (modo, mezclas, temporizador) del día, y están bloqueadas. Los saltos siguen permitidos.<br><b>Intentos</b>: ríndete y vuelve a intentarlo tantas veces como quieras; una vez completado, el día queda hecho<br><b>Plazo</b>: complétalo antes de medianoche (hora local), si no el día cuenta como fallido<br><b>Desafíos</b>: con la sesión iniciada, abre <b>Desafíos</b> desde el menú de tu avatar para ver los últimos 14 días y tu racha actual. Los invitados también pueden jugar, pero sus resultados no se guardan",
         "title": "Desafío diario"
       },
       "description": "¡Elige cómo quieres jugar! Selecciona entre quizzes regionales (como Kanto o Johto), quizzes por tipo (todos los Pokémon de Agua o Fuego), quizzes especiales (como Legendarios o Megaevoluciones) o desafía la Pokédex Nacional completa. Cada modo ofrece un reto único.",
@@ -239,7 +239,10 @@
         },
         "title": "Tipos de Quiz"
       },
-      "title": "Modos de Juego"
+      "title": "Modos de Juego",
+      "typingSurvival": {
+        "description": "¡Escribe el nombre de cada Pokémon antes de que cruce la pantalla! Elige <b>Supervivencia al teclado</b> en la pantalla de selección de modo y luego un quiz como siempre.<br><b>Vidas</b>: tienes 3 vidas. Un Pokémon que escapa cuesta una vida y vacía la pantalla; la partida termina cuando pierdes la última<br><b>Niveles</b>: cada 10 Pokémon eliminados subes de nivel y los Pokémon aparecen más rápido<br><b>Diferencias</b>: sin modos de orden, mezclas ni sombras<br><b>Récords</b>: tu mejor puntuación, tiempo y eliminaciones de cada quiz, además de tus estadísticas generales, se muestran en tu perfil"
+      }
     },
     "helpers": {
       "cries": {
@@ -330,6 +333,10 @@
           "themeColor": "Cambiar el color principal del tema"
         },
         "title": "Ajustes Visuales"
+      },
+      "wanderers": {
+        "description": "¡Los Pokémon encontrados cobran vida! Con los <b>Errantes</b> activados, los Pokémon que has encontrado pasean por el fondo: se suma uno por cada 15 Pokémon encontrados, y los variocolor conservan sus colores. Son puramente decorativos y nunca molestan a tus clics. Actívalos o desactívalos en los ajustes.",
+        "title": "Errantes"
       }
     },
     "shinyDex": {

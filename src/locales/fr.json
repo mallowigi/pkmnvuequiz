@@ -197,17 +197,17 @@
       },
       "title": "Succès"
     },
-    "attackDex": {
-      "description": "Connais-tu les attaques aussi bien que les Pokémon ? Dans l’<b>AttackDex</b>, tu nommes des attaques au lieu de Pokémon ! Choisis-le sur l’écran de sélection du quiz, puis les attaques par génération ou par type.<br><b>Différences</b> : pas de cris, de modes d’ordre, de chromatiques, de classements ni de multijoueur dans l’AttackDex<br><b>Aides</b> : l’aide Ombre et l’aide orthographique fonctionnent toujours<br><b>Victoires</b> : les victoires AttackDex sont comptées séparément dans ton profil",
-      "title": "AttackDex"
-    },
     "dragAndDrop": {
       "description": "Envie d’un autre ordre pour tes boîtes ? Sur ordinateur, saisis une boîte de région par son <b>titre</b> et fais-la glisser sur une autre boîte pour la déplacer. Les autres boîtes se décalent pour faire de la place.<br><b>Note :</b> le glisser-déposer n’est disponible qu’à la souris, et l’ordre est réinitialisé quand tu lances un autre quiz.",
       "title": "Réorganiser les régions"
     },
     "gameModes": {
+      "attackDex": {
+        "description": "Connais-tu les attaques aussi bien que les Pokémon ? Dans l’<b>AttackDex</b>, tu nommes des attaques au lieu de Pokémon ! Choisis-le sur l’écran de sélection du mode, puis les attaques par génération ou par type.<br><b>Différences</b> : pas de cris, de modes d’ordre, de chromatiques, de classements ni de multijoueur dans l’AttackDex<br><b>Aides</b> : l’aide Ombre et l’aide orthographique fonctionnent toujours<br><b>Victoires</b> : les victoires AttackDex sont comptées séparément dans ton profil",
+        "title": "AttackDex"
+      },
       "dailyChallenge": {
-        "description": "Un nouveau défi chaque jour ! Le <b>Défi du jour</b> choisit un quiz et ses options (mode, mélanges, minuteur) pour la journée, identiques pour tous les joueurs. Les options sont verrouillées : terminez le quiz le plus vite possible !",
+        "description": "Un nouveau défi chaque jour, le même pour tous les joueurs ! Le <b>Défi du jour</b> choisit le quiz et ses options (mode, mélanges, minuteur) du jour, et elles sont verrouillées. Les passes restent autorisées.<br><b>Essais</b> : abandonne et recommence autant de fois que tu veux ; une fois réussi, le jour est validé<br><b>Échéance</b> : réussis-le avant minuit (heure locale), sinon le jour compte comme échoué<br><b>Défis</b> : une fois connecté, ouvre <b>Défis</b> depuis le menu de ton avatar pour voir les 14 derniers jours et ta série en cours. Les invités peuvent jouer aussi, mais leurs résultats ne sont pas enregistrés",
         "title": "Défi du jour"
       },
       "description": "Choisissez votre façon de jouer ! Sélectionnez parmi les quiz régionaux (comme Kanto ou Johto), les quiz par type (tous les Pokémon Eau ou Feu), les quiz spéciaux (comme Légendaires ou Méga-Évolutions) ou défiez le Pokédex National complet. Chaque mode offre un défi unique.",
@@ -239,7 +239,10 @@
         },
         "title": "Types de Quiz"
       },
-      "title": "Modes de Jeu"
+      "title": "Modes de Jeu",
+      "typingSurvival": {
+        "description": "Tape le nom de chaque Pokémon avant qu’il ne traverse l’écran ! Choisis <b>Survie au clavier</b> sur l’écran de sélection du mode, puis un quiz comme d’habitude.<br><b>Vies</b> : tu as 3 vies. Un Pokémon qui s’échappe coûte une vie et vide l’écran ; la partie se termine quand tu perds la dernière<br><b>Niveaux</b> : tous les 10 Pokémon éliminés, tu montes de niveau et les Pokémon apparaissent plus vite<br><b>Différences</b> : pas de modes d’ordre, de mélanges ni d’ombres<br><b>Records</b> : ton meilleur score, temps et nombre d’éliminations pour chaque quiz, ainsi que tes statistiques globales, sont affichés dans ton profil"
+      }
     },
     "helpers": {
       "cries": {
@@ -330,6 +333,10 @@
           "themeColor": "Changer la couleur principale du thème"
         },
         "title": "Paramètres Visuels"
+      },
+      "wanderers": {
+        "description": "Les Pokémon trouvés prennent vie ! Avec les <b>Pokémon errants</b> activés, les Pokémon que tu as trouvés se promènent en arrière-plan : un de plus pour chaque 15 Pokémon trouvés, et les chromatiques gardent leurs couleurs. Ils sont purement décoratifs et ne gênent jamais tes clics. Active-les ou désactive-les dans les paramètres.",
+        "title": "Pokémon errants"
       }
     },
     "shinyDex": {

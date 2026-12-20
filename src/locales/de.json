@@ -197,17 +197,17 @@
       },
       "title": "Erfolge"
     },
-    "attackDex": {
-      "description": "Kennst du Attacken so gut wie Pokémon? Im <b>AttackDex</b> nennst du Attacken statt Pokémon! Wähle ihn im Quiz-Auswahlbildschirm und dann die Attacken nach Generation oder Typ.<br><b>Unterschiede</b>: keine Schreie, Reihenfolgemodi, Shinys, Bestenlisten oder Mehrspieler im AttackDex<br><b>Hilfen</b>: Schatten-Hilfe und Rechtschreibhilfe funktionieren weiterhin<br><b>Siege</b>: AttackDex-Siege werden in deinem Profil separat gezählt",
-      "title": "AttackDex"
-    },
     "dragAndDrop": {
       "description": "Möchtest du deine Boxen anders anordnen? Am Desktop packst du eine Regionsbox an ihrem <b>Titel</b> und ziehst sie über eine andere Box, um sie zu verschieben. Die anderen Boxen rücken zur Seite.<br><b>Hinweis:</b> Drag & Drop ist nur mit der Maus möglich, und die Reihenfolge wird beim Start eines anderen Quiz zurückgesetzt.",
       "title": "Regionen anordnen"
     },
     "gameModes": {
+      "attackDex": {
+        "description": "Kennst du Attacken so gut wie Pokémon? Im <b>AttackDex</b> nennst du Attacken statt Pokémon! Wähle ihn im Modus-Auswahlbildschirm und dann die Attacken nach Generation oder Typ.<br><b>Unterschiede</b>: keine Schreie, Reihenfolgemodi, Shinys, Bestenlisten oder Mehrspieler im AttackDex<br><b>Hilfen</b>: Schatten-Hilfe und Rechtschreibhilfe funktionieren weiterhin<br><b>Siege</b>: AttackDex-Siege werden in deinem Profil separat gezählt",
+        "title": "AttackDex"
+      },
       "dailyChallenge": {
-        "description": "Jeden Tag eine neue Challenge! Die <b>Tägliche Challenge</b> wählt für den Tag ein Quiz und seine Optionen (Modus, Shuffles, Timer) aus, für alle Spieler gleich. Die Optionen sind festgelegt: Schließe das Quiz so schnell wie möglich ab!",
+        "description": "Jeden Tag eine neue Challenge, für alle Spieler gleich! Die <b>Tägliche Challenge</b> legt das Quiz und seine Optionen (Modus, Mischungen, Timer) für den Tag fest, und sie sind gesperrt. Überspringen ist weiterhin erlaubt.<br><b>Versuche</b>: Gib auf und versuche es so oft du willst; sobald sie geschafft ist, ist der Tag erledigt<br><b>Frist</b>: Schaffe sie vor Mitternacht (Ortszeit), sonst gilt der Tag als gescheitert<br><b>Challenges</b>: Wenn du angemeldet bist, öffne <b>Challenges</b> im Avatar-Menü, um die letzten 14 Tage und deine aktuelle Serie zu sehen. Gäste können auch spielen, aber ihre Ergebnisse werden nicht gespeichert",
         "title": "Tägliche Challenge"
       },
       "description": "Wähle deine bevorzugte Spielweise! Wähle aus regionalen Quizzen (wie Kanto oder Johto), typbasierten Quizzen (alle Wasser- oder Feuer-Pokémon), Spezial-Quizzen (wie Legendäre oder Mega-Pokémon) oder stelle dich dem kompletten National-Dex. Jeder Modus bietet eine einzigartige Herausforderung.",
@@ -239,7 +239,10 @@
         },
         "title": "Quiz-Arten"
       },
-      "title": "Spielmodi"
+      "title": "Spielmodi",
+      "typingSurvival": {
+        "description": "Tippe den Namen jedes Pokémon, bevor es den Bildschirm durchquert! Wähle <b>Tipp-Survival</b> im Modus-Auswahlbildschirm und dann wie gewohnt ein Quiz.<br><b>Leben</b>: Du hast 3 Leben. Ein entkommenes Pokémon kostet ein Leben und leert den Bildschirm; der Lauf endet, wenn du das letzte verlierst<br><b>Level</b>: Alle 10 eliminierten Pokémon steigst du ein Level auf und Pokémon erscheinen schneller<br><b>Unterschiede</b>: keine Reihenfolge-Modi, Mischungen oder Schatten<br><b>Rekorde</b>: Deine beste Punktzahl, Zeit und Eliminierungen pro Quiz sowie deine Gesamtstatistiken werden in deinem Profil angezeigt"
+      }
     },
     "helpers": {
       "cries": {
@@ -330,6 +333,10 @@
           "themeColor": "Hauptthema-Farbe ändern"
         },
         "title": "Visuelle Einstellungen"
+      },
+      "wanderers": {
+        "description": "Gefundene Pokémon erwachen zum Leben! Mit aktivierten <b>Streunern</b> spazieren Pokémon, die du gefunden hast, im Hintergrund umher: Für alle 15 gefundenen Pokémon kommt eines hinzu, und schillernde behalten ihre Farben. Sie sind rein dekorativ und stören nie deine Klicks. Schalte sie in den Einstellungen ein oder aus.",
+        "title": "Streuner"
       }
     },
     "shinyDex": {
