@@ -10,7 +10,7 @@ import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import type { DailyChallenge } from '@/types.ts';
-import { createSeededRandom } from '@/utils/utils.ts';
+import { createSeededRandom, pick, pickSome } from '@/utils/utils.ts';
 
 const DAILY_CHALLENGE_VERSION = 1;
 // Attack Dex is not part of the Daily Challenge
@@ -30,46 +30,30 @@ export const useDailyChallenge = () => {
   const { attackDexState, exitAttackDex } = useAttackDexState();
   const { typingState, exitTypingMode } = useTypingSurvival();
 
-  const getTodayKey = () => {
-    const now = new Date();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${now.getFullYear()}-${month}-${day}`;
-  };
-
   const getDailyChallenge = (date: string): DailyChallenge => {
     const random = createSeededRandom(`${date}:${DAILY_CHALLENGE_VERSION}`);
 
-    const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)];
-
-    // Between one and all items, kept in their original order
-    const pickSome = <T>(items: readonly T[]): T[] => {
-      const count = Math.floor(random() * items.length) + 1;
-      const picked = items
-        .map((item) => ({ item, key: random() }))
-        .sort((a, b) => a.key - b.key)
-        .slice(0, count)
-        .map(({ item }) => item);
-      return items.filter((item) => picked.includes(item));
-    };
-
-    const gameMode = pick(GAME_MODES);
+    const gameMode = pick(GAME_MODES, random);
     // Same constraints as the settings: only full and gen quizzes allow chaos/order, shuffles need normal mode
-    const mode = gameMode === 'full' || gameMode === 'gen' ? pick(modeSchema.options) : 'normal';
+    const mode = gameMode === 'full' || gameMode === 'gen' ? pick(modeSchema.options, random) : 'normal';
+    let gens = gameMode === 'gen' ? pickSome(generationSchema.options, random) : [];
+    let types = gameMode === 'types' ? pickSome(typeSchema.options, random) : [];
+    let withBoxShuffle = mode === 'normal' && random() < SHUFFLE_CHANCE;
+    let withTypeShuffle = mode === 'normal' && gameMode !== 'types' && random() < SHUFFLE_CHANCE;
 
     return {
       date,
       gameMode,
-      gens: gameMode === 'gen' ? pickSome(generationSchema.options) : [],
+      gens,
       mode,
       timer: {
         isLimited: random() < TIME_ATTACK_CHANCE,
-        minutes: pick(TIME_ATTACK_MINUTES),
+        minutes: pick(TIME_ATTACK_MINUTES, random),
       },
-      types: gameMode === 'types' ? pickSome(typeSchema.options) : [],
+      types,
       version: DAILY_CHALLENGE_VERSION,
-      withBoxShuffle: mode === 'normal' && random() < SHUFFLE_CHANCE,
-      withTypeShuffle: mode === 'normal' && gameMode !== 'types' && random() < SHUFFLE_CHANCE,
+      withBoxShuffle,
+      withTypeShuffle,
     };
   };
 
@@ -125,7 +109,6 @@ export const useDailyChallenge = () => {
   return {
     getChips,
     getDailyChallenge,
-    getTodayKey,
     startDailyChallenge,
   };
 };

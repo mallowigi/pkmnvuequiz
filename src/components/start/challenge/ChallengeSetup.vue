@@ -7,13 +7,14 @@ import RoundedButton from '@/components/common/RoundedButton.vue';
 import { useDailyChallenge } from '@/composables/useDailyChallenge.ts';
 import { useTranslations } from '@/composables/useTranslations.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
+import { getDateKey } from '@/utils/utils.ts';
 
 const { t } = useI18n();
 const { setGameSelectionState } = useGameFlow();
 const { getGameModeTranslation, getModeTranslation } = useTranslations();
-const { getChips, getDailyChallenge, getTodayKey, startDailyChallenge } = useDailyChallenge();
+const { getChips, getDailyChallenge, startDailyChallenge } = useDailyChallenge();
 
-const challenge = getDailyChallenge(getTodayKey());
+const challenge = getDailyChallenge(getDateKey());
 const chips = getChips(challenge);
 const formattedDate = new Date().toLocaleDateString();
 

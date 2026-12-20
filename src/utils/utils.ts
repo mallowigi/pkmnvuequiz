@@ -155,6 +155,27 @@ export const sample = <T>(array: T[]): T | undefined => {
   return array[index];
 };
 
+/** Picks one item; pass a seeded `random` (see `createSeededRandom`) for a deterministic pick. */
+export const pick = <T>(items: readonly T[], random = Math.random): T => items[Math.floor(random() * items.length)];
+
+/** Picks between one and all items, kept in their original order. */
+export const pickSome = <T>(items: readonly T[], random = Math.random): T[] => {
+  const count = Math.floor(random() * items.length) + 1;
+  const picked = items
+    .map((item) => ({ item, key: random() }))
+    .sort((a, b) => a.key - b.key)
+    .slice(0, count)
+    .map(({ item }) => item);
+  return items.filter((item) => picked.includes(item));
+};
+
+/** Local calendar date as `YYYY-MM-DD` (not UTC). */
+export const getDateKey = (date = new Date()) => {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+};
+
 /** Deterministic pseudo-random generator (mulberry32) seeded from a string: same seed, same sequence. */
 export const createSeededRandom = (seed: string) => {
   let state = 2166136261;
