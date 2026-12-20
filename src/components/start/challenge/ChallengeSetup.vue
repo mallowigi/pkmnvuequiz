@@ -1,48 +1,97 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
+import Chip from '@/components/common/Chip.vue';
+import DataTable from '@/components/common/DataTable.vue';
 import RoundedButton from '@/components/common/RoundedButton.vue';
-import BoxShuffle from '@/components/game/settings/BoxShuffle.vue';
-import ModeSelection from '@/components/game/settings/ModeSelection.vue';
-import TypeShuffle from '@/components/game/settings/TypeShuffle.vue';
+import { useDailyChallenge } from '@/composables/useDailyChallenge.ts';
+import { useTranslations } from '@/composables/useTranslations.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 
 const { t } = useI18n();
-const { setGameSelectionState, setChallengeMode } = useGameFlow();
+const { setGameSelectionState } = useGameFlow();
+const { getGameModeTranslation, getModeTranslation } = useTranslations();
+const { getChips, getDailyChallenge, getTodayKey, startDailyChallenge } = useDailyChallenge();
 
-const goNext = () => {
-  setChallengeMode('challenge');
-  setGameSelectionState('gen');
-};
+const challenge = getDailyChallenge(getTodayKey());
+const chips = getChips(challenge);
+const formattedDate = new Date().toLocaleDateString();
 
 const goBack = () => {
   setGameSelectionState('challenge');
+};
+
+const start = () => {
+  startDailyChallenge(challenge);
 };
 </script>
 
 <template>
   <div class="root">
-    <h2>{{ t('challengeSetup') }}</h2>
+    <h2>{{ t('dailyChallenge') }}</h2>
+
+    <p class="date">{{ formattedDate }}</p>
 
     <div class="explanation">
-      <p class="rules-text">{{ t('challengeRulesExplanation') }}</p>
+      <p class="rules-text">{{ t('dailyChallengeRules') }}</p>
     </div>
 
-    <div class="options">
-      <ModeSelection />
+    <DataTable>
+      <template #head>
+        <th>{{ t('leaderboards.gameMode') }}</th>
 
-      <TypeShuffle />
+        <th>{{ t('leaderboards.genType') }}</th>
 
-      <BoxShuffle />
-    </div>
+        <th>{{ t('leaderboards.orderMode') }}</th>
+
+        <th>{{ t('boxShuffle') }}</th>
+
+        <th>{{ t('typeShuffle') }}</th>
+
+        <th>{{ t('timer') }}</th>
+      </template>
+
+      <tr>
+        <td>{{ getGameModeTranslation(challenge.gameMode) }}</td>
+
+        <td>
+          <div
+            v-if="chips.length > 0"
+            class="chips"
+          >
+            <Chip
+              v-for="chip in chips"
+              :key="chip.id"
+              :color="chip.color"
+              :text-color="chip.text"
+            >
+              {{ chip.label }}
+            </Chip>
+          </div>
+
+          <template v-else>—</template>
+        </td>
+
+        <td>{{ getModeTranslation(challenge.mode) }}</td>
+
+        <td>{{ challenge.withBoxShuffle ? t('on') : t('off') }}</td>
+
+        <td>{{ challenge.withTypeShuffle ? t('on') : t('off') }}</td>
+
+        <td>{{ challenge.timer.isLimited ? `${challenge.timer.minutes} ${t('min')}` : '∞' }}</td>
+      </tr>
+    </DataTable>
 
     <div class="actions">
       <RoundedButton @click="goBack">
         {{ t('back') }}
       </RoundedButton>
 
-      <RoundedButton primary @click="goNext">
-        {{ t('next') }}
+      <RoundedButton
+        primary
+        @click="start"
+      >
+        {{ t('startQuiz') }}
       </RoundedButton>
     </div>
   </div>
@@ -58,6 +107,11 @@ const goBack = () => {
   width: 100%;
 }
 
+.date {
+  margin: 0;
+  color: var(--secondary);
+}
+
 .explanation {
   text-align: center;
   padding: 16px;
@@ -71,21 +125,11 @@ const goBack = () => {
   }
 }
 
-.options {
+.chips {
   display: flex;
-  flex-direction: row;
-  gap: 12px;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-
-  .mobile & {
-    flex-direction: column;
-
-    > * {
-      align-self: center;
-    }
-  }
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 320px;
 }
 
 .actions {

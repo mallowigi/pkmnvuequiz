@@ -212,6 +212,21 @@ export type ChallengeMode = z.infer<typeof challengeModeSchema>;
 
 export type GameSelectionState = z.infer<typeof gameSelectionStateSchema>;
 
+export type DailyChallenge = {
+  date: string;
+  version: number;
+  gameMode: Extract<GameMode, 'full' | 'gen' | 'types' | 'special' | 'mega'>;
+  gens: Gen[];
+  types: Type[];
+  mode: Mode;
+  withBoxShuffle: boolean;
+  withTypeShuffle: boolean;
+  timer: {
+    isLimited: boolean;
+    minutes: number;
+  };
+};
+
 export type GameFlowState = {
   gameSelectionState: GameSelectionState;
   challengeMode: ChallengeMode;
