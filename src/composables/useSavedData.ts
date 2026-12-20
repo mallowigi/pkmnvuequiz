@@ -149,6 +149,7 @@ export const useSavedData = () => {
         attacksShadowed,
       },
       challengeMode: flowState.challengeMode,
+      dailyChallengeDate: flowState.dailyChallengeDate,
       gameSelectionState: null,
       languages: Array.from(settingsState.languages),
       pokemonProgress: {
@@ -370,6 +371,7 @@ export const useSavedData = () => {
       timer,
       gameSelectionState,
       challengeMode,
+      dailyChallengeDate,
       score,
       skipScore,
       skips,
@@ -526,6 +528,7 @@ export const useSavedData = () => {
 
     setFlowState({
       challengeMode: challengeMode,
+      dailyChallengeDate: dailyChallengeDate ?? null,
       gameSelectionState: gameSelectionState,
       isStarted: true,
       sessionId: statePayload.sessionId ?? crypto.randomUUID(),

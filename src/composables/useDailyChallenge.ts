@@ -2,10 +2,12 @@ import { useQuiz } from '@/composables/useQuiz.ts';
 import { useTranslations } from '@/composables/useTranslations.ts';
 import { gens } from '@/data/gens.ts';
 import { pokemonTypes } from '@/data/pokemonTypes.ts';
+import { auth } from '@/firebase.ts';
 import { gameModeSchema, generationSchema, modeSchema, typeSchema } from '@/schemas/enums.schema.ts';
 import { useAttackDexState } from '@/stores/useAttackDexState.ts';
 import { useCurrentBox } from '@/stores/useCurrentBox.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
+import { useProfile } from '@/stores/useProfile.ts';
 import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
@@ -23,7 +25,8 @@ const SHUFFLE_CHANCE = 0.3;
 export const useDailyChallenge = () => {
   const { getGenTranslation, getTypeTranslation } = useTranslations();
   const { setFullQuiz, setGenQuiz, setTypesQuiz, setTypeOrSpecial } = useQuiz();
-  const { setChallengeMode } = useGameFlow();
+  const { setChallengeMode, setFlowState } = useGameFlow();
+  const { startDailyChallengeRecord } = useProfile();
   const { resetState, setMode, setBoxShuffle, setTypeShuffle } = useState();
   const { setIsLimited, setMinutes } = useTimer();
   const { clearCurrentBox } = useCurrentBox();
@@ -82,6 +85,13 @@ export const useDailyChallenge = () => {
     // setFullQuiz ignores a restart of the quiz already in progress
     resetState();
     setChallengeMode('challenge');
+
+    // Only logged-in players have their attempt recorded
+    if (auth.currentUser) {
+      setFlowState({ dailyChallengeDate: challenge.date });
+      startDailyChallengeRecord(challenge);
+    }
+
     setMode(challenge.mode);
     setBoxShuffle(challenge.withBoxShuffle);
     setTypeShuffle(challenge.withTypeShuffle);

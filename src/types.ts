@@ -172,6 +172,7 @@ export type Profile = {
   settings: Settings;
   shinyDex: Record<string, boolean>;
   achievements: Record<string, number>;
+  dailyChallenges: Record<string, DailyChallengeRecord>;
 };
 
 export type Bonus = {
@@ -227,6 +228,15 @@ export type DailyChallenge = {
   };
 };
 
+export type DailyChallengeRecord = {
+  challenge: DailyChallenge;
+  status: 'inProgress' | 'completed' | 'failed';
+  startedAt: number;
+  elapsed?: number;
+  score?: number;
+  shadows?: number;
+};
+
 export type GameFlowState = {
   gameSelectionState: GameSelectionState;
   challengeMode: ChallengeMode;
@@ -237,6 +247,7 @@ export type GameFlowState = {
   isSettingsOpen: boolean;
   isStarted: boolean;
   missingno: boolean;
+  dailyChallengeDate: string | null;
 };
 
 export type Translations = {

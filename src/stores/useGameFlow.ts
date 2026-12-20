@@ -17,6 +17,7 @@ import { useCurrentType } from '@/stores/useCurrentType.ts';
 import { useDialogs } from '@/stores/useDialogs.ts';
 import { useGlobalStats } from '@/stores/useGlobalStats.ts';
 import { useMessages } from '@/stores/useMessages.ts';
+import { useProfile } from '@/stores/useProfile.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTouches } from '@/stores/useTouches.ts';
@@ -54,6 +55,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
 
   const flowState = reactive<GameFlowState>({
     challengeMode: 'free',
+    dailyChallengeDate: null,
     gameSelectionState: 'new',
     isEnded: false,
     isGivenUp: false,
@@ -220,6 +222,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
 
   const endGame = () => {
     const { checkAchievements } = useAchievements();
+    const { finishDailyChallengeRecord } = useProfile();
 
     const doEndGame = () => {
       flowState.isEnded = true;
@@ -234,6 +237,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopSpawn();
 
       strategy.value.recordGameEnd();
+      finishDailyChallengeRecord('completed');
       checkAchievements();
 
       playFanfare();
@@ -250,6 +254,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
 
   const giveUp = () => {
     const { checkAchievements } = useAchievements();
+    const { finishDailyChallengeRecord } = useProfile();
 
     const doGiveUp = () => {
       flowState.isGivenUp = true;
@@ -264,6 +269,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
         strategy.value.recordGiveUp();
       }
 
+      finishDailyChallengeRecord('failed');
       incrementGameOvers();
       checkAchievements();
 
@@ -288,6 +294,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
 
   const setChallengeMode = (mode: ChallengeMode) => {
     flowState.challengeMode = mode;
+    flowState.dailyChallengeDate = null;
   };
 
   const resetFlowState = () => {

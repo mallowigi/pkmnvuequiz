@@ -83,6 +83,7 @@ export const saveDataBaseSchema = z.object({
   currentSpecialBox: specialTypeSchema.nullish(),
   currentType: typeSchema.nullish(),
   currentTypes: z.array(typeSchema).nullish(),
+  dailyChallengeDate: z.string().nullish(),
   gameMode: gameModeSchema,
   gameSelectionState: z.null(),
   gens: z.array(generationSchema).nullish(),

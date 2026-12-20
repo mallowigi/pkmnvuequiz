@@ -3,14 +3,16 @@ import { defineStore, acceptHMRUpdate } from 'pinia';
 import { reactive } from 'vue';
 
 import { auth, db } from '@/firebase.ts';
+import { useBonus } from '@/stores/useBonus.ts';
 import { useCurrentGen } from '@/stores/useCurrentGen.ts';
 import { useCurrentType } from '@/stores/useCurrentType.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useMessages } from '@/stores/useMessages.ts';
+import { usePokemons } from '@/stores/usePokemons.ts';
 import { useSettings } from '@/stores/useSettings.ts';
 import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
-import type { FinishedGames, Profile, Settings, Gen, Type } from '@/types';
+import type { DailyChallenge, DailyChallengeRecord, FinishedGames, Profile, Settings, Gen, Type } from '@/types';
 
 const initializeFinishedGames = (): FinishedGames => ({
   bestFullTime: 0,
@@ -80,6 +82,7 @@ const initializeSettings = (): Settings => ({
 export const useProfile = defineStore('profile', () => {
   const profileState = reactive<Profile>({
     achievements: {},
+    dailyChallenges: {},
     finishedGames: initializeFinishedGames(),
     settings: initializeSettings(),
     shinyDex: {},
@@ -207,6 +210,41 @@ export const useProfile = defineStore('profile', () => {
     void saveUserProfile({ achievements: { [achievementId]: deleteField() } as unknown as Record<string, number> });
   };
 
+  const saveDailyChallengeRecord = (date: string, record: DailyChallengeRecord) => {
+    profileState.dailyChallenges[date] = record;
+    void saveUserProfile({
+      dailyChallenges: { [date]: record },
+    });
+  };
+
+  const startDailyChallengeRecord = (challenge: DailyChallenge) => {
+    saveDailyChallengeRecord(challenge.date, {
+      challenge,
+      startedAt: Date.now(),
+      status: 'inProgress',
+    });
+  };
+
+  // Completed or failed, recorded against the day the run was started
+  const finishDailyChallengeRecord = (status: 'completed' | 'failed') => {
+    const { flowState, isChallengeMode } = useGameFlow();
+    const { timerState } = useTimer();
+    const { bonusState } = useBonus();
+    const { numShadows } = usePokemons();
+
+    const date = flowState.dailyChallengeDate;
+    const record = date ? profileState.dailyChallenges[date] : undefined;
+    if (!isChallengeMode || !date || record?.status !== 'inProgress') return;
+
+    saveDailyChallengeRecord(date, {
+      ...record,
+      elapsed: timerState.elapsed,
+      score: bonusState.score,
+      shadows: numShadows,
+      status,
+    });
+  };
+
   const updateFinishedGames = () => {
     const { state } = useState();
     const { getCurrentGens } = useCurrentGen();
@@ -300,6 +338,7 @@ export const useProfile = defineStore('profile', () => {
     addAchievement,
     addShiny,
     fetchProfile,
+    finishDailyChallengeRecord,
     getBestTimeFull,
     getBoxShuffleWins,
     getChallengeWins,
@@ -320,6 +359,7 @@ export const useProfile = defineStore('profile', () => {
     removeAchievement,
     saveUserProfile,
     setProfileState,
+    startDailyChallengeRecord,
     updateFinishedGames,
     updateSettings,
   };
