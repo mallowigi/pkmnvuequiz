@@ -35,6 +35,7 @@ declare module 'vue' {
     BoxShuffle: typeof import('./src/components/game/settings/BoxShuffle.vue')['default']
     CarouselVerticalIcon: typeof import('./src/components/common/icons/CarouselVerticalIcon.vue')['default']
     ChallengeModeChooser: typeof import('./src/components/start/challenge/ChallengeModeChooser.vue')['default']
+    ChallengesDialog: typeof import('./src/components/dialogs/ChallengesDialog.vue')['default']
     ChallengeSetup: typeof import('./src/components/start/challenge/ChallengeSetup.vue')['default']
     ChangeTimerDialog: typeof import('./src/components/dialogs/ChangeTimerDialog.vue')['default']
     ChartIcon: typeof import('./src/components/common/icons/ChartIcon.vue')['default']

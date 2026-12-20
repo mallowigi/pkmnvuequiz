@@ -7,6 +7,7 @@ import DataTable from '@/components/common/DataTable.vue';
 import RoundedButton from '@/components/common/RoundedButton.vue';
 import { useDailyChallenge } from '@/composables/useDailyChallenge.ts';
 import { useTranslations } from '@/composables/useTranslations.ts';
+import { useDialogs } from '@/stores/useDialogs.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useProfile } from '@/stores/useProfile.ts';
 import { formatElapsedTime, getDateKey } from '@/utils/utils.ts';
@@ -15,7 +16,8 @@ const { t } = useI18n();
 const { setGameSelectionState } = useGameFlow();
 const { getGameModeTranslation, getModeTranslation } = useTranslations();
 const { getChips, getDailyChallenge, startDailyChallenge } = useDailyChallenge();
-const { profileState } = useProfile();
+const { isDailyChallengeCompleted, profileState } = useProfile();
+const { setDialog } = useDialogs();
 
 const challenge = getDailyChallenge(getDateKey());
 const chips = getChips(challenge);
@@ -27,8 +29,12 @@ const record = computed(() => {
 });
 
 const isCompleted = computed(() => {
-  return record.value?.status === 'completed';
+  return isDailyChallengeCompleted(challenge.date);
 });
+
+const viewChallenges = () => {
+  setDialog('challenges');
+};
 
 const goBack = () => {
   setGameSelectionState('challenge');
@@ -114,6 +120,14 @@ const start = () => {
         @click="start"
       >
         {{ t('startQuiz') }}
+      </RoundedButton>
+
+      <RoundedButton
+        v-else
+        primary
+        @click="viewChallenges"
+      >
+        {{ t('viewChallenges') }}
       </RoundedButton>
     </div>
   </div>

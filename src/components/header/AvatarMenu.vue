@@ -30,6 +30,11 @@ const openShinyDex = () => {
   isMenuOpen.value = false;
 };
 
+const openChallenges = () => {
+  setDialog('challenges');
+  isMenuOpen.value = false;
+};
+
 const openLogin = () => {
   setDialog('login');
   isMenuOpen.value = false;
@@ -76,6 +81,13 @@ onKeyStroke('Escape', () => {
             @click="openShinyDex"
         >
           {{ t('shinyDex') }}
+        </div>
+
+        <div
+          class="menu-item"
+          @click="openChallenges"
+        >
+          {{ t('challenges') }}
         </div>
 
         <div

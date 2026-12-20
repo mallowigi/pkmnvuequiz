@@ -5,6 +5,7 @@ import FadeTransition from '@/components/common/transitions/FadeTransition.vue';
 import AchievementsDialog from '@/components/dialogs/AchievementsDialog.vue';
 import AlertDialog from '@/components/dialogs/AlertDialog.vue';
 import AttackArtworkDialog from '@/components/dialogs/AttackArtworkDialog.vue';
+import ChallengesDialog from '@/components/dialogs/ChallengesDialog.vue';
 import ChangeTimerDialog from '@/components/dialogs/ChangeTimerDialog.vue';
 import DeleteRoomDialog from '@/components/dialogs/DeleteRoomDialog.vue';
 import GiveUpDialog from '@/components/dialogs/GiveUpDialog.vue';
@@ -66,6 +67,8 @@ const { t } = useI18n();
     <UserProfileDialog v-if="dialogs.dialog === 'userProfile'" />
 
     <ShinyDexDialog v-if="dialogs.dialog === 'shinyDex'" />
+
+    <ChallengesDialog v-if="dialogs.dialog === 'challenges'" />
 
     <LoginDialog v-if="dialogs.dialog === 'login'" />
 
