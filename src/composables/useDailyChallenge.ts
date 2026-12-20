@@ -78,7 +78,6 @@ export const useDailyChallenge = () => {
     })),
   ];
 
-  // Failed and Missed are derived from the record, never stored
   const getStatus = (date: string): DailyChallengeStatus => {
     if (isDailyChallengeCompleted(date)) return 'completed';
 
