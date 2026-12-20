@@ -29,7 +29,6 @@ const selectFreeMode = () => {
 
 const selectChallengeMode = () => {
   setGameSelectionState('challengeSetup');
-  setChallengeMode('challenge');
 };
 
 const selectMultiplayerMode = () => {
@@ -60,7 +59,7 @@ const selectTypingMode = () => {
 
 <template>
   <div class="root">
-    <h2>{{ t('typeOfChallenge') }}</h2>
+    <h2>{{ t('chooseMode') }}</h2>
 
     <div class="top-section">
       <div
@@ -88,11 +87,11 @@ const selectTypingMode = () => {
             primary
             @click="selectChallengeMode"
           >
-            {{ t('challengeMode') }}
+            {{ t('dailyChallenge') }}
           </RoundedButton>
 
           <p class="description">
-            {{ t('challengeModeDescription') }}
+            {{ t('dailyChallengeDescription') }}
           </p>
         </div>
 
