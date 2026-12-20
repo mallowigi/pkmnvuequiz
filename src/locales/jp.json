@@ -49,11 +49,7 @@
   "cancel": "キャンセル",
   "catchRate": "捕捉率",
   "category": "分類",
-  "challengeMode": "チャレンジモード",
-  "challengeModeDescription": "チャレンジモード。すべてのヘルパーを削除し、最短時間でゲームをクリアします。",
-  "challengeRulesExplanation": "チャレンジモードでは、ゲーム中に状態を変更することはできません。以下のトグルを使用してチャレンジをカスタマイズしてください。",
   "challengeRulesTitle": "チャレンジルール",
-  "challengeSetup": "チャレンジモードオプション",
   "changeName": "ニックネームを変更",
   "changeNameDialog": {
     "description": "現在のニックネームを変更します。",
@@ -66,6 +62,7 @@
   "chaos": "カオス",
   "chaosModeTooltip": "カオスモード：任意の順序でポケモンを見つける、事前に定義された配置なし",
   "cheatPrefill": "チート有効：残り1匹を除いてすべて入力されました。",
+  "chooseMode": "モードを選択",
   "close": "閉じる",
   "closestSpelling": "最も近いスペル:",
   "cn": "中国語（簡体字）",
@@ -92,6 +89,9 @@
   "cycleTypes": "タイプを循環:",
   "cycleTypesSet": "タイプを循環 {status}",
   "cycleTypesTooltip": "タイプを循環のオン/オフを切り替える",
+  "dailyChallenge": "デイリーチャレンジ",
+  "dailyChallengeDescription": "毎日新しいチャレンジ。全員が同じ内容です。クイズとオプションは自動で選ばれます。",
+  "dailyChallengeRules": "今日のチャレンジは全プレイヤー共通です。オプションは固定されています。このまま挑戦するか、また明日どうぞ。",
   "dark": "あく",
   "darkMode": "ダークモード",
   "daysAgo": "{count}日前",
@@ -198,9 +198,9 @@
       "title": "地域の並べ替え"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "あなたの知識をテスト！<b>チャレンジモード</b>では、開始時にすべての設定が固定されます。利用可能なヒントをカスタマイズできますが、ゲーム開始後の変更はできません。時間と戦い、できるだけ早くクイズを完了しましょう！",
-        "title": "チャレンジモード"
+      "dailyChallenge": {
+        "description": "毎日新しいチャレンジ！<b>デイリーチャレンジ</b>では、その日のクイズとオプション（モード、シャッフル、タイマー）が全プレイヤー共通で選ばれます。オプションは固定です。できるだけ早くクイズをクリアしましょう！",
+        "title": "デイリーチャレンジ"
       },
       "description": "好きなプレイ方法を選びましょう！地方別クイズ（カントーやジョウトなど）、タイプ別クイズ（みずやほのおタイプなど）、スペシャルクイズ（伝説やメガシンカなど）、全全国図鑑から選択できます。各モードで異なる挑戦が楽しめます。",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "設定を切り替え",
   "topGuessers": "トップ {n} 正解者",
   "topPlays": "トップ {n} プレイ",
-  "typeOfChallenge": "チャレンジの種類",
   "typingSurvival": "タイピングサバイバル",
   "typingSurvivalDescription": "ポケモンが画面から出る前に名前を入力しよう。",
   "typeQuiz": "{type}クイズ",

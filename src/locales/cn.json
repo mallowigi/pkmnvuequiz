@@ -49,11 +49,7 @@
   "cancel": "取消",
   "catchRate": "捕获率",
   "category": "分类",
-  "challengeMode": "挑战模式",
-  "challengeModeDescription": "挑战模式。移除所有助手，以最短时间完成游戏。",
-  "challengeRulesExplanation": "在挑战模式下，你将无法在游戏内更改状态。使用下面的开关来自定义你的挑战。",
   "challengeRulesTitle": "挑战规则",
-  "challengeSetup": "挑战模式选项",
   "changeName": "更改昵称",
   "changeNameDialog": {
     "description": "更改你当前的昵称。",
@@ -66,6 +62,7 @@
   "chaos": "混亂",
   "chaosModeTooltip": "混乱模式：以任意顺序查找宝可梦，无预定位置",
   "cheatPrefill": "作弊已激活：已填充除一个之外的所有宝可梦。",
+  "chooseMode": "选择模式",
   "close": "关闭",
   "closestSpelling": "最接近的拼写:",
   "cn": "中文（简体）",
@@ -92,6 +89,9 @@
   "cycleTypes": "循环属性：",
   "cycleTypesSet": "循环属性 {status}",
   "cycleTypesTooltip": "开启/关闭循环属性",
+  "dailyChallenge": "每日挑战",
+  "dailyChallengeDescription": "每天一个新挑战，所有人都相同。测验及其选项由系统为你选定。",
+  "dailyChallengeRules": "今天的挑战对所有玩家都相同。选项已锁定：按原样挑战，或者明天再来。",
   "dark": "恶",
   "darkMode": "深色模式",
   "daysAgo": "{count}天前",
@@ -198,9 +198,9 @@
       "title": "重新排列地区"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "测试你的技巧！在<b>挑战模式</b>中，所有设置在开始时都被锁定。你可以自定义可用的辅助功能，但游戏开始后不允许更改。与时间赛跑，尽快完成测验！",
-        "title": "挑战模式"
+      "dailyChallenge": {
+        "description": "每天都有新挑战！<b>每日挑战</b>会为当天选定一个测验及其选项（模式、随机、计时器），所有玩家都相同。选项已锁定：尽快完成测验吧！",
+        "title": "每日挑战"
       },
       "description": "选择你想玩的方式！可以选择区域测验（如关都或城都）、属性测验（所有水属性或火属性宝可梦）、特别测验（如传说宝可梦或超级进化宝可梦）或挑战全全国图鉴。每种模式都有独特的挑战。",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "切换设置",
   "topGuessers": "前 {n} 名猜想者",
   "topPlays": "前 {n} 次游玩",
-  "typeOfChallenge": "挑战类型",
   "typingSurvival": "打字生存挑战",
   "typingSurvivalDescription": "在宝可梦离开屏幕前输入它的名字。",
   "typeQuiz": "{type} 测验",

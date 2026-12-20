@@ -49,11 +49,7 @@
   "cancel": "Annuler",
   "catchRate": "Taux de capture",
   "category": "Catégorie",
-  "challengeMode": "Mode Défi",
-  "challengeModeDescription": "Mode Défi. Supprime toutes les aides, terminez le jeu le plus rapidement possible.",
-  "challengeRulesExplanation": "En mode Défi, vous ne pourrez pas changer l'état en cours de jeu. Utilisez les options ci-dessous pour personnaliser votre défi.",
   "challengeRulesTitle": "Règles du Défi",
-  "challengeSetup": "Options du Mode Défi",
   "changeName": "Changer de Pseudo",
   "changeNameDialog": {
     "description": "Changez votre pseudo actuel.",
@@ -66,6 +62,7 @@
   "chaos": "Chaos",
   "chaosModeTooltip": "Mode Chaos: Trouvez les Pokémon dans n'importe quel ordre, sans placements prédéfinis",
   "cheatPrefill": "Triche activée : Tous les Pokémon sauf un ont été remplis.",
+  "chooseMode": "Choisissez un mode",
   "close": "Fermer",
   "closestSpelling": "Correction la plus proche:",
   "cn": "Chinois (Simplifié)",
@@ -92,6 +89,9 @@
   "cycleTypes": "Défilement des types :",
   "cycleTypesSet": "Défilement des types {status}",
   "cycleTypesTooltip": "Activer/Désactiver le défilement des types",
+  "dailyChallenge": "Défi du jour",
+  "dailyChallengeDescription": "Un nouveau défi chaque jour, le même pour tout le monde. Le quiz et ses options sont choisis pour vous.",
+  "dailyChallengeRules": "Le défi du jour est le même pour tous les joueurs. Ses options sont verrouillées : jouez-le tel quel, ou revenez demain.",
   "dark": "Ténèbres",
   "darkMode": "Mode Nuit",
   "daysAgo": "il y a {count} jours",
@@ -198,9 +198,9 @@
       "title": "Réorganiser les régions"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "Testez vos compétences ! En <b>Mode Défi</b>, tous les paramètres sont verrouillés au départ. Vous pouvez personnaliser les aides disponibles, mais une fois la partie lancée, aucune modification n'est autorisée. Faites une course contre la montre pour terminer le quiz le plus vite possible !",
-        "title": "Mode Défi"
+      "dailyChallenge": {
+        "description": "Un nouveau défi chaque jour ! Le <b>Défi du jour</b> choisit un quiz et ses options (mode, mélanges, minuteur) pour la journée, identiques pour tous les joueurs. Les options sont verrouillées : terminez le quiz le plus vite possible !",
+        "title": "Défi du jour"
       },
       "description": "Choisissez votre façon de jouer ! Sélectionnez parmi les quiz régionaux (comme Kanto ou Johto), les quiz par type (tous les Pokémon Eau ou Feu), les quiz spéciaux (comme Légendaires ou Méga-Évolutions) ou défiez le Pokédex National complet. Chaque mode offre un défi unique.",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "Afficher les options",
   "topGuessers": "Top {n} Joueurs",
   "topPlays": "Top {n} Parties",
-  "typeOfChallenge": "Type de Défi",
   "typingSurvival": "Survie au clavier",
   "typingSurvivalDescription": "Tape le nom de chaque Pokémon avant qu’il ne quitte l’écran.",
   "typeQuiz": "Quiz {type}",

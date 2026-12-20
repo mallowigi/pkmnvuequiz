@@ -49,11 +49,7 @@
   "cancel": "取消",
   "catchRate": "捕獲率",
   "category": "分類",
-  "challengeMode": "挑戰模式",
-  "challengeModeDescription": "挑戰模式。移除所有助手，以最短時間完成遊戲。",
-  "challengeRulesExplanation": "在挑戰模式下，你將無法在遊戲內更改狀態。使用下面的開關來自定義你的挑戰。",
   "challengeRulesTitle": "挑戰規則",
-  "challengeSetup": "挑戰模式選項",
   "changeName": "更改暱稱",
   "changeNameDialog": {
     "description": "更改你目前的暱稱。",
@@ -66,6 +62,7 @@
   "chaos": "混亂",
   "chaosModeTooltip": "混亂模式：以任意順序查找寶可夢，無預定位置",
   "cheatPrefill": "作弊已激活：已填充除一個之外的所有寶可夢。",
+  "chooseMode": "選擇模式",
   "close": "关闭",
   "closestSpelling": "最接近的拼寫:",
   "cn": "中文（簡體）",
@@ -92,6 +89,9 @@
   "cycleTypes": "循環屬性：",
   "cycleTypesSet": "循環屬性 {status}",
   "cycleTypesTooltip": "開啟/關閉循環屬性",
+  "dailyChallenge": "每日挑戰",
+  "dailyChallengeDescription": "每天一個新挑戰，所有人都相同。測驗及其選項由系統為你選定。",
+  "dailyChallengeRules": "今天的挑戰對所有玩家都相同。選項已鎖定：按原樣挑戰，或者明天再來。",
   "dark": "恶",
   "darkMode": "深色模式",
   "daysAgo": "{count}天前",
@@ -198,9 +198,9 @@
       "title": "重新排列地區"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "測試你的技巧！在<b>挑戰模式</b>中，所有設定在開始時都被鎖定。你可以自訂可用的輔助功能，但遊戲開始後不允許更改。與時間賽跑，盡快完成測驗！",
-        "title": "挑戰模式"
+      "dailyChallenge": {
+        "description": "每天都有新挑戰！<b>每日挑戰</b>會為當天選定一個測驗及其選項（模式、隨機、計時器），所有玩家都相同。選項已鎖定：盡快完成測驗吧！",
+        "title": "每日挑戰"
       },
       "description": "選擇你想玩的方式！可以選擇區域測驗（如關都或城都）、屬性測驗（所有水屬性或火屬性寶可夢）、特別測驗（如傳說寶可夢或超級進化寶可夢）或挑戰全全國圖鑑。每種模式都有獨特的挑戰。",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "切換設置",
   "topGuessers": "前 {n} 名猜想者",
   "topPlays": "前 {n} 次遊玩",
-  "typeOfChallenge": "挑戰類型",
   "typingSurvival": "打字生存挑戰",
   "typingSurvivalDescription": "在寶可夢離開畫面前輸入牠的名字。",
   "typeQuiz": "{type} 測驗",

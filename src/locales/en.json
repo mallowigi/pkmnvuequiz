@@ -49,11 +49,7 @@
   "cancel": "Cancel",
   "catchRate": "Catch Rate",
   "category": "Category",
-  "challengeMode": "Challenge Mode",
-  "challengeModeDescription": "Challenge mode. Remove all helpers, finish the game in the shortest time possible.",
-  "challengeRulesExplanation": "In Challenge Mode, you won't be able to change the state in-game. Use the toggles below to customize your challenge.",
   "challengeRulesTitle": "Challenge Rules",
-  "challengeSetup": "Challenge Mode Options",
   "changeName": "Change Nickname",
   "changeNameDialog": {
     "description": "Change your current nickname.",
@@ -66,6 +62,7 @@
   "chaos": "Chaos",
   "chaosModeTooltip": "Chaos Mode: Find Pokemon in any order, without predefined placements",
   "cheatPrefill": "Cheat activated: Prefilled all but one.",
+  "chooseMode": "Choose a mode",
   "close": "Close",
   "closestSpelling": "Closest spelling:",
   "cn": "Chinese (Simplified)",
@@ -92,6 +89,9 @@
   "cycleTypes": "Cycle types:",
   "cycleTypesSet": "Cycle Types {status}",
   "cycleTypesTooltip": "Toggle Cycle Types On/Off",
+  "dailyChallenge": "Daily Challenge",
+  "dailyChallengeDescription": "A new challenge every day, the same for everyone. The quiz and its options are picked for you.",
+  "dailyChallengeRules": "Today's challenge is the same for every player. Its options are locked: play it as it is, or come back tomorrow.",
   "dark": "Dark",
   "darkMode": "Dark Mode",
   "daysAgo": "{count} days ago",
@@ -198,9 +198,9 @@
       "title": "Rearranging Regions"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "Test your skills! In <b>Challenge Mode</b>, all settings are locked at the start. You can customize which helpers are available, but once the game starts, no changes allowed. Race against time to complete the quiz as fast as possible!",
-        "title": "Challenge Mode"
+      "dailyChallenge": {
+        "description": "A new challenge every day! The <b>Daily Challenge</b> picks a quiz and its options (mode, shuffles, timer) for the day, the same for every player. The options are locked: finish the quiz as fast as you can!",
+        "title": "Daily Challenge"
       },
       "description": "Choose how you want to play! Select from Regional quizzes (like Kanto or Johto), Type-based quizzes (all Water or Fire Pokémon), Special quizzes (like Legendary or Mega Pokémon) or tackle the Full National Dex. Each mode offers a unique challenge.",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "Toggle Settings",
   "topGuessers": "Top {n} Guessers",
   "topPlays": "Top {n} Plays",
-  "typeOfChallenge": "Type of Challenge",
   "typingSurvival": "Typing Survival",
   "typingSurvivalDescription": "Type each Pokémon’s name before it leaves the screen.",
   "typeQuiz": "{type} Quiz",

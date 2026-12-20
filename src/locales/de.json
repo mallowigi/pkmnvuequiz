@@ -49,11 +49,7 @@
   "cancel": "Abbrechen",
   "catchRate": "Fangrate",
   "category": "Kategorie",
-  "challengeMode": "Herausforderungsmodus",
-  "challengeModeDescription": "Herausforderungsmodus. Entferne alle Hilfen, beende das Spiel so schnell wie möglich.",
-  "challengeRulesExplanation": "Im Herausforderungsmodus kannst du den Status im Spiel nicht ändern. Verwende die untenstehenden Schalter, um deine Herausforderung anzupassen.",
   "challengeRulesTitle": "Herausforderungsregeln",
-  "challengeSetup": "Optionen für den Herausforderungsmodus",
   "changeName": "Spitznamen ändern",
   "changeNameDialog": {
     "description": "Ändere deinen aktuellen Spitznamen.",
@@ -66,6 +62,7 @@
   "chaos": "Chaos",
   "chaosModeTooltip": "Chaos-Modus: Finde Pokémon in beliebiger Reihenfolge, ohne vordefinierte Platzierungen",
   "cheatPrefill": "Cheat aktiviert: Alle außer einem wurden ausgefüllt.",
+  "chooseMode": "Modus wählen",
   "close": "Schließen",
   "closestSpelling": "Nächste Schreibweise:",
   "cn": "Chinesisch (Vereinfacht)",
@@ -92,6 +89,9 @@
   "cycleTypes": "Typen durchlaufen:",
   "cycleTypesSet": "Typen durchlaufen {status}",
   "cycleTypesTooltip": "Typen durchlaufen ein-/ausschalten",
+  "dailyChallenge": "Tägliche Challenge",
+  "dailyChallengeDescription": "Jeden Tag eine neue Challenge, für alle gleich. Quiz und Optionen werden für dich ausgewählt.",
+  "dailyChallengeRules": "Die heutige Challenge ist für alle Spieler gleich. Die Optionen sind festgelegt: Spiel sie so, wie sie ist, oder komm morgen wieder.",
   "dark": "Unlicht",
   "darkMode": "Dunkler Modus",
   "daysAgo": "vor {count} Tagen",
@@ -198,9 +198,9 @@
       "title": "Regionen anordnen"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "Testen deine Fähigkeiten! Im <b>Herausforderungsmodus</b> sind alle Einstellungen zu Beginn gesperrt. Du kannst anpassen, welche Hilfen verfügbar sind, aber sobald das Spiel startet, sind keine Änderungen mehr möglich. Renne gegen die Zeit, um das Quiz so schnell wie möglich abzuschließen!",
-        "title": "Herausforderungsmodus"
+      "dailyChallenge": {
+        "description": "Jeden Tag eine neue Challenge! Die <b>Tägliche Challenge</b> wählt für den Tag ein Quiz und seine Optionen (Modus, Shuffles, Timer) aus, für alle Spieler gleich. Die Optionen sind festgelegt: Schließe das Quiz so schnell wie möglich ab!",
+        "title": "Tägliche Challenge"
       },
       "description": "Wähle deine bevorzugte Spielweise! Wähle aus regionalen Quizzen (wie Kanto oder Johto), typbasierten Quizzen (alle Wasser- oder Feuer-Pokémon), Spezial-Quizzen (wie Legendäre oder Mega-Pokémon) oder stelle dich dem kompletten National-Dex. Jeder Modus bietet eine einzigartige Herausforderung.",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "Einstellungen ein-/ausschalten",
   "topGuessers": "Top {n}-Rater",
   "topPlays": "Top {n} Spiele",
-  "typeOfChallenge": "Art der Herausforderung",
   "typingSurvival": "Tipp-Survival",
   "typingSurvivalDescription": "Tippe den Namen jedes Pokémon ein, bevor es den Bildschirm verlässt.",
   "typeQuiz": "{type}-Quiz",

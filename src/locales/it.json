@@ -49,11 +49,7 @@
   "cancel": "Annulla",
   "catchRate": "Tasso di cattura",
   "category": "Categoria",
-  "challengeMode": "Modalità Sfida",
-  "challengeModeDescription": "Modalità sfida. Rimuovi tutti gli aiuti, termina il gioco nel minor tempo possibile.",
-  "challengeRulesExplanation": "In Modalità Sfida, non potrai cambiare lo stato durante il gioco. Usa gli interruttori qui sotto per personalizzare la tua sfida.",
   "challengeRulesTitle": "Regole della Sfida",
-  "challengeSetup": "Opzioni Modalità Sfida",
   "changeName": "Cambia soprannome",
   "changeNameDialog": {
     "description": "Cambia il tuo soprannome attuale.",
@@ -66,6 +62,7 @@
   "chaos": "Caos",
   "chaosModeTooltip": "Modalità Caos: Trova Pokémon in qualsiasi ordine, senza posizionamenti predefiniti",
   "cheatPrefill": "Trucco attivato: Riempiti tutti tranne uno.",
+  "chooseMode": "Scegli una modalità",
   "close": "Chiudi",
   "closestSpelling": "Ortografia più vicina:",
   "cn": "Cinese (Semplificato)",
@@ -92,6 +89,9 @@
   "cycleTypes": "Ciclo tipi:",
   "cycleTypesSet": "Ciclo tipi {status}",
   "cycleTypesTooltip": "Attiva/Disattiva ciclo tipi",
+  "dailyChallenge": "Sfida giornaliera",
+  "dailyChallengeDescription": "Una nuova sfida ogni giorno, uguale per tutti. Il quiz e le sue opzioni vengono scelti per te.",
+  "dailyChallengeRules": "La sfida di oggi è uguale per tutti i giocatori. Le opzioni sono bloccate: giocala così com'è o torna domani.",
   "dark": "Buio",
   "darkMode": "Modalità Scura",
   "daysAgo": "{count} giorni fa",
@@ -198,9 +198,9 @@
       "title": "Riorganizzare le regioni"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "Metti alla prova le tue abilità! In <b>Modalità Sfida</b>, tutte le impostazioni sono bloccate all'inizio. Puoi personalizzare gli aiuti disponibili, ma una volta partita la sfida non sono ammesse modifiche. Gareggia contro il tempo per completare il quiz il più velocemente possibile!",
-        "title": "Modalità Sfida"
+      "dailyChallenge": {
+        "description": "Una nuova sfida ogni giorno! La <b>Sfida giornaliera</b> sceglie un quiz e le sue opzioni (modalità, mescolamenti, timer) per la giornata, uguali per tutti i giocatori. Le opzioni sono bloccate: completa il quiz il più velocemente possibile!",
+        "title": "Sfida giornaliera"
       },
       "description": "Scegli come vuoi giocare! Seleziona tra quiz regionali (come Kanto o Johto), quiz per tipo (tutti i Pokémon d'Acqua o di Fuoco), quiz speciali (come Legendari o Megaevoluzioni) o affronta il Pokédex Nazionale completo. Ogni modalità offre una sfida unica.",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "Attiva/Disattiva Impostazioni",
   "topGuessers": "Top {n} Indovini",
   "topPlays": "Top {n} Partite",
-  "typeOfChallenge": "Tipo di Sfida",
   "typingSurvival": "Sopravvivenza alla tastiera",
   "typingSurvivalDescription": "Digita il nome di ogni Pokémon prima che esca dallo schermo.",
   "typeQuiz": "Quiz {type}",

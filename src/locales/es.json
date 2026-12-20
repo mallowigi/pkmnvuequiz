@@ -49,11 +49,7 @@
   "cancel": "Cancelar",
   "catchRate": "Ratio de captura",
   "category": "Categoría",
-  "challengeMode": "Modo Desafío",
-  "challengeModeDescription": "Modo desafío. Elimina todas las ayudas, termina el juego en el menor tiempo posible.",
-  "challengeRulesExplanation": "En el Modo Desafío, no podrás cambiar el estado durante el juego. Usa los interruptores de abajo para personalizar tu desafío.",
   "challengeRulesTitle": "Reglas del Desafío",
-  "challengeSetup": "Opciones del Modo Desafío",
   "changeName": "Cambiar apodo",
   "changeNameDialog": {
     "description": "Cambia tu apodo actual.",
@@ -66,6 +62,7 @@
   "chaos": "Caos",
   "chaosModeTooltip": "Modo Caos: Encuentra Pokémon en cualquier orden, sin ubicaciones predeterminadas",
   "cheatPrefill": "Truco activado: Rellenados todos menos uno.",
+  "chooseMode": "Elige un modo",
   "close": "Cerrar",
   "closestSpelling": "Deletreo más cercano:",
   "cn": "Chino (Simplificado)",
@@ -92,6 +89,9 @@
   "cycleTypes": "Ciclar tipos:",
   "cycleTypesSet": "Ciclar tipos {status}",
   "cycleTypesTooltip": "Activar/Desactivar ciclar tipos",
+  "dailyChallenge": "Desafío diario",
+  "dailyChallengeDescription": "Un nuevo desafío cada día, igual para todos. El quiz y sus opciones se eligen por ti.",
+  "dailyChallengeRules": "El desafío de hoy es el mismo para todos los jugadores. Sus opciones están bloqueadas: juégalo tal cual o vuelve mañana.",
   "dark": "Siniestro",
   "darkMode": "Modo Oscuro",
   "daysAgo": "hace {count} días",
@@ -198,9 +198,9 @@
       "title": "Reorganizar regiones"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "¡Pon a prueba tus habilidades! En el <b>Modo Desafío</b>, todos los ajustes quedan bloqueados al empezar. Puedes personalizar qué ayudas estarán disponibles, pero una vez iniciada la partida no se permiten cambios. ¡Compite contra el reloj para completar el quiz lo antes posible!",
-        "title": "Modo Desafío"
+      "dailyChallenge": {
+        "description": "¡Un nuevo desafío cada día! El <b>Desafío diario</b> elige un quiz y sus opciones (modo, mezclas, temporizador) para el día, iguales para todos los jugadores. Las opciones están bloqueadas: ¡termina el quiz lo más rápido posible!",
+        "title": "Desafío diario"
       },
       "description": "¡Elige cómo quieres jugar! Selecciona entre quizzes regionales (como Kanto o Johto), quizzes por tipo (todos los Pokémon de Agua o Fuego), quizzes especiales (como Legendarios o Megaevoluciones) o desafía la Pokédex Nacional completa. Cada modo ofrece un reto único.",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "Alternar Configuración",
   "topGuessers": "Top {n} Adivinadores",
   "topPlays": "Top {n} Partidas",
-  "typeOfChallenge": "Tipo de Desafío",
   "typingSurvival": "Supervivencia al teclado",
   "typingSurvivalDescription": "Escribe el nombre de cada Pokémon antes de que salga de la pantalla.",
   "typeQuiz": "Quiz de {type}",

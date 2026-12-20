@@ -48,9 +48,9 @@ export const useHelp = defineStore('help', () => {
             title: t('helpPopup.gameModes.freeMode.title'),
           },
           {
-            description: t('helpPopup.gameModes.challengeMode.description'),
-            id: 'challengeMode',
-            title: t('helpPopup.gameModes.challengeMode.title'),
+            description: t('helpPopup.gameModes.dailyChallenge.description'),
+            id: 'dailyChallenge',
+            title: t('helpPopup.gameModes.dailyChallenge.title'),
           },
           {
             description: t('helpPopup.gameModes.quizTypes.description'),

@@ -49,11 +49,7 @@
   "cancel": "취소",
   "catchRate": "포획률",
   "category": "분류",
-  "challengeMode": "챌린지 모드",
-  "challengeModeDescription": "챌린지 모드. 모든 도움말을 제거하고 최단 시간 내에 게임을 완료하세요.",
-  "challengeRulesExplanation": "챌린지 모드에서는 게임 중에 상태를 변경할 수 없습니다. 아래 토글을 사용하여 챌린지를 맞춤 설정하세요.",
   "challengeRulesTitle": "챌린지 규칙",
-  "challengeSetup": "챌린지 모드 옵션",
   "changeName": "닉네임 변경",
   "changeNameDialog": {
     "description": "현재 닉네임을 변경합니다.",
@@ -66,6 +62,7 @@
   "chaos": "혼돈",
   "chaosModeTooltip": "혼돈 모드: 사전 정의된 배치 없이 임의의 순서로 포켓몬을 찾기",
   "cheatPrefill": "치트 활성화: 하나를 제외하고 모두 채워졌습니다.",
+  "chooseMode": "모드 선택",
   "close": "닫기",
   "closestSpelling": "가장 가까운 철자:",
   "cn": "중국어 (간체)",
@@ -92,6 +89,9 @@
   "cycleTypes": "타입 순환:",
   "cycleTypesSet": "타입 순환 {status}",
   "cycleTypesTooltip": "타입 순환 켜기/끄기",
+  "dailyChallenge": "일일 챌린지",
+  "dailyChallengeDescription": "매일 새로운 챌린지, 모두에게 동일합니다. 퀴즈와 옵션은 자동으로 정해집니다.",
+  "dailyChallengeRules": "오늘의 챌린지는 모든 플레이어에게 동일합니다. 옵션은 고정되어 있습니다. 그대로 도전하거나 내일 다시 오세요.",
   "dark": "악",
   "darkMode": "다크 모드",
   "daysAgo": "{count}일 전",
@@ -198,9 +198,9 @@
       "title": "지역 재배치"
     },
     "gameModes": {
-      "challengeMode": {
-        "description": "실력을 시험해보세요! <b>챌린지 모드</b>에서는 시작 시 모든 설정이 고정됩니다. 사용할 힌트 옵션은 설정할 수 있지만, 게임이 시작되면 변경할 수 없습니다. 시간과 경쟁하여 최대한 빠르게 퀴즈를 완료하세요!",
-        "title": "챌린지 모드"
+      "dailyChallenge": {
+        "description": "매일 새로운 챌린지! <b>일일 챌린지</b>는 그날의 퀴즈와 옵션(모드, 셔플, 타이머)을 모든 플레이어에게 동일하게 정해 줍니다. 옵션은 고정되어 있습니다. 최대한 빨리 퀴즈를 완료하세요!",
+        "title": "일일 챌린지"
       },
       "description": "원하는 방식으로 퀴즈를 즐겨보세요! 지방별 퀴즈(관동, 성도 등), 타입별 퀴즈(물, 불꽃 등), 특별 퀴즈(전설, 메가진화 등) 또는 전체 전국도감 중에서 선택할 수 있습니다. 각 모드마다 색다른 재미를 제공합니다.",
       "freeMode": {
@@ -597,7 +597,6 @@
   "toggleSettings": "설정 켜기/끄기",
   "topGuessers": "상위 {n} 맞추기",
   "topPlays": "상위 {n} 플레이",
-  "typeOfChallenge": "챌린지 유형",
   "typingSurvival": "타자 서바이벌",
   "typingSurvivalDescription": "포켓몬이 화면 밖으로 나가기 전에 이름을 입력하세요.",
   "typeQuiz": "{type} 퀴즈",
