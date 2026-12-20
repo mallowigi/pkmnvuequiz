@@ -5,7 +5,6 @@ import { FULL_SELECTION } from '@/stores/useTypingRecords.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
 export const useSpeedTypist = () => {
-  const { statsState } = useGlobalStats();
   const { t } = useI18n({
     messages: {
       cn: {
@@ -58,7 +57,10 @@ export const useSpeedTypist = () => {
 
   return createAchievement({
     category: 'typing',
-    getValue: () => statsState.typing.bests[FULL_SELECTION]?.eliminations ?? 0,
+    getValue: () => {
+      const { statsState } = useGlobalStats();
+      return statsState.typing.bests[FULL_SELECTION]?.eliminations ?? 0;
+    },
     id: 'speedTypist',
     get lastDescription() {
       return t('description', { n: 200 });

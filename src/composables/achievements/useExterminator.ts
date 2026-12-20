@@ -4,7 +4,6 @@ import { useGlobalStats } from '@/stores/useGlobalStats.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
 export const useExterminator = () => {
-  const { statsState } = useGlobalStats();
   const { t } = useI18n({
     messages: {
       cn: {
@@ -57,7 +56,10 @@ export const useExterminator = () => {
 
   return createAchievement({
     category: 'typing',
-    getValue: () => statsState.typing.eliminations,
+    getValue: () => {
+      const { statsState } = useGlobalStats();
+      return statsState.typing.eliminations;
+    },
     id: 'exterminator',
     get lastDescription() {
       return t('description', { n: 10000 });

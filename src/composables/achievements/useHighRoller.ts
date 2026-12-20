@@ -5,7 +5,6 @@ import { FULL_SELECTION } from '@/stores/useTypingRecords.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
 export const useHighRoller = () => {
-  const { statsState } = useGlobalStats();
   const { t } = useI18n({
     messages: {
       cn: {
@@ -58,7 +57,10 @@ export const useHighRoller = () => {
 
   return createAchievement({
     category: 'typing',
-    getValue: () => statsState.typing.bests[FULL_SELECTION]?.score ?? 0,
+    getValue: () => {
+      const { statsState } = useGlobalStats();
+      return statsState.typing.bests[FULL_SELECTION]?.score ?? 0;
+    },
     id: 'highRoller',
     get lastDescription() {
       return t('description', { n: 1000 });

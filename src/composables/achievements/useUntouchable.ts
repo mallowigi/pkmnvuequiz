@@ -4,7 +4,6 @@ import { useGlobalStats } from '@/stores/useGlobalStats.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
 export const useUntouchable = () => {
-  const { statsState } = useGlobalStats();
   const { t } = useI18n({
     messages: {
       cn: {
@@ -57,7 +56,10 @@ export const useUntouchable = () => {
 
   return createAchievement({
     category: 'typing',
-    getValue: () => statsState.typing.fullUntouchable,
+    getValue: () => {
+      const { statsState } = useGlobalStats();
+      return statsState.typing.fullUntouchable;
+    },
     id: 'untouchable',
     get lastDescription() {
       return t('description', { n: 100 });

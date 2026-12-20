@@ -5,7 +5,6 @@ import { FULL_SELECTION } from '@/stores/useTypingRecords.ts';
 import { createAchievement } from '@/utils/utils.ts';
 
 export const useSurvivor = () => {
-  const { statsState } = useGlobalStats();
   const { t } = useI18n({
     messages: {
       cn: {
@@ -58,7 +57,10 @@ export const useSurvivor = () => {
 
   return createAchievement({
     category: 'typing',
-    getValue: () => statsState.typing.bests[FULL_SELECTION]?.time ?? 0,
+    getValue: () => {
+      const { statsState } = useGlobalStats();
+      return statsState.typing.bests[FULL_SELECTION]?.time ?? 0;
+    },
     id: 'survivor',
     get lastDescription() {
       return t('description', { n: 300 });
