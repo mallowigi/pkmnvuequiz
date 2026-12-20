@@ -8,11 +8,15 @@ import { useFirebase } from '@/composables/useFirebase.ts';
 import { useAttackDexState } from '@/stores/useAttackDexState.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useMessages } from '@/stores/useMessages.ts';
+import { useState } from '@/stores/useState.ts';
+import { useTimer } from '@/stores/useTimer.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
 import { useCurrentStrategy } from '@/strategies/useCurrentStrategy.ts';
 
 const { t } = useI18n();
 const { setGameSelectionState, setChallengeMode } = useGameFlow();
+const { resetSetup } = useState();
+const { resetTimeLimit } = useTimer();
 const { enterAttackDex } = useAttackDexState();
 const { enterTypingMode } = useTypingSurvival();
 const strategy = useCurrentStrategy();
@@ -23,6 +27,8 @@ const { isAuthenticated } = useAuth(auth);
 const { showUserMessage } = useMessages();
 
 const selectFreeMode = () => {
+  resetSetup();
+  resetTimeLimit();
   setGameSelectionState('gen');
   setChallengeMode('free');
 };
@@ -47,8 +53,7 @@ const selectMultiplayerMode = () => {
 
 const selectAttackDex = () => {
   enterAttackDex();
-  setChallengeMode('free');
-  setGameSelectionState('gen');
+  selectFreeMode();
 };
 
 const selectTypingMode = () => {

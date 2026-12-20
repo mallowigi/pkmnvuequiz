@@ -55,9 +55,7 @@ const canSkip = computed(() => {
   if (!state.withBoxShuffle && !state.withTypeShuffle) return false;
 
   const numSkips = skipsState.skips;
-  if (Number(numSkips) <= 0) return false;
-
-  return !isChallengeMode.value;
+  return Number(numSkips) > 0;
 });
 
 const openSettings = () => {

@@ -48,8 +48,14 @@ export const useTimer = defineStore('timer', () => {
     timerState.elapsed = 0;
   };
 
+  const resetTimeLimit = () => {
+    timerState.isLimited = false;
+    timerState.minutes = 35;
+  };
+
   return {
     incElapsed,
+    resetTimeLimit,
     resetTimer,
     save,
     setIsLimited,

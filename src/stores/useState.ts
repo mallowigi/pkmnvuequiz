@@ -74,6 +74,15 @@ export const useState = defineStore('state', () => {
     });
   };
 
+  // Back to the default setup, so a new game doesn't inherit the previous one's
+  const resetSetup = () => {
+    Object.assign(state, {
+      mode: 'normal',
+      withBoxShuffle: false,
+      withTypeShuffle: false,
+    });
+  };
+
   const setGameOver = () => {
     state.gameMode = null;
   };
@@ -81,6 +90,7 @@ export const useState = defineStore('state', () => {
   return {
     displayShadows,
     hideShadows,
+    resetSetup,
     resetState,
     setBoxShuffle,
     setDarkMode,
