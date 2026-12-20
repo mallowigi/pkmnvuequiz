@@ -38,6 +38,7 @@ const { t } = useI18n();
 <style scoped>
 .box {
   background: var(--type-bg-color, var(--primary));
+  color: var(--type-fg-color, var(--text));
   min-height: 50px;
   padding: 10px 18px;
 
@@ -45,6 +46,11 @@ const { t } = useI18n();
   flex-direction: row;
   align-items: center;
   gap: 4px;
+}
+
+.highlight {
+  color: var(--text-inverted);
+  text-shadow: 0 0 5px var(--text);
 }
 
 .slot {
