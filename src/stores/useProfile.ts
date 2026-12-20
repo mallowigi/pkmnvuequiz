@@ -220,7 +220,7 @@ export const useProfile = defineStore('profile', () => {
 
   const startDailyChallengeRecord = (challenge: DailyChallenge) => {
     // A Completed Challenge Day is final
-    if (profileState.dailyChallenges[challenge.date]?.status === 'completed') return;
+    if (isDailyChallengeCompleted(challenge.date)) return;
 
     saveDailyChallengeRecord(challenge.date, {
       challenge,
@@ -249,8 +249,12 @@ export const useProfile = defineStore('profile', () => {
     });
   };
 
+  const isDailyChallengeCompleted = (date: string) => {
+    return profileState.dailyChallenges[date]?.status === 'completed';
+  };
+
   const isDailyChallengeOver = (date: string) => {
-    return date !== getDateKey() || profileState.dailyChallenges[date]?.status === 'completed';
+    return date !== getDateKey() || isDailyChallengeCompleted(date);
   };
 
   const updateFinishedGames = () => {
@@ -363,6 +367,7 @@ export const useProfile = defineStore('profile', () => {
     getTypeShuffleWins,
     getTypeWins,
     initializeFinishedGames,
+    isDailyChallengeCompleted,
     isDailyChallengeOver,
     profileState,
     removeAchievement,

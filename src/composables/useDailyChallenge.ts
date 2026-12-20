@@ -11,8 +11,8 @@ import { useProfile } from '@/stores/useProfile.ts';
 import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import { useTypingSurvival } from '@/stores/useTypingSurvival.ts';
-import type { DailyChallenge } from '@/types.ts';
-import { createSeededRandom, pick, pickSome } from '@/utils/utils.ts';
+import type { DailyChallenge, DailyChallengeStatus } from '@/types.ts';
+import { createSeededRandom, getDateKey, getPastDateKey, pick, pickSome } from '@/utils/utils.ts';
 
 const DAILY_CHALLENGE_VERSION = 1;
 // Attack Dex is not part of the Daily Challenge
@@ -20,13 +20,14 @@ const GAME_MODES = gameModeSchema.exclude(['movetype']).options;
 const TIME_ATTACK_MINUTES = [45, 60, 90];
 const TIME_ATTACK_CHANCE = 0.3;
 const SHUFFLE_CHANCE = 0.3;
+const HISTORY_DAYS = 14;
 
 /** Daily Challenge: one locked quiz setup per local date, identical for every player. */
 export const useDailyChallenge = () => {
   const { getGenTranslation, getTypeTranslation } = useTranslations();
   const { setFullQuiz, setGenQuiz, setTypesQuiz, setTypeOrSpecial } = useQuiz();
   const { setChallengeMode, setFlowState } = useGameFlow();
-  const { startDailyChallengeRecord } = useProfile();
+  const { isDailyChallengeCompleted, profileState, startDailyChallengeRecord } = useProfile();
   const { resetState, setMode, setBoxShuffle, setTypeShuffle } = useState();
   const { setIsLimited, setMinutes } = useTimer();
   const { clearCurrentBox } = useCurrentBox();
@@ -77,12 +78,49 @@ export const useDailyChallenge = () => {
     })),
   ];
 
+  // Failed and Missed are derived from the record, never stored
+  const getStatus = (date: string): DailyChallengeStatus => {
+    if (isDailyChallengeCompleted(date)) return 'completed';
+
+    if (date === getDateKey()) return 'open';
+
+    return profileState.dailyChallenges[date] ? 'failed' : 'missed';
+  };
+
+  // Last Challenge Days, today first
+  const getHistory = () =>
+    Array.from({ length: HISTORY_DAYS }, (_, daysAgo) => {
+      const date = getPastDateKey(daysAgo);
+      const record = profileState.dailyChallenges[date];
+
+      return {
+        challenge: record?.challenge ?? getDailyChallenge(date),
+        date,
+        record,
+        status: getStatus(date),
+      };
+    });
+
+  const getStreak = () => {
+    const firstDay = isDailyChallengeCompleted(getDateKey()) ? 0 : 1;
+
+    let streak = 0;
+    while (isDailyChallengeCompleted(getPastDateKey(firstDay + streak))) {
+      streak++;
+    }
+
+    return streak;
+  };
+
   const startDailyChallenge = (challenge: DailyChallenge) => {
-    if (attackDexState.isAttackDex) exitAttackDex();
+    if (attackDexState.isAttackDex) {
+      exitAttackDex();
+    }
 
-    if (typingState.isTypingMode) exitTypingMode();
+    if (typingState.isTypingMode) {
+      exitTypingMode();
+    }
 
-    // setFullQuiz ignores a restart of the quiz already in progress
     resetState();
     setChallengeMode('challenge');
 
@@ -119,6 +157,9 @@ export const useDailyChallenge = () => {
   return {
     getChips,
     getDailyChallenge,
+    getHistory,
+    getStatus,
+    getStreak,
     startDailyChallenge,
   };
 };

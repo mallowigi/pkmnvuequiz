@@ -176,6 +176,13 @@ export const getDateKey = (date = new Date()) => {
   return `${date.getFullYear()}-${month}-${day}`;
 };
 
+/** Local `YYYY-MM-DD` key of the date `daysAgo` days before today. */
+export const getPastDateKey = (daysAgo: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return getDateKey(date);
+};
+
 /** Deterministic pseudo-random generator (mulberry32) seeded from a string: same seed, same sequence. */
 export const createSeededRandom = (seed: string) => {
   let state = 2166136261;

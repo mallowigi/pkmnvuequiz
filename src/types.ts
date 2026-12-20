@@ -57,6 +57,7 @@ export type Dialog =
   | 'settings'
   | 'shadows'
   | 'shinyDex'
+  | 'challenges'
   | 'achievements'
   | 'switchQuiz'
   | 'timer'
@@ -237,6 +238,9 @@ export type DailyChallengeRecord = {
   score?: number;
   shadows?: number;
 };
+
+// Shown in the Challenges history: Failed and Missed are derived, open is today not yet Completed
+export type DailyChallengeStatus = 'completed' | 'failed' | 'missed' | 'open';
 
 export type GameFlowState = {
   gameSelectionState: GameSelectionState;
