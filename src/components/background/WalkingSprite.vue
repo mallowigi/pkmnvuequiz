@@ -109,6 +109,7 @@ onUnmounted(() => {
     :class="{
       paused: paused,
       escaping: movement.state.isEscaping,
+      crossing: props.movement === 'cross',
     }"
     @click="respond"
     :style="{
@@ -157,6 +158,10 @@ onUnmounted(() => {
 
 .sprite.paused {
   animation: none;
+}
+
+.sprite.crossing {
+  scale: 2;
 }
 
 .sprite.escaping {
