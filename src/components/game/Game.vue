@@ -19,7 +19,7 @@ const { typingState } = useTypingSurvival();
 <template>
   <div class="game">
     <FadeTransition>
-      <MissedNames v-if="flowState.isGivenUp" />
+      <MissedNames v-if="flowState.isGivenUp && !typingState.isTypingMode" />
     </FadeTransition>
 
     <FadeTransition>
