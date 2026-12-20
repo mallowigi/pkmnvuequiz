@@ -155,10 +155,18 @@ onUnmounted(() => {
   -webkit-font-smoothing: subpixel-antialiased;
 }
 
+.sprite.paused {
+  animation: none;
+}
+
 .sprite.escaping {
   animation:
     walk var(--duration) steps(var(--frames)) infinite,
     danger 0.6s ease-in-out infinite alternate;
+}
+
+.sprite.escaping.paused {
+  animation: danger 0.6s ease-in-out infinite alternate;
 }
 
 @keyframes danger {
