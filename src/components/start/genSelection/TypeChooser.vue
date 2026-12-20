@@ -46,7 +46,6 @@ const shuffle = () => {
     shuffledTypes.add(randomTypeId);
   }
 
-  console.log('Shuffled Types:', Array.from(shuffledTypes));
   activeTypes.value = shuffledTypes;
 };
 </script>

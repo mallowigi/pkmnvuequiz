@@ -215,7 +215,7 @@ export type GameSelectionState = z.infer<typeof gameSelectionStateSchema>;
 export type DailyChallenge = {
   date: string;
   version: number;
-  gameMode: Extract<GameMode, 'full' | 'gen' | 'types' | 'special' | 'mega'>;
+  gameMode: Exclude<GameMode, 'movetype'>;
   gens: Gen[];
   types: Type[];
   mode: Mode;
