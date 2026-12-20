@@ -222,7 +222,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
 
   const endGame = () => {
     const { checkAchievements } = useAchievements();
-    const { finishDailyChallengeRecord } = useProfile();
+    const { completeDailyChallengeRecord } = useProfile();
 
     const doEndGame = () => {
       flowState.isEnded = true;
@@ -237,7 +237,7 @@ export const useGameFlow = defineStore('gameFlow', () => {
       stopSpawn();
 
       strategy.value.recordGameEnd();
-      finishDailyChallengeRecord('completed');
+      completeDailyChallengeRecord();
       checkAchievements();
 
       playFanfare();
@@ -254,7 +254,6 @@ export const useGameFlow = defineStore('gameFlow', () => {
 
   const giveUp = () => {
     const { checkAchievements } = useAchievements();
-    const { finishDailyChallengeRecord } = useProfile();
 
     const doGiveUp = () => {
       flowState.isGivenUp = true;
@@ -269,7 +268,6 @@ export const useGameFlow = defineStore('gameFlow', () => {
         strategy.value.recordGiveUp();
       }
 
-      finishDailyChallengeRecord('failed');
       incrementGameOvers();
       checkAchievements();
 

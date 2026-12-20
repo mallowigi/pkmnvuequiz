@@ -6,4 +6,4 @@ The Daily Challenge for a Challenge Day is computed in the browser by a seeded p
 
 - Changing the pool or algorithm changes which challenge future dates produce; such changes must bump the generator version.
 - Each recorded Attempt stores its resolved setup, so history never changes retroactively; only Missed days are regenerated.
-- Local dates mean a traveller may see the same Challenge Day twice or skip one; accepted as rare, and Attempts are keyed by date so no double Attempt is possible.
+- Local dates mean a traveller may see the same Challenge Day twice or skip one; accepted as rare, and records are keyed by date so a Challenge Day can only be Completed once.

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import Chip from '@/components/common/Chip.vue';
@@ -7,22 +8,35 @@ import RoundedButton from '@/components/common/RoundedButton.vue';
 import { useDailyChallenge } from '@/composables/useDailyChallenge.ts';
 import { useTranslations } from '@/composables/useTranslations.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
-import { getDateKey } from '@/utils/utils.ts';
+import { useProfile } from '@/stores/useProfile.ts';
+import { formatElapsedTime, getDateKey } from '@/utils/utils.ts';
 
 const { t } = useI18n();
 const { setGameSelectionState } = useGameFlow();
 const { getGameModeTranslation, getModeTranslation } = useTranslations();
 const { getChips, getDailyChallenge, startDailyChallenge } = useDailyChallenge();
+const { profileState } = useProfile();
 
 const challenge = getDailyChallenge(getDateKey());
 const chips = getChips(challenge);
 const formattedDate = new Date().toLocaleDateString();
+
+// Only logged-in players have a record; a Completed Challenge Day cannot be replayed
+const record = computed(() => {
+  return profileState.dailyChallenges[challenge.date];
+});
+
+const isCompleted = computed(() => {
+  return record.value?.status === 'completed';
+});
 
 const goBack = () => {
   setGameSelectionState('challenge');
 };
 
 const start = () => {
+  if (isCompleted.value) return;
+
   startDailyChallenge(challenge);
 };
 </script>
@@ -83,12 +97,19 @@ const start = () => {
       </tr>
     </DataTable>
 
+    <template v-if="isCompleted">
+      <p class="result">{{ t('dailyChallengeCompleted', { time: formatElapsedTime(record?.elapsed ?? 0) }) }}</p>
+
+      <p class="date">{{ t('dailyChallengeComeBackTomorrow') }}</p>
+    </template>
+
     <div class="actions">
       <RoundedButton @click="goBack">
         {{ t('back') }}
       </RoundedButton>
 
       <RoundedButton
+        v-if="!isCompleted"
         primary
         @click="start"
       >
@@ -124,6 +145,13 @@ const start = () => {
     margin-bottom: 0;
     line-height: 1.8;
   }
+}
+
+.result {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--primary);
 }
 
 .chips {

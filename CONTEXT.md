@@ -15,15 +15,15 @@ A player's local calendar date, which determines which Daily Challenge applies.
 _Avoid_: UTC day, challenge date
 
 **Attempt**:
-A logged-in player's single try at a Daily Challenge, consumed the moment they press Start.
+A logged-in player's try at a Daily Challenge, starting when they press Start; Attempts are unlimited until the Challenge Day is Completed.
 _Avoid_: run, try, play
 
 **Completed**:
-An Attempt that ended with every Pokémon named, regardless of shadows used.
+A Challenge Day on which an Attempt ended with every Pokémon named before the day passed, regardless of shadows used; final once reached.
 _Avoid_: won, finished, cleared
 
 **Failed**:
-An Attempt that was given up, timed out, or left unfinished after its Challenge Day passed.
+A past Challenge Day with at least one Attempt but none Completed; giving up or timing out alone does not make a day Failed.
 _Avoid_: lost, abandoned
 
 **Missed**:

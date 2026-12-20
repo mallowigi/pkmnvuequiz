@@ -18,6 +18,7 @@ import { useCurrentType } from '@/stores/useCurrentType.ts';
 import { useGameFlow } from '@/stores/useGameFlow.ts';
 import { useMessages } from '@/stores/useMessages.ts';
 import { usePokemons } from '@/stores/usePokemons.ts';
+import { useProfile } from '@/stores/useProfile.ts';
 import { useRooms } from '@/stores/useRooms.ts';
 import { useSettings } from '@/stores/useSettings.ts';
 import { useSkips } from '@/stores/useSkips.ts';
@@ -329,10 +330,19 @@ export const useSavedData = () => {
   };
 
   const applyState = (loadedState: unknown) => {
+    const { isDailyChallengeOver } = useProfile();
+
     const parsedState = parseSaveData(loadedState);
     if (!parsedState.success) {
       console.error('Failed to apply state: Invalid data.', parsedState.error.issues);
       showUserMessage(i18n.global.t('failedToLoadQuizInvalid'), 'error');
+      return false;
+    }
+
+    // A save cannot bring back a Completed or past Daily Challenge
+    const { dailyChallengeDate } = parsedState.data;
+    if (dailyChallengeDate && isDailyChallengeOver(dailyChallengeDate)) {
+      showUserMessage(i18n.global.t('dailyChallengeOver'), 'error');
       return false;
     }
 

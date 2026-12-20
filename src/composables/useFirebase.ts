@@ -55,8 +55,10 @@ export const useFirebase = defineStore('firebase', () => {
   const { getOldSlots } = useSaveSlots();
 
   onAuthStateChanged(auth, async (user) => {
-    const { fetchProfile } = useProfile();
+    const { fetchProfile, setProfileState } = useProfile();
     const { fetchStats, setStatsState } = useGlobalStats();
+
+    setProfileState({ dailyChallenges: {} });
 
     if (user) {
       await fetchProfile();

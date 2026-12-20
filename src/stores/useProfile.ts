@@ -13,6 +13,7 @@ import { useSettings } from '@/stores/useSettings.ts';
 import { useState } from '@/stores/useState.ts';
 import { useTimer } from '@/stores/useTimer.ts';
 import type { DailyChallenge, DailyChallengeRecord, FinishedGames, Profile, Settings, Gen, Type } from '@/types';
+import { getDateKey } from '@/utils/utils.ts';
 
 const initializeFinishedGames = (): FinishedGames => ({
   bestFullTime: 0,
@@ -218,15 +219,18 @@ export const useProfile = defineStore('profile', () => {
   };
 
   const startDailyChallengeRecord = (challenge: DailyChallenge) => {
+    // A Completed Challenge Day is final
+    if (profileState.dailyChallenges[challenge.date]?.status === 'completed') return;
+
     saveDailyChallengeRecord(challenge.date, {
       challenge,
       startedAt: Date.now(),
-      status: 'inProgress',
+      status: 'attempted',
     });
   };
 
-  // Completed or failed, recorded against the day the run was started
-  const finishDailyChallengeRecord = (status: 'completed' | 'failed') => {
+  // A completion only counts on its own Challenge Day
+  const completeDailyChallengeRecord = () => {
     const { flowState, isChallengeMode } = useGameFlow();
     const { timerState } = useTimer();
     const { bonusState } = useBonus();
@@ -234,15 +238,19 @@ export const useProfile = defineStore('profile', () => {
 
     const date = flowState.dailyChallengeDate;
     const record = date ? profileState.dailyChallenges[date] : undefined;
-    if (!isChallengeMode || !date || record?.status !== 'inProgress') return;
+    if (!isChallengeMode || !date || !record || isDailyChallengeOver(date)) return;
 
     saveDailyChallengeRecord(date, {
       ...record,
       elapsed: timerState.elapsed,
       score: bonusState.score,
       shadows: numShadows,
-      status,
+      status: 'completed',
     });
+  };
+
+  const isDailyChallengeOver = (date: string) => {
+    return date !== getDateKey() || profileState.dailyChallenges[date]?.status === 'completed';
   };
 
   const updateFinishedGames = () => {
@@ -337,8 +345,8 @@ export const useProfile = defineStore('profile', () => {
   return {
     addAchievement,
     addShiny,
+    completeDailyChallengeRecord,
     fetchProfile,
-    finishDailyChallengeRecord,
     getBestTimeFull,
     getBoxShuffleWins,
     getChallengeWins,
@@ -355,6 +363,7 @@ export const useProfile = defineStore('profile', () => {
     getTypeShuffleWins,
     getTypeWins,
     initializeFinishedGames,
+    isDailyChallengeOver,
     profileState,
     removeAchievement,
     saveUserProfile,

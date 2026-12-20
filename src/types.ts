@@ -230,7 +230,8 @@ export type DailyChallenge = {
 
 export type DailyChallengeRecord = {
   challenge: DailyChallenge;
-  status: 'inProgress' | 'completed' | 'failed';
+  // Attempted: started at least once, retries allowed until the Challenge Day is Completed
+  status: 'attempted' | 'completed';
   startedAt: number;
   elapsed?: number;
   score?: number;
