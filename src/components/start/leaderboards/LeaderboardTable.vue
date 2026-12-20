@@ -2,6 +2,7 @@
 import type { DocumentData } from 'firebase/firestore';
 import { useI18n } from 'vue-i18n';
 
+import DataTable from '@/components/common/DataTable.vue';
 import { useLeaderboards } from '@/composables/useLeaderboards.ts';
 import { useTranslations } from '@/composables/useTranslations.ts';
 import type { Gen, Type, LeaderboardsProps } from '@/types.ts';
@@ -43,51 +44,57 @@ const subType = (user: DocumentData): string => {
 </script>
 
 <template>
-  <div
-    class="table-container"
-    v-if="topTrainers && topTrainers.length > 0"
-  >
-    <table class="leaderboard-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>{{ t('leaderboards.name') }}</th>
-          <th>{{ t('score') }}</th>
-          <th>{{ t('leaderboards.time') }}</th>
-          <th>{{ t('leaderboards.gameMode') }}</th>
-          <th>{{ t('leaderboards.genType') }}</th>
-          <th>{{ t('leaderboards.orderMode') }}</th>
-          <th>{{ t('leaderboards.shadowsUsed') }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          v-for="(user, index) in topTrainers"
-          :key="user.id"
+  <DataTable v-if="topTrainers?.length > 0">
+    <template #head>
+      <th>#</th>
+
+      <th>{{ t('leaderboards.name') }}</th>
+
+      <th>{{ t('score') }}</th>
+
+      <th>{{ t('leaderboards.time') }}</th>
+
+      <th>{{ t('leaderboards.gameMode') }}</th>
+
+      <th>{{ t('leaderboards.genType') }}</th>
+
+      <th>{{ t('leaderboards.orderMode') }}</th>
+
+      <th>{{ t('leaderboards.shadowsUsed') }}</th>
+    </template>
+
+    <tr
+      v-for="(user, index) in topTrainers"
+      :key="user.id"
+    >
+      <td class="rank">{{ index + 1 }}</td>
+
+      <td class="run-name">
+        {{ user.name }}
+        <span
+          v-if="user.isMultiplayer === true"
+          class="multiplayer-badge"
+          :aria-label="t('multiplayerRecord')"
+          :title="t('multiplayerRecord')"
+          role="img"
         >
-          <td class="rank">{{ index + 1 }}</td>
-          <td class="run-name">
-            {{ user.name }}
-            <span
-              v-if="user.isMultiplayer === true"
-              class="multiplayer-badge"
-              :aria-label="t('multiplayerRecord')"
-              :title="t('multiplayerRecord')"
-              role="img"
-            >
-              👥
-            </span>
-          </td>
-          <td class="run-score">{{ user.score }}</td>
-          <td class="run-time">{{ formatTime(user.time) }}</td>
-          <td>{{ user.gameMode === 'full' ? t('fullQuiz') : t(user.gameMode ?? 'full') }}</td>
-          <td>{{ t(subType(user)) }}</td>
-          <td>{{ t(user.mode) }}</td>
-          <td>{{ user.numShadows }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+          👥
+        </span>
+      </td>
+
+      <td class="run-score">{{ user.score }}</td>
+
+      <td class="run-time">{{ formatTime(user.time) }}</td>
+
+      <td>{{ user.gameMode === 'full' ? t('fullQuiz') : t(user.gameMode ?? 'full') }}</td>
+
+      <td>{{ t(subType(user)) }}</td>
+
+      <td>{{ t(user.mode) }}</td>
+
+      <td>{{ user.numShadows }}</td>
+    </tr>
+  </DataTable>
 
   <div
     v-else
