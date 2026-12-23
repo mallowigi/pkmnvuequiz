@@ -90,6 +90,7 @@ const getBoxEntries = (boxId: SpecialType | RegionBox): DexEntry[] => {
   <TypingSummary v-if="typingState.isTypingMode" />
 
   <RoundedBox
+    v-if="!typingState.isTypingMode"
     class="root"
     :class="state.gameMode"
   >
